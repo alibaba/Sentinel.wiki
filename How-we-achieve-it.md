@@ -10,7 +10,6 @@ When an entry is created, a series of slots are created as well. These slots hav
     nodeA.exit();
  }
  ContextUtil.exit();
-}
 ``` 
 Above code will generate following structure in memory:
 ```
