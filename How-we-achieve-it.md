@@ -1,4 +1,4 @@
-When an entry is created, a series of slots are created as well. These slots have different responsibilities, some for creating calling trace; some for calculating their run-time information, some for actions such as flow control, etc. Users can also adding its own logic by customizing slots, but following three slots are the foundation slots.
+When an entry is created, a series of slots are created as well. These slots have different responsibilities, some for creating calling trace; some for calculating their run-time information, some for actions such as flow control, etc. Users can also add its own logic by customizing slots, but following three slots are the foundation slots.
 
 ![slot chains](https://github.com/alibaba/Sentinel/blob/master/doc/image/slots.gif)
 
