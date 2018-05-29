@@ -28,7 +28,7 @@ The clusterNode is uniquely identified in memory by the ResourceId; the DefaultN
   ContextUtil.enter("entrance1", "appA", null, EntryType.IN);
   Entry nodeA = SphU.entry("nodeA");
   if (nodeA != null) {
-       	nodeA.exit();
+    nodeA.exit();
   }
   ContextUtil.exit();
   ContextUtil.enter("entrance2", "appA", null, EntryType.IN);
@@ -37,7 +37,7 @@ The clusterNode is uniquely identified in memory by the ResourceId; the DefaultN
     nodeA.exit();
   }
   ContextUtil.exit();
-}
+
 ``` 
 Above code will generate the following structure in memory:
 ``` 
