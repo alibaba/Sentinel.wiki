@@ -2,7 +2,7 @@ When an entry is created, a series of slots are created as well. These slots hav
 
 ![slot chains](https://github.com/alibaba/Sentinel/blob/master/doc/image/slots.gif)
 
-##  NodeSelectorSlot: build a calling trace
+##  Tree Node Builder -- NodeSelectorSlot: build a calling trace
 ```
  ContextUtil.enter("entrance1", "appA", null, EntryType.IN);
  Entry nodeA = SphU.entry("nodeA");
