@@ -1,4 +1,4 @@
-When an entry is created, a series of slots are created as well. These slots have different responsibilities, some for creating calling trace; some for calculating their run-time information, some for actions such as flow control, etc. Users can also add its own logic by customizing slots, but following three slots are the foundation slots.
+When an entry is created, a series of slots are created as well. These slots have different responsibilities, some for creating calling trace; some for collecting and calculating run-time information, some for actions such as flow control, etc. Users can also add additional logic by customizing slots, but following three slots are foundamental.
 
 ![slot chains](https://github.com/alibaba/Sentinel/blob/master/doc/image/slots.gif)
 
@@ -22,7 +22,7 @@ Above code will generate following structure in memory:
             /   
       DefaultNode(nodeA)
 ```
-The clusterNode is uniquely identified in memory by the ResourceId; the DefaultNode is identified by both the resource id and entry. In other words, one resource id, will generate multiple default node but only one cluster node;
+Each DefaultNode is identified by both the resource id and entry name. In other words, one resource id, may generate multiple default nodes;
 
 ```
   ContextUtil.enter("entrance1", "appA", null, EntryType.IN);
