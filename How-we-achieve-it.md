@@ -52,5 +52,9 @@ We can also check this structure by calling
 curl http://localhost:8719/tree?type=root
 
 ##  Cluster Node builder
- 
+This slot maintains resources running statistics (response time, qps, thread, count, exception), and a list of callers as well which is marked by {@code Context.enter(origin)} One resource has only one cluster node, while one resource can have multiple default nodes.
+The information can be query by 
+{@code
+  curl http://localhost:8719/origin?id=xxxx
+} 
 
