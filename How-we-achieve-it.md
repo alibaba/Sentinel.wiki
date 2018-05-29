@@ -12,7 +12,7 @@ When an entry is created, a series of slots are created as well. These slots hav
  ContextUtil.exit();
 }
 ``` 
-Above code will generate the following structure in memory:
+Above code will generate following structure in memory:
 ```
  	     machine-root
                  /     
