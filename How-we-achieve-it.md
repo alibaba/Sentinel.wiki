@@ -1,4 +1,4 @@
-When an entry is created, a series of slots are created as well. These slots have different responsibilities, some for creating calling trace; some for collecting and calculating run-time information, some for actions such as flow control, authorization, degrade, etc. Users can customizing his own logic by adding slots, but following slots are fundamental.
+When an entry is created, a series of slots are created as well. These slots have different responsibilities, some for creating calling trace; some for collecting and calculating run-time information, some for controlling flow;some for authorization,  etc. Users can customizing his own logic by adding slots, but following slots are fundamental.
 
 <img src="https://github.com/alibaba/Sentinel/blob/master/doc/image/slots.gif" width="600" height="250" />
 
