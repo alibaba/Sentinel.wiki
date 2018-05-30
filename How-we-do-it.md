@@ -73,3 +73,8 @@ idx origin  threadNum passedQps blockedQps totalQps aRt   1m-passed 1m-blocked 1
 2   caller2 0         0         0          0        0     0         0          0        
 ```                        
 
+## StatisticSlot - this slots collects runtime statistics 
+ - cluster node: total statistics of a cluster node of the resource id  
+ - origin node: statistics of a cluster node from different callers   
+ - default node: the entry of the node, marked by context entry name and resource id
+ - the  total sum statistics of incoming entrances
