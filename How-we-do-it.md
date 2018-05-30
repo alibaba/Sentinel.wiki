@@ -2,7 +2,7 @@ When an entry is created, a series of slots are created as well. These slots hav
 
 <img src="https://github.com/alibaba/Sentinel/blob/master/doc/image/slots.gif" width="600" height="250" />
 
-##  Tree Node Builder -- NodeSelectorSlot: tracing entries in memory
+##  NodeSelectorSlot: trace nodes and form a calling tree in the memory
 ```
  ContextUtil.enter("entrance1", "appA", null, EntryType.IN);
  Entry nodeA = SphU.entry("nodeA");
@@ -58,7 +58,7 @@ EntranceNode: machine-root(t:0 pq:1 bq:0 tq:1 rt:0 prq:1 1mp:0 1mb:0 1mt:0)
 t:threadNum  pq:passQps  bq:blockedQps  tq:totalQps  rt:averageRt  prq: passRequestQps 1mp:1m-passed 1mb:1m-blocked 1mt:1m-total
 ``` 
 
-##  Cluster Node builder
+##  ClusterNodeBuilderSlot - build cluster node named by resource
 This slot maintains resource running statistics (response time, qps, thread, count, exception), and a list of origin callers statistics. The origin caller's name is marked by {@code Context.enter(entryname, origin)}.  
 
 
