@@ -1,8 +1,8 @@
-When an entry is created, a series of slots are created as well. These slots have different responsibilities, some for creating calling trace; some for collecting and calculating run-time information, some for actions such as flow control, etc. Users can also add additional logic by customizing slots, but following three slots are fundamental.
+When an entry is created, a series of slots are created as well. These slots have different responsibilities, some for creating calling trace; some for collecting and calculating run-time information, some for actions such as flow control, authorization, degrade, etc. Users can customizing his own logic by adding slots, but following slots are fundamental.
 
 <img src="https://github.com/alibaba/Sentinel/blob/master/doc/image/slots.gif" width="600" height="250" />
 
-##  Tree Node Builder -- NodeSelectorSlot: build a calling trace
+##  Tree Node Builder -- NodeSelectorSlot: build a calling trace in memory
 ```
  ContextUtil.enter("entrance1", "appA", null, EntryType.IN);
  Entry nodeA = SphU.entry("nodeA");
@@ -18,11 +18,10 @@ Above code will generate following structure in memory:
                 /
            Entrance1
               /
-            /   
+             /   
       DefaultNode(nodeA)
 ```
-Each DefaultNode is identified by both the resource id and entry name. In other words, one resource id, may generate multiple default nodes;
-
+Each DefaultNode is identified by both the resource id and enter name. In other words, one resource id, may have multiple default nodes distinguished by enter name;
 ```
   ContextUtil.enter("entrance1", "appA", null, EntryType.IN);
   Entry nodeA = SphU.entry("nodeA");
@@ -48,11 +47,20 @@ Above code will generate the following structure in memory:
                /               \
       DefaultNode(nodeA)   DefaultNode(nodeA)
 ``` 
-We can also check this structure by calling 
-curl http://localhost:8719/tree?type=root
+The calling trace can be displayed by calling "curl http://localhost:8719/tree?type=root".
+
+``` 
+EntranceNode: machine-root(t:0 pq:1 bq:0 tq:1 rt:0 prq:1 1mp:0 1mb:0 1mt:0)
+-EntranceNode: entry1(t:0 pq:1 bq:0 tq:1 rt:0 prq:1 1mp:0 1mb:0 1mt:0)
+--nodeA(t:0 pq:1 bq:0 tq:1 rt:0 prq:1 1mp:0 1mb:0 1mt:0)
+---nodeB(t:0 pq:1 bq:0 tq:1 rt:0 prq:1 1mp:0 1mb:0 1mt:0)
+----nodeC(t:0 pq:1 bq:0 tq:1 rt:0 prq:1 1mp:0 1mb:0 1mt:0)
+
+t:threadNum  pq:passQps  bq:blockedQps  tq:totalQps  rt:averageRt  prq: passRequestQps 1mp:1m-passed 1mb:1m-blocked 1mt:1m-total
+``` 
 
 ##  Cluster Node builder
-This slot maintains resources running statistics (response time, qps, thread, count, exception), and a list of callers as well which is marked by {@code Context.enter(origin)} One resource has only one cluster node, while one resource can have multiple default nodes.
+This slot maintains resource running statistics (response time, qps, thread, count, exception), and a list of origin callers statistics. The origin name is marked by {@code Context.enter(entryname, origin)}. it is often often used to declare the identity of the caller. And the caller's informant 
 The information can be query by 
 {@code
   curl http://localhost:8719/origin?id=xxxx
