@@ -60,9 +60,17 @@ t:threadNum  pq:passQps  bq:blockedQps  tq:totalQps  rt:averageRt  prq: passRequ
 ``` 
 
 ##  Cluster Node builder
-This slot maintains resource running statistics (response time, qps, thread, count, exception), and a list of origin callers statistics. The origin name is marked by {@code Context.enter(entryname, origin)}. it is often often used to declare the identity of the caller. And the caller's informant 
-The information can be query by 
+This slot maintains resource running statistics (response time, qps, thread, count, exception), and a list of origin callers statistics. The origin caller's name is marked by {@code Context.enter(entryname, origin)}.  
+
+
+The information can be displayed by calling url: 
 {@code
   curl http://localhost:8719/origin?id=xxxx
 } 
+``` 
+id: nodeA
+idx origin  threadNum passedQps blockedQps totalQps aRt   1m-passed 1m-blocked 1m-total 
+1   caller1 0         0         0          0        0     0         0          0        
+2   caller2 0         0         0          0        0     0         0          0        
+```                        
 
