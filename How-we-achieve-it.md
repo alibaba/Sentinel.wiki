@@ -1,6 +1,6 @@
-When an entry is created, a series of slots are created as well. These slots have different responsibilities, some for creating calling trace; some for collecting and calculating run-time information, some for actions such as flow control, etc. Users can also add additional logic by customizing slots, but following three slots are foundamental.
+When an entry is created, a series of slots are created as well. These slots have different responsibilities, some for creating calling trace; some for collecting and calculating run-time information, some for actions such as flow control, etc. Users can also add additional logic by customizing slots, but following three slots are fundamental.
 
-![slot chains](https://github.com/alibaba/Sentinel/blob/master/doc/image/slots.gif)
+<img src="https://github.com/alibaba/Sentinel/blob/master/doc/image/slots.gif" width="600" height="250" />
 
 ##  Tree Node Builder -- NodeSelectorSlot: build a calling trace
 ```
