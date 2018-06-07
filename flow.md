@@ -48,3 +48,9 @@ When qps exceeds the threshold, we will take actions to control the incoming req
 	<img src="https://github.com/alibaba/Sentinel/wiki/image/warmup.gif" width="300" height="230" />
 　
 3.Rate limiter(RuleConstant.CONTROL_BEHAVIOR_RATE_LIMITER)
+	This strategy strictly controls the interval between requests. In other words, it allows requests to pass at a stable rate.
+	<img src="https://github.com/alibaba/Sentinel/wiki/image/queue.gif" width="300" height="200" />
+	This strategy is an implement of leaky bucket (https://en.wikipedia.org/wiki/Leaky_bucket). It is used to handle the request at a stable rate and is often used in burst traffic. For instance, Message. When a large number of requests beyond the system’s capacity arrive at the same time, the system using this strategy will handle requests and its fixed rate until all the requests have been processed or time out.
+
+## Strategy ##
+
