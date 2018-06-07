@@ -1,4 +1,4 @@
-Combined the runtime statistics collected from the previous slots(NodeSelectorSlot, ClusterNodeBuilderSlot, and StatistcSlot), FlowSlot will use pre-set rules to decide whether the incoming requests should be blocked.
+Combined the runtime statistics collected in the previous slots(NodeSelectorSlot, ClusterNodeBuilderSlot, and StatistcSlot), FlowSlot will use pre-set rules to decide whether the incoming requests should be blocked.
 
 SphU.entry (the resource name) will throw FlowException if any rule is triggered.  user can customize his own logic by catching FlowException. 
 
@@ -42,15 +42,42 @@ When qps exceeds the threshold, we will take actions to control the incoming req
 
 1.　Immediately reject(RuleConstant.CONTROL_BEHAVIOR_DEFAULT)
 	This is the default behavior.  The exceeded request is rejected immediately and the FlowException is thrown
+
 2.　Warmup（RuleConstant.CONTROL_BEHAVIOR_WARM_UP)
 	If the usage of system has been low for a while, and a large amount of requests comes, the system might not be able to handle all these requests at once. However if we steady increase the incoming request, the system can warm up and finally be able to handle all the requests.
 	This warmup period can be configured by setting the field "warmUpPeriodSec" in flowrule.
-	<img src="https://github.com/alibaba/Sentinel/wiki/image/warmup.gif" width="300" height="230" />
+
+<img src="https://github.com/alibaba/Sentinel/wiki/image/warmup.gif" width="300" height="230" />
 　
 3.Rate limiter(RuleConstant.CONTROL_BEHAVIOR_RATE_LIMITER)
 	This strategy strictly controls the interval between requests. In other words, it allows requests to pass at a stable rate.
-	<img src="https://github.com/alibaba/Sentinel/wiki/image/queue.gif" width="300" height="200" />
-	This strategy is an implement of leaky bucket (https://en.wikipedia.org/wiki/Leaky_bucket). It is used to handle the request at a stable rate and is often used in burst traffic. For instance, Message. When a large number of requests beyond the system’s capacity arrive at the same time, the system using this strategy will handle requests and its fixed rate until all the requests have been processed or time out.
+
+<img src="https://github.com/alibaba/Sentinel/wiki/image/queue.gif" width="300" height="200" />
+
+	This strategy is an implement of leaky bucket (https://en.wikipedia.org/wiki/Leaky_bucket). It is used to handle the request at a stable rate and is often used to procesing burst requests instead of rejecting them. For instance, Message. When a large number of requests arrive at the same time, the system can handle all these incoming requests at its fixed rate.
 
 ## Strategy ##
+We use the NodeSelectorSlot to establish the paths of resources; ClusterNodeBuilderSlot to collect the caller's run time data.
+
+### by the caller
+When calling ContextUtil.enter (resourceName, origin), the parameter origin indicates the identity of the caller. ClusetNodeBuilderSlot will collect this info, and use it to do flow control.
+
+This information can be displayed by following command: 
+``` 
+id: nodeA
+idx origin  threadNum passedQps blockedQps totalQps aRt   1m-passed 1m-blocked 1m-total 
+1   caller1 0         0         0          0        0     0         0          0        
+2   caller2 0         0         0          0        0     0         0          0        
+```   
+The origin, can be defined by the field "limitApp" in Flow Rule. This field has following values:
+
+-  default
+	No specific caller. If the total value of this resource  exceeds the threshold defined in this rule, the incoming request will be blocked.
+-  <<origin>>
+	A specific caller has exceeds the threshold defined in the rule
+-  other
+	This rules applies to requests that come from a caller that is not  in the origins defined explictiely for this resource. 
+
+
+
 
