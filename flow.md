@@ -78,6 +78,18 @@ The origin, can be defined by the field "limitApp" in Flow Rule. This field has 
 -  other
 	This rules applies to requests that come from a caller that is not  in the origins defined explictiely for this resource. 
 
+### by the entrance
+The path is maintained in NodeSelectorSlot. for example, the resource nodea can comes from either entrance1 or entrance2.
+``` 
+     	          machine-root
+                    /       \   
+                   /         \
+             Entrance1     Entrance2
+                /             \
+               /               \
+      DefaultNode(nodeA)   DefaultNode(nodeA)
+``` 
+We can shape the flow by setting the field "strategy" to RuleConstant.CHAIN, and "ref_identity" to a specified entrance.
 
-
-
+### by other resource
+For instance, two resources will access to the same database record. ResourceA will read records from the database, resource will write records to the database. The frequency of ResourceA accessing the database depends on ResourceB. We can achieve this by configuring a rule for ResourceA with the value of “strategy” field as RuleConstant.RELATE, and the value of “ref_identity“ as ResourceB.
