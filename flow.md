@@ -1,4 +1,4 @@
-Combined the runtime statistics collected from the previous slots(NodeSelectorSlot, ClusterNodeBuilderSlot, and StatistcSlot), FlowSlot will use pre-set rules to decide whether the incoming requests should be blocked.
+Combined the runtime statistics collected FlowSlot will use pre-set rules to decide whether the incoming requests should be blocked.
 
 SphU.entry (the resource name) will throw FlowException if any rule is triggered.  user can customize his own logic by catching FlowException. 
 
