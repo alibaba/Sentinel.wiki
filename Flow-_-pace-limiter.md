@@ -2,9 +2,9 @@
 
 If RuleConstant.CONTROL_BEHAVIOR_RATE_LIMITER is set, request will pass at a fixed rate. 
 
-When a new request arrives, the flow rule checks whether the interval between the new request and the previous request. If the interval is longer than the setting, the request can pass; otherwise, sentinel will calculate the waiting time for this request. If the waiting time is longer than the “timeout” set in the rule, the request will be rejected immediately.
+When a new request arrives, the flow rule checks whether the interval between the new request and the previous request. If the interval is longer than the value in the rule, the request can pass; otherwise, sentinel will calculate the waiting time for this request. And if the request has to wait longer than the “timeout” value in the rule, the request will be rejected immediately.
 
-Pace limiter is widely used for pulsed flow. When a large amount of traffic arrives, the system does not process all these requests at once but handles these requests steadily in the following seconds.
+Pace limiter is widely used for pulsed flow. When a large amount of traffic arrives, the system does not process all requests at once but handles these requests steadily in the following seconds.
 
 ## Demo
 
@@ -17,9 +17,8 @@ rule1.setControlBehavior(RuleConstant.CONTROL_BEHAVIOR_RATE_LIMITER);
 rule1.setCount(10);
 rule1.setMaxQueueingTimeMs(20*1000);
 ```
-Note that when the pace limiter can be only used in the rules using 'RuleConstant.GRADE_QPS`, otherwise the rule will not take effect. 
-Count is set to 10, which means that 10 requests per second are allowed to pass at the maximum,  and the average interval of request is 1000/10=100ms; and the time out is set to 20*1000ms, 20 seconds.
-
+Note: Pace limiter can be only used in the rules using 'RuleConstant.GRADE_QPS`, otherwise the rule will not take effect. 
+Count is set to 10, which means that 10 requests are allowed to pass at the maximum per second,  the average interval of request is 1000/10=100ms; and the time out is set to 20*1000ms, 20 seconds.
 
 2. `simulatePulseFlow()` simulates 100 request arriving at almost the same time
 
