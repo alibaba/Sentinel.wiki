@@ -11,7 +11,7 @@
 [匀速器Demo](https://github.com/alibaba/Sentinel/blob/master/demo/src/main/java/com/alibaba/csp/sentinel/demo/flow/WarmUpFlowDemo.java)是一个如何使用匀速器的例子。
 
 这个例子示范的步骤如下:
-1. `initFlowRule()`这个函数里面，通过设置下面几个参数:
+1. `paceFlowRule()`这个函数里面，通过设置下面几个参数:
 
 ```
 rule1.setGrade(RuleConstant.GRADE_QPS);
@@ -23,7 +23,7 @@ rule1.setMaxQueueingTimeMs(20*1000);
 
 2. `simulatePulseFlow()`这个函数，模拟了几乎同时到来的100个请求
 
-## 3 如何观测例子效果
+3. 效果
 
 我们来看一下运行结果:
 ```
@@ -40,4 +40,5 @@ done
 pass:100 block:0
 ```
 
-我们可以看到，这100个请求，都以匀速100ms的速度依次通过，并且没有阻塞。
+我们可以看到，这100个请求，都以匀速100ms的速度依次通过，并且没有阻塞。和`RuleConstant.CONTROL_BEHAVIOR_RATE_LIMITER`相比较，同样的流量，仅会通过10个。
+
