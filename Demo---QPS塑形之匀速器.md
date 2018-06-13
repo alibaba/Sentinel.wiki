@@ -8,9 +8,7 @@
 
 ## 2 如何运行例子
 
-[匀速器Demo](https://github.com/alibaba/Sentinel/blob/master/demo/src/main/java/com/alibaba/csp/sentinel/demo/flow/WarmUpFlowDemo.java)是一个如何使用匀速器的例子。
-
-这个例子示范的步骤如下:
+[匀速器Demo](https://github.com/alibaba/Sentinel/blob/master/demo/src/main/java/com/alibaba/csp/sentinel/demo/flow/WarmUpFlowDemo.java)是一个如何使用匀速器的例子。这个例子示范的步骤如下:
 1. `paceFlowRule()`这个函数里面，通过设置下面几个参数:
 
 ```
