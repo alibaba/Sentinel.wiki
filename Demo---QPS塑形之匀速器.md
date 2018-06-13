@@ -38,5 +38,8 @@ done
 pass:100 block:0
 ```
 
-我们可以看到，这100个请求，都以匀速100ms的速度依次通过，并且没有阻塞。和`RuleConstant.CONTROL_BEHAVIOR_RATE_LIMITER`相比较，同样的流量，仅会通过10个。
+我们可以看到，这100个请求，都以匀速100ms的速度依次通过，并且没有阻塞。
+
+4.和默认的行为对比
+我们通过`defaultFlowRule()~里，将该规则设为`RuleConstant.CONTROL_BEHAVIOR_RATE_LIMITER`，再运行同样的流量。这个时候检查结果，将会发现同样的流量，默认行为仅会通过10个。
 
