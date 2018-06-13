@@ -1,6 +1,6 @@
 ## Introduction
 
-If RuleConstant.CONTROL_BEHAVIOR_RATE_LIMITER is set, request will pass ng at a fixed rate. 
+If RuleConstant.CONTROL_BEHAVIOR_RATE_LIMITER is set, request will pass at a fixed rate. 
 
 When a new request arrives, the flow rule checks whether the interval between the new request and the previous request. If the interval is larger, the request can pass; otherwise, sentinel will calculate the waiting time for this request to pass. If the calculated time is longer than the “timeout” set in the rule, the request will be rejected immediately.
 
