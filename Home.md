@@ -9,9 +9,7 @@ See the Wiki for full documentation, examples, operational details and other inf
 See the Javadoc for the API.
 
 ## Communication
-Google Group: HystrixOSS
-Twitter: @HystrixOSS
-GitHub Issues
+
 
 ## What does it do?
 
