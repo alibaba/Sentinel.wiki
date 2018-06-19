@@ -1,6 +1,6 @@
 ## 1 Introduction
 
-Requests arriving at the pulse may drag down long idle systems even though it can handle much more requests in stable period. This situation usually happens in scenarios that require extra time to initialize, for example, db establishes a connection; connects to a remote service, and so on.
+Requests arriving at pulse may drag down long idle systems even though it can handle much more requests in stable period. This situation usually happens in scenarios that require extra time to initialize, for example, db establishes a connection; connects to a remote service, and so on.
 
 That’s why we need “warm up”.
 
