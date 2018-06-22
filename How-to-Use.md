@@ -17,4 +17,26 @@
 
 ## "Hello world"
 
+The following 
+```java
+
+public void helloWorld() {
+	Entry entry = null;
+	try {
+		// Resource name that can identify the protected logic
+		entry = SphU.entry("HelloWorld");
+		/**
+		 * BIZ Logic that need protection
+		 */
+	} catch (BlockException e) {
+		/**
+		 * Fail to entry, blocked by rules
+		 */
+	} finally {
+	if (entry != null) {
+		entry.exit();
+	}
+}
+
+```
 ## 
