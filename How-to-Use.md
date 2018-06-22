@@ -1,6 +1,6 @@
 ## Contents
 
-* ["Hello world"]
+* ["Hello world"](https://github.com/alibaba/Sentinel/wiki/How-to-Use#hello-world)
 * [Resource]
 * [How it works](https://github.com/alibaba/Sentinel/wiki/How-it-works)
 * [Flow Control & Shapping](https://github.com/alibaba/Sentinel/wiki/Flow-Control-&-Flow-Shaping)
