@@ -17,7 +17,7 @@
 
 ## "Hello world"
 
-The following 
+The following  is a basic “Hello World” implementation of a resource definition:
 ```java
 
 public void helloWorld() {
@@ -33,10 +33,16 @@ public void helloWorld() {
 		 * Fail to entry, blocked by rules
 		 */
 	} finally {
-	if (entry != null) {
-		entry.exit();
+		if (entry != null) {
+			entry.exit();
+		}
 	}
 }
 
 ```
+
+or we can also use 'if' and 'else' to define resource:
+```java
+```
+
 ## 
