@@ -30,7 +30,7 @@ public void helloWorld() {
 		 */
 	} catch (BlockException e) {
 		/**
-		 * Fail to entry, blocked by rules
+		 * Fail to enter, blocked by rules
 		 */
 	} finally {
 		if (entry != null) {
@@ -43,6 +43,21 @@ public void helloWorld() {
 
 or we can also use 'if' and 'else' to define resource:
 ```java
+public void helloWorld(){
+  if(SphO.entry("HelloWorld")){
+    try {
+      /**
+      *  BIZ Logic that need protection
+      */
+    } finally {
+      SphO.exit();
+    }
+  }else{
+   /**
+	 * Fail to enter, blocked by rules
+   */
+  }
+}
 ```
 
 ## 
