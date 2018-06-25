@@ -1,5 +1,5 @@
 
-Sentinel的介绍！！！！　要好好地写
+根据ｑｉｎｇｙｕｎ的意见，这个是Sentinel的介绍！！！！　要好好地写
 
 # What Is Sentinel ?
 # What Is Sentinel For?
