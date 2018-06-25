@@ -1,7 +1,7 @@
 ## Contents
 
 * ["Hello world"](https://github.com/alibaba/Sentinel/wiki/How-to-Use#hello-world)
-* [Resource]
+* [Resource](https://github.com/alibaba/Sentinel/wiki/How-to-Use#resource)
 * [How it works](https://github.com/alibaba/Sentinel/wiki/How-it-works)
 * [Flow Control & Shapping](https://github.com/alibaba/Sentinel/wiki/Flow-Control-&-Flow-Shaping)
 * [Flow Shaping: Pace Limiter](https://github.com/alibaba/Sentinel/wiki/Flow-Shaping:-Pace-Limiter)
@@ -9,7 +9,7 @@
 * [Degrade](https://github.com/alibaba/Sentinel/wiki/Degrade)
 * System Protection
 * Admin Console
-* Rules Management
+* [Rules Management](https://github.com/alibaba/Sentinel/wiki/Dynamic-Rule-Configuration)
 * Extension
 * [Adapt to Other Frameworks]
 * Demos 
@@ -19,7 +19,6 @@
 
 The following  is a basic “Hello World” implementation of a resource definition:
 ```java
-
 public void helloWorld() {
 	Entry entry = null;
 	try {
@@ -60,7 +59,12 @@ public void helloWorld(){
 }
 ```
 
+Demos can be found in: [demo](https://github.com/alibaba/Sentinel/tree/master/demo)
+
 ## Resource
-sentinel有两个基础概念:资源和策略，对特定的资源采取不同的控制策略，起到保障应用稳定性的作用。sentinel提供了多个默认切入点覆盖了大部分使用场景，保证对应用的低侵入性；同时也支持硬编码或者自定义aop的方式来支持特定的使用需求。sentinel提供了全面的运行状态监控，实时监控资源的调用情况（qps、rt、限流降级等信息）。
+
+Resource is the key concept in sentinel. It can be anything in java code, a method, a service, or even a code snippet. Once a block is wrapped by API `SphO.entry(Resource name)` and `entry.exit()`  or `SphO.entry("HelloWorld")` and 'entry.exit()', a resource is created. For resources, sentinel provides real time metrics, and dynamic rules.
+
+Besides hard code API, Sentinel also provides proxies or AOP for most popular frameworks, you can use it without too much invasion. 
 
 ## 
