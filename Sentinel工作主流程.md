@@ -22,7 +22,7 @@
 
 这个slot主要负责收集资源的路径，并将这些资源的调用路径，以树状结构存储起来，用于根据调用路径来限流降级。
 
-```
+```java
  ContextUtil.enter("entrance1", "appA", null, EntryType.IN);
  Entry nodeA = SphU.entry("nodeA");
  if (nodeA != null) {
@@ -44,7 +44,7 @@
 
 注意，每个DefaultNode由资源ID和输入名称来标识。 换句话说，一个资源ID可以有多个不同入口的DefaultNode;
 
-```
+```java
   ContextUtil.enter("entrance1", "appA", null, EntryType.IN);
   Entry nodeA = SphU.entry("nodeA");
   if (nodeA != null) {
@@ -117,7 +117,7 @@ idx origin  threadNum passedQps blockedQps totalQps aRt   1m-passed 1m-blocked 1
 
 
 - 只有在显示的标注了EntryType.In的时候，才会生效。否则不会去拦截
-``` 
+``` java
  Entry e = SphU.entry("resourceName"，EntryType.IN);
 ``` 
 
