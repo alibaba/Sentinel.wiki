@@ -1,7 +1,7 @@
 ## Contents
 
 * ["Hello world"](https://github.com/alibaba/Sentinel/wiki/How-to-Use#hello-world)
-* [Resource & Strategy]
+* [Resource]
 * [How it works](https://github.com/alibaba/Sentinel/wiki/How-it-works)
 * [Flow Control & Shapping](https://github.com/alibaba/Sentinel/wiki/Flow-Control-&-Flow-Shaping)
 * [Flow Shaping: Pace Limiter](https://github.com/alibaba/Sentinel/wiki/Flow-Shaping:-Pace-Limiter)
@@ -60,7 +60,7 @@ public void helloWorld(){
 }
 ```
 
-## Resource & Strategy
+## Resource
 sentinel有两个基础概念:资源和策略，对特定的资源采取不同的控制策略，起到保障应用稳定性的作用。sentinel提供了多个默认切入点覆盖了大部分使用场景，保证对应用的低侵入性；同时也支持硬编码或者自定义aop的方式来支持特定的使用需求。sentinel提供了全面的运行状态监控，实时监控资源的调用情况（qps、rt、限流降级等信息）。
 
 ## 
