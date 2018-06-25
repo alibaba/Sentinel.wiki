@@ -20,38 +20,38 @@ There are 3 kinds of rules: Flow rules, degrade rules, system rules.
 
 One resource can apply several rules
 
-2.降级规则
-[降级](https://github.com/alibaba/Sentinel/wiki/%E9%99%8D%E7%BA%A7)规则包含下面几个重要的属性：
+2.Degrade Rule
+[Degrade](https://github.com/alibaba/Sentinel/wiki/Degrade) has following fields：
 
-| field| 说明 |默认值
+| field| description|default value
 | :----: | :----| :----|
-| resource| 资源名，资源名是限流规则的作用对象 ||
-| count| 限流阈值 ||
-| grade| 根据RT降级还是根据异常比例降级 |RT|
-| timeWindow| 降级的时间||
+| resource| resource name ||
+| count| thredshold||
+| grade| down grade o RT or qps |RT|
+| timeWindow| timewindow when degradation happens||
 
-同一个资源可以同时有多个降级规则。
+
 
 3.系统保护规则
 
-### 查询已有的规则
+### query active rules
 
-运行下面命令，则会返回现有生效的规则：
+Run following command to query current active rules：
 
-curl http://localhost:8719/getRules?type=? 其中,type=flow则以JSON格式返回现有的限流塑形规则;degrade则返回现有生效的降级规则列表;system则发挥系统保护规则
+curl http://localhost:8719/getRules?type=? ,type=flow will return all flow rules in JSON format;degrade will return all degrade rule in JSON format;and system will return system rules.
 
 
-### 更改已有的规则
+### modify rules
 
-我们同时也可以通过下面命令，来修改已有规则：
+we can modify following rules via following command：
  
-curl http://localhost:8719/setRules?type=<XXXX>&data=<DATA>，其中,type可以输入flow,degrade　等方式来制定更改的规则种类，data则是对应的JSON格式的规则。
+curl http://localhost:8719/setRules?type=<XXXX>&data=<DATA>，data is the rules in JSON format.
 
-### 定制自己的持久化规则
+### Customize your persistent rules
 
-上面的规则配置，都是出于内存状态的。即如果应用发生了重启，这个规则就会失效。我们提供了开放的接口。你可以通过实现　[DataSource](https://github.com/alibaba/Sentinel/blob/master/sentinel-extension/src/main/java/com/alibaba/csp/sentinel/datasource/AbstractDataSource.java)的方式，来自定义自己的持久化规则。通常我们的建议有：
-1. 整合Diamond,动态的实时刷新配置规则
-2. 结合SQL,GitHub等来实现该规则
-3. 和Dashboard一起。
+All the rules configuration above are stored in memory, which means that rules will be lost if the application restart. Developer can implement [DataSource](https://github.com/alibaba/Sentinel/blob/master/sentinel-extension/src/main/java/com/alibaba/csp/sentinel/datasource/AbstractDataSource.java) to define his own persist rule logic.
 
-重要的例子请参考　＜ＴＯＤＯＴＯＤＯＴＯＤＯ＞
+1. Via Diamond. Sample can refer to: [Diamond](https://github.com/alibaba/Sentinel/tree/master/sentinel-adapter/diamond)
+2. Via SQL,GitHub, Sample ca refer to [TODO]
+3. Via Dashboard, sample can refer to [TODO]
+
