@@ -22,19 +22,19 @@ The following  is a basic “Hello World” implementation of a resource definit
 public void helloWorld() {
 	Entry entry = null;
 	try {
-		// Resource name that can identify the protected logic
-		entry = SphU.entry("HelloWorld");
-		/**
-		 * BIZ Logic that need protection
-		 */
+	　// Resource name that can identify the protected logic
+	　entry = SphU.entry("HelloWorld");
+	　/**
+	　 * BIZ Logic that need protection
+	 */
 	} catch (BlockException e) {
-		/**
-		 * Fail to enter, blocked by rules
-		 */
+	　/**
+	　 * Fail to enter, blocked by rules
+	　 */
 	} finally {
-		if (entry != null) {
-			entry.exit();
-		}
+	　if (entry != null) {
+	　　　entry.exit();
+	　}
 	}
 }
 
