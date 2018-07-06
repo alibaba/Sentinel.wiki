@@ -36,7 +36,7 @@
  	     machine-root
                  /     
                 /
-           Entrance1
+         EntranceNode1
               /
              /   
       DefaultNode(nodeA)
@@ -60,17 +60,15 @@
 ``` 
 以上代码将在内存中生成以下结构：
 ``` 
-     	          machine-root
-                    /       \   
+                   machine-root
                    /         \
-             Entrance1     Entrance2
-                /             \
-               /               \
-      DefaultNode(nodeA)   DefaultNode(nodeA)
+                  /           \
+          EntranceNode1   EntranceNode2
+                /               \
+               /                 \
+       DefaultNode(nodeA)   DefaultNode(nodeA)
 ``` 
-上面的结构可以通过调用 {@code
-“curl http：// localhost：8719 / tree？type = root”来显示
-}
+上面的结构可以通过调用`curl http://localhost:8719/tree?type=root`来显示：
 
 ``` 
 EntranceNode: machine-root(t:0 pq:1 bq:0 tq:1 rt:0 prq:1 1mp:0 1mb:0 1mt:0)
@@ -84,11 +82,8 @@ t:threadNum  pq:passQps  bq:blockedQps  tq:totalQps  rt:averageRt  prq: passRequ
 
 ##  ClusterNodebuilder
 
-此插槽保持资源运行统计信息（响应时间，qps，线程，计数，例外）以及原始呼叫者统计信息列表。 源调用者的名字由{@code Context.enter（entryname，origin）}标记。
-{@code
-  curl http://localhost:8719/origin?id=xxxx
-}
- 
+此插槽保持资源运行统计信息（响应时间，qps，线程，计数，例外）以及原始呼叫者统计信息列表。 源调用者的名字由`Context.enter(entryname，origin)`标记，可通过如下命令查看某个资源不同调用者的访问情况：`curl http://localhost:8719/origin?id=xxxx`
+
 ``` 
 id: nodeA
 idx origin  threadNum passedQps blockedQps totalQps aRt   1m-passed 1m-blocked 1m-total 
@@ -96,10 +91,10 @@ idx origin  threadNum passedQps blockedQps totalQps aRt   1m-passed 1m-blocked 1
 2   caller2 0         0         0          0        0     0         0          0        
 ```   
 ## StatisticSlot 
-- clusterNode：资源唯一标识的clusternode的runtime 统计
-- origin：根据来自不同调用者的统计信息
-- defaultnode: 根据上下文条目名称和资源ID的runtime 统计
-- 入口的统计
+- clusterNode：资源唯一标识的clusternode的runtime 统计；
+- origin：根据来自不同调用者的统计信息；
+- defaultnode: 根据上下文条目名称和资源ID的runtime 统计；
+- 入口的统计。
 
 ## FlowSlot
 这个slot,主要根据预设的资源的统计信息，按照固定的次序，依次生效。如果一个资源对应两条或者多条规则，则会根据如下次序，依次检验，直到全部通过或者有一个规则生效为止:
@@ -115,12 +110,11 @@ idx origin  threadNum passedQps blockedQps totalQps aRt   1m-passed 1m-blocked 1
 
 注意这个功能的俩个限制:
 
-
-- 只有在显示的标注了EntryType.In的时候，才会生效。否则不会去拦截
+- 只对入口流量起作用（调用类型为`EntryType.IN`），对出口流量无效。可通过`SphU.entry()`指定调用类型，如果不指定，默认是`EntryType.OUT`.
 ``` java
- Entry e = SphU.entry("resourceName"，EntryType.IN);
+ Entry entry = SphU.entry("resourceName"，EntryType.IN);
 ``` 
 
-- 只在linux操作系统生效
+- 只在Unix like的操作系统生效
 
 
