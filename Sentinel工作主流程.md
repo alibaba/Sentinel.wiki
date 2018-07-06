@@ -16,20 +16,19 @@
 
 [degradeslot:降级槽](https://github.com/alibaba/Sentinel/wiki/%E5%A6%82%E4%BD%95%E5%81%9A#degradeslot)
 
-
-
 ##  NodeSelectorSlot: 
 
 这个slot主要负责收集资源的路径，并将这些资源的调用路径，以树状结构存储起来，用于根据调用路径来限流降级。
 
 ```java
- ContextUtil.enter("entrance1", "appA", null, EntryType.IN);
+ ContextUtil.enter("entrance1", "appA");
  Entry nodeA = SphU.entry("nodeA");
  if (nodeA != null) {
     nodeA.exit();
  }
  ContextUtil.exit();
 ``` 
+上述代码通过`ContextUtil.enter()`创建了一个名为`entrance1`的上下文，同时指定调用发起者为`appA`；接着通过`SphU.entry()`请求一个token，如果该方法顺利执行没有抛`BlockException`，表明token请求成功。
 
 以上代码将在内存中生成以下结构：
 ```
@@ -45,13 +44,14 @@
 注意，每个DefaultNode由资源ID和输入名称来标识。 换句话说，一个资源ID可以有多个不同入口的DefaultNode;
 
 ```java
-  ContextUtil.enter("entrance1", "appA", null, EntryType.IN);
+  ContextUtil.enter("entrance1", "appA");
   Entry nodeA = SphU.entry("nodeA");
   if (nodeA != null) {
     nodeA.exit();
   }
   ContextUtil.exit();
-  ContextUtil.enter("entrance2", "appA", null, EntryType.IN);
+
+  ContextUtil.enter("entrance2", "appA");
   nodeA = SphU.entry("nodeA");
   if (nodeA != null) {
     nodeA.exit();
@@ -115,6 +115,6 @@ idx origin  threadNum passedQps blockedQps totalQps aRt   1m-passed 1m-blocked 1
  Entry entry = SphU.entry("resourceName"，EntryType.IN);
 ``` 
 
-- 只在Unix like的操作系统生效。
+- 只在Unix like的操作系统上生效。
 
 
