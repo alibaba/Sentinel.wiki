@@ -1,9 +1,9 @@
 When an entry is created, a series of slots are created as well. These slots have different responsibilities, some for tracing; some for collecting and calculating run-time information, some for controlling flow;some for authorization, etc. Users can customize his own logic by adding slots based on following 3 fundamental slots.
 
-<img src="https://github.com/alibaba/Sentinel/blob/master/doc/image/slots.gif" width="600" height="250" />
+<img src="https://github.com/alibaba/Sentinel/blob/master/doc/image/slots.gif" width="600" />
 
 ##  NodeSelectorSlot: trace nodes and form a calling tree in the memory
-```
+```java
  ContextUtil.enter("entrance1", "appA", null, EntryType.IN);
  Entry nodeA = SphU.entry("nodeA");
  if (nodeA != null) {
@@ -16,7 +16,7 @@ Above code will generate following structure in memory:
  	     machine-root
                  /     
                 /
-           Entrance1
+         EntranceNode1
               /
              /   
       DefaultNode(nodeA)
@@ -39,15 +39,15 @@ Each DefaultNode is identified by both the resource id and enter name. In other 
 ``` 
 Above code will generate the following structure in memory:
 ``` 
-     	          machine-root
-                    /       \   
+                   machine-root
                    /         \
-             Entrance1     Entrance2
-                /             \
-               /               \
-      DefaultNode(nodeA)   DefaultNode(nodeA)
+                  /           \
+          EntranceNode1   EntranceNode2
+                /               \
+               /                 \
+       DefaultNode(nodeA)   DefaultNode(nodeA)
 ``` 
-The calling trace can be displayed by calling "curl http://localhost:8719/tree?type=root".
+The calling trace can be displayed by calling `curl http://localhost:8719/tree?type=root`.
 ``` 
 EntranceNode: machine-root(t:0 pq:1 bq:0 tq:1 rt:0 prq:1 1mp:0 1mb:0 1mt:0)
 -EntranceNode1: Entrance1(t:0 pq:1 bq:0 tq:1 rt:0 prq:1 1mp:0 1mb:0 1mt:0)
@@ -63,9 +63,7 @@ This slot maintains resource running statistics (response time, qps, thread, cou
 
 
 The information can be displayed by calling url: 
-{@code
-  curl http://localhost:8719/origin?id=xxxx
-} 
+`curl http://localhost:8719/origin?id=xxxx` 
 ``` 
 id: nodeA
 idx origin  threadNum passedQps blockedQps totalQps aRt   1m-passed 1m-blocked 1m-total 
