@@ -22,7 +22,7 @@ Above code will generate following structure in memory:
       DefaultNode(nodeA)
 ```
 Each DefaultNode is identified by both the resource id and enter name. In other words, one resource id, may have multiple default nodes distinguished by enter name declared in ContextUtil.enter(name)
-```
+```java
   ContextUtil.enter("entrance1", "appA", null, EntryType.IN);
   Entry nodeA = SphU.entry("nodeA");
   if (nodeA != null) {
