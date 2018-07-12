@@ -13,7 +13,7 @@ Index:
 
 # Sentinel可以做什么
 Sentinel用于解决下面的场景:
-* 控制流量的个数和速度,请求并发数等
+* 通过实时的统计，控制流量的个数和速度,请求并发数等
 <img src="https://github.com/alibaba/Sentinel/wiki/image/limitflow.gif" width="300" height="300" />
 
 * 通过RT, Exception比例，实时的判断服务链路中不可靠的点，进行降级
