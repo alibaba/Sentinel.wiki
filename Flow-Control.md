@@ -1,8 +1,8 @@
 # Index
 
 - [Introduction](#Introduction)
-- [基于阈值类型的流量控制](#基于阈值类型的限流)
-- [基于调用关系的流量控制](#基于调用关系的限流)
+- [Flow Control by Thread/QPS](#Flow Control by Thread/QPS)
+- [Flow Control by Call Path](#Flow Control by Call Path)
 
 # Introduction
 Combined run time statistics collected in previous slots, FlowSlot will use pre-set rules to decide whether the incoming requests should be controlled.
@@ -18,7 +18,7 @@ grade
 strategy
 ```
 
-<<TODO: Add book marks>>
+# Flow Control by Thread/QPS
 
 ## grade ##
 Grade is defined by grade field in FlowRule. Here, 0 for maximum concurrent thread count and 1 for request count per second. Both concurrent thread count and request count are collected in runtime, and we this info can be checked by following command:
