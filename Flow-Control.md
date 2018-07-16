@@ -1,7 +1,7 @@
 # Index
 
 - [Introduction](#Introduction)
-- [Flow Control by Thread/QPS](#Flow Control by Thread/QPS)
+- [Flow Control by Thread/QPS](#flow-control-by-threadqps)
 - [Flow Control by Call Path](#Flow Control by Call Path)
 
 # Introduction
@@ -63,7 +63,7 @@ When qps exceeds the threshold, we will take actions to control the incoming req
 
 	This strategy is an implement of leaky bucket (https://en.wikipedia.org/wiki/Leaky_bucket). It is used to handle the request at a stable rate and is often used to procesing burst requests instead of rejecting them. For instance, Message. When a large number of requests arrive at the same time, the system can handle all these incoming requests at its fixed rate.
 
-## Strategy ##
+# Flow Control by Call Path
 We use the NodeSelectorSlot to establish the paths of resources; ClusterNodeBuilderSlot to collect the caller's run time data.
 
 ### by caller
