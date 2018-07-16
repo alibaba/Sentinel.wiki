@@ -37,7 +37,7 @@ The benefit of using thread pool is that, it can walk away gracefully when time 
 
 Compared to semaphore, we prefer to use counter. it is much easy to implement and can achieve the same effect.
 
-### QPS Shaping ###
+### QPS ###
 When qps exceeds the threshold, we will take actions to control the incoming request, and is configured by "controlBehavior" field in flowrule
 
 1.　Immediately reject(RuleConstant.CONTROL_BEHAVIOR_DEFAULT)
@@ -59,7 +59,7 @@ When qps exceeds the threshold, we will take actions to control the incoming req
 ## Strategy ##
 We use the NodeSelectorSlot to establish the paths of resources; ClusterNodeBuilderSlot to collect the caller's run time data.
 
-### by the caller
+### by caller
 When calling ContextUtil.enter (resourceName, origin), the parameter origin indicates the identity of the caller. ClusetNodeBuilderSlot will collect this info, and use it to do flow control.
 
 This information can be displayed by following command: 
@@ -78,7 +78,7 @@ The origin, can be defined by the field "limitApp" in Flow Rule. This field has 
 -  other
 	This rules applies to requests that come from a caller that is not  in the origins defined explictiely for this resource. 
 
-### by the entrance
+### by entrance
 The path is maintained in NodeSelectorSlot. for example, the resource nodea can comes from either entrance1 or entrance2.
 ``` 
      	          machine-root
@@ -91,5 +91,5 @@ The path is maintained in NodeSelectorSlot. for example, the resource nodea can 
 ``` 
 We can shape the flow by setting the field "strategy" to RuleConstant.CHAIN, and "ref_identity" to a specified entrance.
 
-### by other resource
+### by related resource
 For instance, two resources will access to the same database record. ResourceA will read records from the database, resource will write records to the database. The frequency of ResourceA accessing the database depends on ResourceB. We can achieve this by configuring a rule for ResourceA with the value of “strategy” field as RuleConstant.RELATE, and the value of “ref_identity“ as ResourceB.
