@@ -1,13 +1,11 @@
-Combined run time statistics collected in the previous slots, FlowSlot will use pre-set rules to decide whether the incoming requests should be blocked.
+Combined run time statistics collected in previous slots, FlowSlot will use pre-set rules to decide whether the incoming requests should be controlled.
 
 SphU.entry (the resource name) will throw FlowException if any rule is triggered. User can customize his own logic by catching this exception. 
 
-One resource can have multiple flow rules. FlowSlot traverses these rules until one of them is triggered or all rules have been traversed.
-
-Each FlowRule is mainly composed of the 2 factors: grade, strategy; we can combine these factors to achieve different effects.
+One resource can have multiple flow rules. FlowSlot traverses these rules until one of them is triggered or all rules have been passed.
 
 ```
-identity：resource name
+resource：resource name
 count:thredholds
 grade
 strategy
@@ -16,19 +14,21 @@ strategy
 <<TODO: Add book marks>>
 
 ## grade ##
-The grade is defined by the grade field in FlowRule. Here, 0 for thread isolation and 1 for request count shaping. Both thread count and request count are collected in real runtime, and we can view these statistics by following command:
-``` 
- curl http：// localhost：8719 / tree？type = root`
+Grade is defined by grade field in FlowRule. Here, 0 for maximum concurrent thread count and 1 for request count per second. Both concurrent thread count and request count are collected in runtime, and we this info can be checked by following command:
+```shell
+ curl http：// localhost：8719 / tree？type = root
+```
+```
  idx id    thread pass  blocked   success total aRt   1m-pass   1m-block   1m-all   exeption   
 2   abc647 0      460    46          46   1    27      630       276        897      0
 ``` 
-Thread for the count of threads that is currently processing the resource; pass for the count of incoming request within one second; blocked for the count of requests blocked within one second; success for the count of the requests successfully within one second; RT for the average response time of the requests within a second; total for the sum of incoming requests and blocked requests  within one second; 1m-pass is for the count of incoming requests within one minute; 1m-block is for the count of a request blocked within one minute; 1m -all is the total of incoming and blocked requests within 1 minute; exception is for the count of exceptions in one second.
+threads for thread count which is currently processing the resource; pass for the count of incoming request within one second; blocked for the count of requests blocked within one second; success for the count of the requests successfully within one second; RT for the average response time of the requests within a second; total for the sum of incoming requests and blocked requests  within one second; 1m-pass is for the count of incoming requests within one minute; 1m-block is for the count of a request blocked within one minute; 1m -all is the total of incoming and blocked requests within 1 minute; exception is for the count of exceptions in one second.
 
-### Thread isolation ###
+### Concurrent Thread count###
 
-This stage is usually used to protect resources from occupying. If a resource takes long time to finish, threads will begin to occupy. The longer the response takes, the more threads occupy. 
+This stage is usually used to protect resources from occupying. If a resource takes long time to finish, threads blocked in this resource will begin to occupy. The longer the response takes, the more threads may occupy. 
 
-Besides counter, thread pool or semaphore can also be used to achieve this.
+Besides counter, there are 2 other ways to achieve this, thread pool or semaphore.
 
 - Thread pool: Allocate a thread pool to handle these resource. When there is no more idle thread in the pool, the request is rejected without affecting other resources.
 - Semaphore: Use semaphore to control the concurrent count of the threads in this resource.
