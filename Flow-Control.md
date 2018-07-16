@@ -2,7 +2,7 @@
 
 - [Introduction](#Introduction)
 - [Flow Control by Thread/QPS](#flow-control-by-threadqps)
-- [Flow Control by Call Path](#Flow Control by Call Path)
+- [Flow Control by Call Path](#Flow-Control#flow-control-by-call-path)
 
 # Introduction
 Combined run time statistics collected in previous slots, FlowSlot will use pre-set rules to decide whether the incoming requests should be controlled.
