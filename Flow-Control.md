@@ -1,3 +1,10 @@
+# Index
+
+- [Introduction](#Introduction)
+- [基于阈值类型的流量控制](#基于阈值类型的限流)
+- [基于调用关系的流量控制](#基于调用关系的限流)
+
+# Introduction
 Combined run time statistics collected in previous slots, FlowSlot will use pre-set rules to decide whether the incoming requests should be controlled.
 
 SphU.entry (the resource name) will throw FlowException if any rule is triggered. User can customize his own logic by catching this exception. 
