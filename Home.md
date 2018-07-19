@@ -40,12 +40,13 @@ Circuit breaking is used to detect failures and encapsulates the logic of preven
 [Netflix](https://github.com/Netflix/Hystrix/wiki#what-problem-does-hystrix-solve) chose the use of threads and thread-pools to achieve isolation. The main benefit of thread pools is that the isolation is clean.
 
 However, Sentinel uses following principles to implement circuit breaking:
-* Control max concurrency threads
+
+### Control max concurrency threads
 Unlike using thread pools, Sentinel reduces the impact of unstable resources by restricting the number of concurrent threads.
 
 When response time of a resource becomes longer, threads will start to occupy. When the number of threads accumulates to a certain amount, new incoming requests will be rejected. Vice versa, when the resource restores and become stable, the occupied thread will be reduced as well, and new requests will be accepted. 
 
 Using restricting concurrent threads instead of thread pool can avoid pre-allocating the size of thread pool and avoid the computational overhead such as the queueing, scheduling, and context switching.
 
-* Degrade 
+### Degrade 
 
