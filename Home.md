@@ -20,9 +20,32 @@ Once it is wrapped by Sentinel API, it is a resource, and can apply for protecti
 ## Rules
 How sentinel can protect resource is defined by rules, such as flow control,concurrency, circuit breaking etc. Rules can be dynamic changed, and take effect in real-time.
 
-# Features and Design Principles 
+# Features and Principles 
 ## Flow Control
+Sentinel can make the application to handle random incoming requests to the appropriate shape as needed.
+<img src="https://github.com/alibaba/Sentinel/wiki/image/limitflow.gif" width="640" height="360" />
 
-## 
+## Principles of Flow Control
+Flow control is based on following statistics:
+* Calling path between resources
+* Runtime metrics such as QPS, thread pool, system load, etc.
+* Desired actions to take, such as reject, queue, etc.
 
-# How Does Sentinel Accomplish Its Goals?
+Sentinel allow applications combine all these statistics flexibly. 
+
+## Circuit Breaking and Concurrency
+
+Circuit breaking is used to detect failures and encapsulates the logic of preventing a failure from constantly recurring, during maintenance, temporary external system failure or unexpected system difficulties. 
+
+[Netflix](https://github.com/Netflix/Hystrix/wiki#what-problem-does-hystrix-solve) chose the use of threads and thread-pools to achieve isolation. The main benefit of thread pools is that the isolation is clean.
+
+However, Sentinel uses following principles to implement circuit breaking:
+* Control max concurrency threads
+Unlike using thread pools, Sentinel reduces the impact of unstable resources by restricting the number of concurrent threads.
+
+When response time of a resource becomes longer, threads will start to occupy. When the number of threads accumulates to a certain amount, new incoming requests will be rejected. Vice versa, when the resource restores and become stable, the occupied thread will be reduced as well, and new requests will be accepted. 
+
+Using restricting concurrent threads instead of thread pool can avoid pre-allocating the size of thread pool and avoid the computational overhead such as the queueing, scheduling, and context switching.
+
+* Degrade 
+
