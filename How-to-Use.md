@@ -11,7 +11,7 @@
   * [定制规则推送方式](https://github.com/alibaba/Sentinel/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8#%E5%AE%9A%E5%88%B6%E8%87%AA%E5%B7%B1%E7%9A%84%E6%8C%81%E4%B9%85%E5%8C%96%E8%A7%84%E5%88%99)
 
 
-# 简介
+# Introduction
 使用sentinel来进行资源保护，主要分为两个步骤:
 1. 定义资源
 2. 定义规则
