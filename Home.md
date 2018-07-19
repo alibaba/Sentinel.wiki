@@ -3,9 +3,7 @@
 
 # What Is Sentinel?
 
-With the popularity of distributed systems, the stability between services is becoming more important than ever before. Sentinel takes "flow" as breakthrough point, and  wrap points of access between methods, services, even code snippets, 
-and works on multiple fields including flow control, concurrency, circuit breaking, load protection, to protect service stability.
-
+With the popularity of distributed systems, the stability between services is becoming more important than ever before. Sentinel is a library that takes "flow" as breakthrough point, works on multiple fields including flow control, concurrency, circuit breaking, load protection, to protect service stability.
 
 ## History of Sentinel
 * 2012, Sentinel was first used in Alibaba's application. Its main purpose is for flow control.
@@ -23,6 +21,8 @@ Once it is wrapped by Sentinel API, it is a resource, and can apply for protecti
 How sentinel can protect resource is defined by rules, such as flow control,concurrency, circuit breaking etc. Rules can be dynamic changed, and take effect in real-time.
 
 # Features and Design Principles 
+## Flow Control
 
+## 
 
 # How Does Sentinel Accomplish Its Goals?
