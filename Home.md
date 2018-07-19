@@ -49,4 +49,5 @@ When response time of a resource becomes longer, threads will start to occupy. W
 Using restricting concurrent threads instead of thread pool can avoid pre-allocating the size of thread pool and avoid the computational overhead such as the queueing, scheduling, and context switching.
 
 ### Degrade 
+Besides restricting the concurrent threads, downgrade unstable resources by response time is also an effective way to do circuit breaking. When the response time of resource is too long, all access to the resource will be rejected in the specified time window.
 
