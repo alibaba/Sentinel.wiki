@@ -12,13 +12,14 @@
 
 
 # Introduction
-使用sentinel来进行资源保护，主要分为两个步骤:
-1. 定义资源
-2. 定义规则
 
-这里的原则是，先把可能需要保护的资源定义好，之后再配置规则。我们也可以理解为，只要有了资源，我们就可以灵活的定义各种流量控制规则。我们在编码的时候，只需要考虑这个代码是否需要保护，如果需要保护，就将之定义为一个资源。
+There are mainly 2 steps to use Sentinel:
+1. Define resource
+2. Define rules
 
-对于主流的框架，我们提供适配，只需要按照适配中的说明配置，sentinel就会默认为它们定义资源。
+These two steps don’t have to be synchronized. As long as the resources are defined, you can add rules as necessary. Resources can be applied to multiple rules simultaneously.
+
+Sentinel provides adaptions to popular frameworks as well. Services and methods provided by these framework are defined as resources by default after introduce the adapter extension. 
 
 # 定义资源
 
