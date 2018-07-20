@@ -71,7 +71,7 @@ Sentinel provides APIs for users to modify their rules which can be integrated w
 
 ## Definitions of Rule
 
-There are 3 kinds：**Flow control rule**、**Circuit breaking rule**以及**System protection rule**。
+There are 3 kinds：**Flow control rule**、**Circuit breaking rule**　and **System protection rule**。
 
 ### Flow control rule (FlowRule)
 
@@ -81,7 +81,7 @@ key fields：
 | field| description|default value
 | :----: | :----| :----|
 | resource| resource name, defined in entry() ||
-| count| thredhold ||
+| count| threshold ||
 | grade| calculated by QPS or concurrent thread count |QPS|
 | limitApp| refer to specified caller|default|
 | strategy| by resource itself or other resource (refResource)，or entry (refResource)|resource itself|
@@ -115,7 +115,7 @@ Key fields:
 | field| description|default value
 | :----: | :----| :----|
 | resource| resource name ||
-| count| thredhold ||
+| count| threshold ||
 | grade| by response time or exception ratio |response time|
 | timeWindow| degrade time window||
 
@@ -140,11 +140,11 @@ More details can refer to :[Circuit Break](https://github.com/alibaba/Sentinel/w
 
 ### System protection rule (SystemRule)
 
-规则包含下面几个重要的属性：
+Key factors
 
-| field| 说明 |默认值
+| field| description |default value
 | :----: | :----| :----|
-| highestSystemLoad | 最大的Load1 |-1(不生效)|
+| highestSystemLoad | threshold of Load1 |-1(不生效)|
 | avgRt | 所有入口流量的平均相应时间 |-1(不生效)|
 | maxThread | 入口流量的最大并发数 |-1(不生效)|
 
