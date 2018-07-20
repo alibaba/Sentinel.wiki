@@ -45,7 +45,6 @@ Sentinel provides adaptions to popular frameworks as well. After introducing the
 ```
 ### Bool Mode
 ```java
-
   if(SphO.entry("helloworld")){
     try {
       /**
@@ -61,37 +60,38 @@ Sentinel provides adaptions to popular frameworks as well. After introducing the
     */
   }
 }
-
+```
 
 ### Adapters to Popular Frameworks
 
 Details please check: [Adapters to popular frameworks](https://github.com/alibaba/Sentinel/wiki/%E4%B8%BB%E6%B5%81%E6%A1%86%E6%9E%B6%E7%9A%84%E9%80%82%E9%85%8D)
 
 # Define Rules
-Sentinel 的所有规则都可以在内存态中动态地查询及修改，修改之后立即生效。同时 Sentinel 也提供相关 API，供用户来定制自己的规则策略。
+Sentinel provides APIs for users to modify their rules which can be integrated with various kinds of rule repository, such as configuration server, sql, etc.
 
-## 规则的定义
+## Definitions of Rule
 
-Sentinel 支持三种规则：**流量控制规则**、**熔断降级规则**以及**系统保护规则**。
+There are 3 kinds：**Flow control rule**、**Circuit breaking rule**以及**System protection rule**。
 
-### 流量控制规则 (FlowRule)
+### Flow control rule (FlowRule)
 
-#### 流量规则的定义:
-重要的属性：
+#### Definition:
+key fields：
 
-| field| 说明 |默认值
+| field| description|default value
 | :----: | :----| :----|
-| resource| 资源名，资源名是限流规则的作用对象 ||
-| count| 限流阈值 ||
-| grade| 限流阈值类型，是按照 QPS 还是线程数 |默认根据 QPS|
-| limitApp| 是否根据调用者来限流|否|
-| strategy| 判断的根据是资源自身，还是根据其它资源 (refResource)，还是根据链路入口 (refResource)|根据资源本身|
-| controlBehavior| 发生拦截后是直接拒绝，还是排队等待，还是慢启动模式|直接拒绝|
+| resource| resource name, defined in entry() ||
+| count| thredhold ||
+| grade| calculated by QPS or concurrent thread count |QPS|
+| limitApp| refer to specified caller|default|
+| strategy| by resource itself or other resource (refResource)，or entry (refResource)|resource itself|
+| controlBehavior| reject directly，queue，slow start up|reject directly|
 
-同一个资源可以同时有多个限流规则。
+one resource can apply more than 1 rules
 
-#### 通过代码定义流量控制规则
-理解上面规则的定义之后，我们可以通过调用API:FlowRuleManager.loadRules()来硬编码的定义流量控制规则
+#### API
+API:FlowRuleManager.loadRules() can be used to configure rules.
+
 ```java
 private static void initFlowQpsRule() {
         List<FlowRule> rules = new ArrayList<FlowRule>();
@@ -106,21 +106,23 @@ private static void initFlowQpsRule() {
     }
 ```
 
-更多的详细内容可以参见: [流量控制](https://github.com/alibaba/Sentinel/wiki/%E6%B5%81%E9%87%8F%E6%8E%A7%E5%88%B6)
+More details please refer to: [Flow control](https://github.com/alibaba/Sentinel/wiki/%E6%B5%81%E9%87%8F%E6%8E%A7%E5%88%B6)
 
-### 熔断降级降级规则 (DegradeRule)
+### Circuit Break (DegradeRule)
 
-规则包含下面几个重要的属性：
+Key fields:
 
-| field| 说明 |默认值
+| field| description|default value
 | :----: | :----| :----|
-| resource| 资源名，资源名是限流规则的作用对象 ||
-| count| 限流阈值 ||
-| grade| 根据RT降级还是根据异常比例降级 |RT|
-| timeWindow| 降级的时间||
+| resource| resource name ||
+| count| thredhold ||
+| grade| by response time or exception ratio |response time|
+| timeWindow| degrade time window||
 
-同一个资源可以同时有多个降级规则。
-理解上面规则的定义之后，我们可以通过调用API:DegradeRuleManager.loadRules()来硬编码的定义流量控制规则
+one resource can apply more than 1 rules
+
+### API
+API:DegradeRuleManager.loadRules() can be used to configure rules.
 ```java
  private static void initDegradeRule() {
         List<DegradeRule> rules = new ArrayList<DegradeRule>();
@@ -134,9 +136,9 @@ private static void initFlowQpsRule() {
         DegradeRuleManager.loadRules(rules);
     }
 ```
-更多详情可以参考:[熔断降级](https://github.com/alibaba/Sentinel/wiki/%E7%86%94%E6%96%AD%E9%99%8D%E7%BA%A7)
+More details can refer to :[Circuit Break](https://github.com/alibaba/Sentinel/wiki/%E7%86%94%E6%96%AD%E9%99%8D%E7%BA%A7)
 
-### 系统保护规则 (SystemRule)
+### System protection rule (SystemRule)
 
 规则包含下面几个重要的属性：
 
