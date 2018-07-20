@@ -1,13 +1,12 @@
 
-* [简介](https://github.com/alibaba/Sentinel/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8#%E7%AE%80%E4%BB%8B)
-* [定义资源](https://github.com/alibaba/Sentinel/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8#%E5%AE%9A%E4%B9%89%E8%B5%84%E6%BA%90)
-  * [抛出异常的方式定义资源](https://github.com/alibaba/Sentinel/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8#%E6%8A%9B%E5%87%BA%E5%BC%82%E5%B8%B8%E7%9A%84%E6%96%B9%E5%BC%8F%E5%AE%9A%E4%B9%89%E8%B5%84%E6%BA%90)
-  * [返回布尔值方式定义资源](https://github.com/alibaba/Sentinel/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8#%E8%BF%94%E5%9B%9E%E5%B8%83%E5%B0%94%E5%80%BC%E6%96%B9%E5%BC%8F%E5%AE%9A%E4%B9%89%E8%B5%84%E6%BA%90)
-  * [判断异常](https://github.com/alibaba/Sentinel/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8#%E5%88%A4%E6%96%AD%E5%BC%82%E5%B8%B8%E5%BC%82%E5%B8%B8%E6%98%AF%E5%90%A6%E4%B8%BA%E9%99%90%E6%B5%81%E9%99%8D%E7%BA%A7%E5%BC%82%E5%B8%B8)
+* [Introduction](https://github.com/alibaba/Sentinel/wiki/How-to-Use#introduction)
+* [Define Resource](https://github.com/alibaba/Sentinel/wiki/How-to-Use#define-resource)
+  * ["try" and "catch" Mode](https://github.com/alibaba/Sentinel/wiki/How-to-Use#try-and-catch-mode)
+  * [Bool Mode](https://github.com/alibaba/Sentinel/wiki/How-to-Use#bool-mode)
 
-* [定义规则](https://github.com/alibaba/Sentinel/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8#%E5%AE%9A%E4%B9%89%E8%A7%84%E5%88%99)
-  *  [规则的定义](https://github.com/alibaba/Sentinel/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8#%E8%A7%84%E5%88%99%E7%9A%84%E5%AE%9A%E4%B9%89)
-  * [查询修改规则](https://github.com/alibaba/Sentinel/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8#%E6%9F%A5%E8%AF%A2%E6%9B%B4%E6%94%B9%E8%A7%84%E5%88%99)
+* [Define Rules](https://github.com/alibaba/Sentinel/wiki/How-to-Use#define-rules)
+  *  [Definitions of Rule](https://github.com/alibaba/Sentinel/wiki/How-to-Use#definitions-of-rule)
+  * [Manage Rules](https://github.com/alibaba/Sentinel/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8#%E6%9F%A5%E8%AF%A2%E6%9B%B4%E6%94%B9%E8%A7%84%E5%88%99)
   * [定制规则推送方式](https://github.com/alibaba/Sentinel/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8#%E5%AE%9A%E5%88%B6%E8%87%AA%E5%B7%B1%E7%9A%84%E6%8C%81%E4%B9%85%E5%8C%96%E8%A7%84%E5%88%99)
 
 
@@ -163,7 +162,7 @@ More details you can refer to:[System Protection](https://github.com/alibaba/Sen
 
 
 
-### Manage Rules
+### HTTP Commands for Rules
 Sentinel has provided HTTP commands to expose these rules. 
 
 To use these commands, make sure that following library has been introduced:
