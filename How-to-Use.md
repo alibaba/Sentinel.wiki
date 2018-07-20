@@ -7,7 +7,7 @@
 * [Define Rules](https://github.com/alibaba/Sentinel/wiki/How-to-Use#define-rules)
   * [Definitions of Rule](https://github.com/alibaba/Sentinel/wiki/How-to-Use#definitions-of-rule)
   * [HTTP Commands for Rules](https://github.com/alibaba/Sentinel/wiki/How-to-Use#http-commands-for-rules)
-  * [Integrate with rule repositories](https://github.com/alibaba/Sentinel/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8#%E5%AE%9A%E5%88%B6%E8%87%AA%E5%B7%B1%E7%9A%84%E6%8C%81%E4%B9%85%E5%8C%96%E8%A7%84%E5%88%99)
+  * [Integrate with rule repositories](https://github.com/alibaba/Sentinel/wiki/How-to-Use#integrate-with-rule-repositories)
 
 
 # Introduction
