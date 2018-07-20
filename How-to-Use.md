@@ -19,25 +19,22 @@ There are mainly 2 steps to use Sentinel:
 
 These two steps don’t have to be synchronized. As long as the resources are defined, you can add rules as necessary. Resources can be applied to multiple rules simultaneously.
 
-Sentinel provides adaptions to popular frameworks as well. Services and methods provided by these framework are defined as resources by default after introduce the adapter extension. 
+Sentinel provides adaptions to popular frameworks as well. After introducing these adapters, services and methods provided by these framework are defined as resources by default. 
 
-# 定义资源
+# Define Resource
 
-###  抛出异常的方式定义资源
+###  "try" and "catch" mode
 ```java
-public void c(){
   Entry entry = null;
-  // 务必保证finally会被执行
   try{   
-    // 资源名可使用任意有业务语义的字符串
-    entry = SphU.entry("自定义资源名");
+      entry = SphU.entry("hellowrold");
     /**
-    * 被保护的业务逻辑
+    * code logic
     */
   } catch (BlockException e1) {
-    //授权阻止，被限流或被降级
+    //resource is rejected
     /**
-    * 异常抛出，或处理
+    * logic to handle exception
     */
   }finally{
     if(entry != null){
@@ -46,38 +43,31 @@ public void c(){
   }
 }
 ```
-### 返回布尔值方式定义资源
+### Bool Mode
 ```java
-public void d(){
-  // 资源名可使用任意有业务语义的字符串
-  if(SphO.entry("自定义资源名")){
-    // 务必保证finally会被执行
+
+  if(SphO.entry("helloworld")){
     try {
       /**
-      * 被保护的业务逻辑
+      * code logic
       */
     } finally {
       SphO.exit();
     }
   }else{
-    //授权阻止，被限流或被降级
+    //resource is rejected
     /**
-    * 异常抛出，或处理
+    * logic to handle exception
     */
   }
 }
-```
-### 判断异常异常是否为限流降级异常
-```java
-	
-	SentinelUtil.isBlockException(Throwable t);
-```
 
-### 主流框架的适配
 
-参见: [主流框架的支持](https://github.com/alibaba/Sentinel/wiki/%E4%B8%BB%E6%B5%81%E6%A1%86%E6%9E%B6%E7%9A%84%E9%80%82%E9%85%8D)
+### Adapters to Popular Frameworks
 
-# 定义规则
+Details please check: [Adapters to popular frameworks](https://github.com/alibaba/Sentinel/wiki/%E4%B8%BB%E6%B5%81%E6%A1%86%E6%9E%B6%E7%9A%84%E9%80%82%E9%85%8D)
+
+# Define Rules
 Sentinel 的所有规则都可以在内存态中动态地查询及修改，修改之后立即生效。同时 Sentinel 也提供相关 API，供用户来定制自己的规则策略。
 
 ## 规则的定义
