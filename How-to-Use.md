@@ -190,14 +190,9 @@ curl http://localhost:8719/getRules?type=<XXXX>
 curl http://localhost:8719/setRules?type=<XXXX>&data=<DATA>
 ```
 
-其中，type 可以输入 `flow`、`degrade` 等方式来制定更改的规则种类，`data` 则是对应的 JSON 格式的规则。
 
-## 定制自己的持久化规则
+## Integrated with rule repository
 
-上面的规则配置，都是出于内存状态的。即如果应用发生了重启，这个规则就会失效。我们提供了开放的接口。你可以通过实现 [DataSource](https://github.com/alibaba/Sentinel/blob/master/sentinel-extension/src/main/java/com/alibaba/csp/sentinel/datasource/AbstractDataSource.java) 的方式，来自定义自己的持久化规则。通常我们的建议有：
+[DataSource](https://github.com/alibaba/Sentinel/blob/master/sentinel-extension/src/main/java/com/alibaba/csp/sentinel/datasource/AbstractDataSource.java) is designed to integrate rules to customized repositories and make rules persistent. With this extension, you can integrate rules with respostories：
 
-1. 整合 Diamond，动态的实时刷新配置规则
-2. 结合 SQL、GitHub 等来实现该规则
-3. 配合 Dashboard 使用
-
-更多的详情请参见: [动态规则配置](https://github.com/alibaba/Sentinel/wiki/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%99%E6%89%A9%E5%B1%95)
+More details you can refer to  [Dynamic Rules](https://github.com/alibaba/Sentinel/wiki/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%99%E6%89%A9%E5%B1%95)
