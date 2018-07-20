@@ -62,15 +62,15 @@ Sentinel can be used to protect your server in case system load goes too high.It
 
 
 # Index
-* [How to use](https://github.com/alibaba/Sentinel/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8)
-* [Sentinel 的实现](https://github.com/alibaba/Sentinel/wiki/Sentinel%E5%B7%A5%E4%BD%9C%E4%B8%BB%E6%B5%81%E7%A8%8B)
-* [流量控制](https://github.com/alibaba/Sentinel/wiki/%E6%B5%81%E9%87%8F%E6%8E%A7%E5%88%B6#%E5%9F%BA%E4%BA%8E%E8%B0%83%E7%94%A8%E5%85%B3%E7%B3%BB%E7%9A%84%E9%99%90%E6%B5%81)
-* [熔断降级](https://github.com/alibaba/Sentinel/wiki/%E7%86%94%E6%96%AD%E9%99%8D%E7%BA%A7)
-* [系统负载保护](https://github.com/alibaba/Sentinel/wiki/%E7%B3%BB%E7%BB%9F%E8%B4%9F%E8%BD%BD%E4%BF%9D%E6%8A%A4)
-* [实时监控](https://github.com/alibaba/Sentinel/wiki/%E5%AE%9E%E6%97%B6%E7%9B%91%E6%8E%A7)
-* [控制面板](https://github.com/alibaba/Sentinel/wiki/%E6%8E%A7%E5%88%B6%E5%8F%B0)
-* [动态配置规则](https://github.com/alibaba/Sentinel/wiki/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%99%E6%89%A9%E5%B1%95)
-* [主流框架的适配](https://github.com/alibaba/Sentinel/wiki/%E4%B8%BB%E6%B5%81%E6%A1%86%E6%9E%B6%E7%9A%84%E9%80%82%E9%85%8D)
-* [日志](https://github.com/alibaba/Sentinel/wiki/%E6%97%A5%E5%BF%97)
+* [How to use](https://github.com/alibaba/Sentinel/wiki/How-to-Use)
+* [How it works](https://github.com/alibaba/Sentinel/wiki/How-it-works)
+* [Flow Control](https://github.com/alibaba/Sentinel/wiki/Flow-Control)
+* [Circuit Break](https://github.com/alibaba/Sentinel/wiki/Circuit-Break)
+* [System Protection](https://github.com/alibaba/Sentinel/wiki/%E7%B3%BB%E7%BB%9F%E8%B4%9F%E8%BD%BD%E4%BF%9D%E6%8A%A4)
+* [Metrics](https://github.com/alibaba/Sentinel/wiki/Metrics)
+* [Dashboard](https://github.com/alibaba/Sentinel/wiki/%E6%8E%A7%E5%88%B6%E5%8F%B0)
+* [Dynamic Rules](https://github.com/alibaba/Sentinel/wiki/Dynamic-Rule-Configuration)
+* [Adapters](https://github.com/alibaba/Sentinel/wiki/%E4%B8%BB%E6%B5%81%E6%A1%86%E6%9E%B6%E7%9A%84%E9%80%82%E9%85%8D)
+* [Logs](https://github.com/alibaba/Sentinel/wiki/%E6%97%A5%E5%BF%97)
 
 
