@@ -5,9 +5,9 @@
   * [Bool Mode](https://github.com/alibaba/Sentinel/wiki/How-to-Use#bool-mode)
 
 * [Define Rules](https://github.com/alibaba/Sentinel/wiki/How-to-Use#define-rules)
-  *  [Definitions of Rule](https://github.com/alibaba/Sentinel/wiki/How-to-Use#definitions-of-rule)
-  * [Manage Rules](https://github.com/alibaba/Sentinel/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8#%E6%9F%A5%E8%AF%A2%E6%9B%B4%E6%94%B9%E8%A7%84%E5%88%99)
-  * [定制规则推送方式](https://github.com/alibaba/Sentinel/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8#%E5%AE%9A%E5%88%B6%E8%87%AA%E5%B7%B1%E7%9A%84%E6%8C%81%E4%B9%85%E5%8C%96%E8%A7%84%E5%88%99)
+  * [Definitions of Rule](https://github.com/alibaba/Sentinel/wiki/How-to-Use#definitions-of-rule)
+  * [HTTP Commands for Rules](https://github.com/alibaba/Sentinel/wiki/How-to-Use#http-commands-for-rules)
+  * [Integrate with rule repositories](https://github.com/alibaba/Sentinel/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8#%E5%AE%9A%E5%88%B6%E8%87%AA%E5%B7%B1%E7%9A%84%E6%8C%81%E4%B9%85%E5%8C%96%E8%A7%84%E5%88%99)
 
 
 # Introduction
@@ -190,7 +190,7 @@ curl http://localhost:8719/setRules?type=<XXXX>&data=<DATA>
 ```
 
 
-## Integrated with rule repository
+## Integrate with rule repositories
 
 [DataSource](https://github.com/alibaba/Sentinel/blob/master/sentinel-extension/src/main/java/com/alibaba/csp/sentinel/datasource/AbstractDataSource.java) is designed to integrate rules to customized repositories and make rules persistent. With this extension, you can integrate rules with respostories：
 
