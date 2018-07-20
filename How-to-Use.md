@@ -144,12 +144,12 @@ Key factors
 
 | field| description |default value
 | :----: | :----| :----|
-| highestSystemLoad | threshold of Load1 |-1(不生效)|
-| avgRt | 所有入口流量的平均相应时间 |-1(不生效)|
-| maxThread | 入口流量的最大并发数 |-1(不生效)|
+| highestSystemLoad | threshold of Load1 |-1(not valid)|
+| avgRt | average response time  |-1(not valid)|
+| maxThread |concurrent thread count |-1(not valid)|
 
-
-理解上面规则的定义之后，我们可以通过调用API:SystemRuleManager.loadRules()来硬编码的定义流量控制规则
+### API
+API:SystemRuleManager.loadRules()
 ```java
  private static void initDegradeRule() {
         List<SystemRule> rules = new ArrayList<SystemRule>();
@@ -159,21 +159,32 @@ Key factors
         DegradeRuleManager.loadRules(rules);
     }
 ```
-更多详情可以参考:[系统负载保护](https://github.com/alibaba/Sentinel/wiki/%E7%B3%BB%E7%BB%9F%E8%B4%9F%E8%BD%BD%E4%BF%9D%E6%8A%A4)
+More details you can refer to:[System Protection](https://github.com/alibaba/Sentinel/wiki/%E7%B3%BB%E7%BB%9F%E8%B4%9F%E8%BD%BD%E4%BF%9D%E6%8A%A4)
 
 
 
-### 查询更改规则
+### Manage Rules
+Sentinel has provided HTTP commands to expose these rules. 
 
-运行下面命令，则会返回现有生效的规则：
+To use these commands, make sure that following library has been introduced:
+
+```xml
+<dependency>
+    <groupId>com.alibaba.csp</groupId>
+    <artifactId>sentinel-transport-simple-http</artifactId>
+    <version>x.y.z</version>
+</dependency>
+```
+
+#### Query command:
 
 ```shell
 curl http://localhost:8719/getRules?type=<XXXX>
 ```
 
-其中，`type=flow` 以 JSON 格式返回现有的限流塑形规则；degrade 则返回现有生效的降级规则列表；system 则返回系统保护规则。
+`type=flow` for flow rules;`type=degrade` for circuit breaking rules;`type=system` for system protection rules. Rules will be returned in JSON format。
 
-我们同时也可以通过下面命令，来修改已有规则：
+#### Modification command:
 
 ```shell
 curl http://localhost:8719/setRules?type=<XXXX>&data=<DATA>
