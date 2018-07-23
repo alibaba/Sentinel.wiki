@@ -13,12 +13,12 @@
 # Introduction
 
 There are mainly 2 steps to use Sentinel:
-1. Define resource
+1. Define resources
 2. Define rules
 
-These two steps don’t have to be synchronized. As long as the resources are defined, you can add rules as necessary. Resources can be applied to multiple rules simultaneously.
+These two steps don’t have to be synchronized. As long as the resources are defined, you can add rules as needed. Resources can be applied to multiple rules simultaneously.
 
-Sentinel provides adaptions to popular frameworks as well. After introducing these adapters, services and methods provided by these framework are defined as resources by default. 
+Sentinel provides adaptions to popular frameworks as well. After introducing these adapters, services and methods provided by these frameworks are defined as resources by default. 
 
 # Define Resource
 
@@ -63,21 +63,21 @@ Sentinel provides adaptions to popular frameworks as well. After introducing the
 
 ### Adapters to Popular Frameworks
 
-Details please check: [Adapters to popular frameworks](https://github.com/alibaba/Sentinel/wiki/%E4%B8%BB%E6%B5%81%E6%A1%86%E6%9E%B6%E7%9A%84%E9%80%82%E9%85%8D)
+For details, please refer to [Adapters to popular frameworks](https://github.com/alibaba/Sentinel/wiki/%E4%B8%BB%E6%B5%81%E6%A1%86%E6%9E%B6%E7%9A%84%E9%80%82%E9%85%8D).
 
 # Define Rules
-Sentinel provides APIs for users to modify their rules which can be integrated with various kinds of rule repository, such as configuration server, sql, etc.
+Sentinel provides APIs for users to modify their rules which can be integrated with various kinds of rule repository, such as configuration server, SQL, etc.
 
-## Definitions of Rule
+## Definition of Rules
 
-There are 3 kinds：**Flow control rule**、**Circuit breaking rule**　and **System protection rule**。
+There are 3 types of rules：**flow control rule**, **circuit breaking rule**, and **system protection rule**.
 
 ### Flow control rule (FlowRule)
 
 #### Definition:
 key fields：
 
-| field| description|default value
+| Field| Description|Default value|
 | :----: | :----| :----|
 | resource| resource name, defined in entry() ||
 | count| threshold ||
@@ -86,7 +86,7 @@ key fields：
 | strategy| by resource itself or other resource (refResource)，or entry (refResource)|resource itself|
 | controlBehavior| reject directly，queue，slow start up|reject directly|
 
-one resource can apply more than 1 rules
+Multiple rules can be applied to the same resource.
 
 #### API
 API:FlowRuleManager.loadRules() can be used to configure rules.
@@ -105,20 +105,20 @@ private static void initFlowQpsRule() {
     }
 ```
 
-More details please refer to: [Flow control](https://github.com/alibaba/Sentinel/wiki/%E6%B5%81%E9%87%8F%E6%8E%A7%E5%88%B6)
+For more details please refer to [Flow control](https://github.com/alibaba/Sentinel/wiki/%E6%B5%81%E9%87%8F%E6%8E%A7%E5%88%B6).
 
 ### Circuit Break (DegradeRule)
 
 Key fields:
 
-| field| description|default value
+| Field| Description|Default value
 | :----: | :----| :----|
 | resource| resource name ||
 | count| threshold ||
 | grade| by response time or exception ratio |response time|
 | timeWindow| degrade time window||
 
-one resource can apply more than 1 rules
+Multiple rules can be applied to the same resource.
 
 ### API
 API:DegradeRuleManager.loadRules() can be used to configure rules.
@@ -135,13 +135,13 @@ API:DegradeRuleManager.loadRules() can be used to configure rules.
         DegradeRuleManager.loadRules(rules);
     }
 ```
-More details can refer to :[Circuit Break](https://github.com/alibaba/Sentinel/wiki/%E7%86%94%E6%96%AD%E9%99%8D%E7%BA%A7)
+For more details please refer to [Circuit Break](https://github.com/alibaba/Sentinel/wiki/%E7%86%94%E6%96%AD%E9%99%8D%E7%BA%A7).
 
 ### System protection rule (SystemRule)
 
 Key factors
 
-| field| description |default value
+| Field| Description |Default value
 | :----: | :----| :----|
 | highestSystemLoad | threshold of Load1 |-1(not valid)|
 | avgRt | average response time  |-1(not valid)|
@@ -158,14 +158,13 @@ API:SystemRuleManager.loadRules()
         DegradeRuleManager.loadRules(rules);
     }
 ```
-More details you can refer to:[System Protection](https://github.com/alibaba/Sentinel/wiki/%E7%B3%BB%E7%BB%9F%E8%B4%9F%E8%BD%BD%E4%BF%9D%E6%8A%A4)
-
+For more details please refer to [System Protection](https://github.com/alibaba/Sentinel/wiki/%E7%B3%BB%E7%BB%9F%E8%B4%9F%E8%BD%BD%E4%BF%9D%E6%8A%A4).
 
 
 ### HTTP Commands for Rules
-Sentinel has provided HTTP commands to expose these rules. 
+You can also use HTTP commands to configure, query and manage Sentinel rules. 
 
-To use these commands, make sure that following library has been introduced:
+To use these commands, make sure that the following library has been introduced:
 
 ```xml
 <dependency>
@@ -175,15 +174,19 @@ To use these commands, make sure that following library has been introduced:
 </dependency>
 ```
 
-#### Query command:
+#### Query command
 
 ```shell
 curl http://localhost:8719/getRules?type=<XXXX>
 ```
 
-`type=flow` for flow rules;`type=degrade` for circuit breaking rules;`type=system` for system protection rules. Rules will be returned in JSON format。
+- `type=flow` for flow rules;
+- `type=degrade` for circuit breaking rules;
+- `type=system` for system protection rules. 
 
-#### Modification command:
+Rules will be returned in JSON format.
+
+#### Modification command
 
 ```shell
 curl http://localhost:8719/setRules?type=<XXXX>&data=<DATA>
