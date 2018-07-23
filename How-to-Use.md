@@ -89,7 +89,7 @@ key fields：
 Multiple rules can be applied to the same resource.
 
 #### API
-API:FlowRuleManager.loadRules() can be used to configure rules.
+API:FlowRuleManager.loadRules() can be used to configure flow control rules.
 
 ```java
 private static void initFlowQpsRule() {
@@ -121,7 +121,7 @@ Key fields:
 Multiple rules can be applied to the same resource.
 
 ### API
-API:DegradeRuleManager.loadRules() can be used to configure rules.
+API:DegradeRuleManager.loadRules() can be used to configure degradation rules.
 ```java
  private static void initDegradeRule() {
         List<DegradeRule> rules = new ArrayList<DegradeRule>();
@@ -197,4 +197,4 @@ curl http://localhost:8719/setRules?type=<XXXX>&data=<DATA>
 
 [DataSource](https://github.com/alibaba/Sentinel/blob/master/sentinel-extension/src/main/java/com/alibaba/csp/sentinel/datasource/AbstractDataSource.java) is designed to integrate rules to customized repositories and make rules persistent. With this extension, you can integrate rules with respostories：
 
-More details you can refer to  [Dynamic Rules](https://github.com/alibaba/Sentinel/wiki/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%99%E6%89%A9%E5%B1%95)
+For more details, you can refer to  [Dynamic Rules](https://github.com/alibaba/Sentinel/wiki/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%99%E6%89%A9%E5%B1%95).
