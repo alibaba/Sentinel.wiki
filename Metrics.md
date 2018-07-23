@@ -24,9 +24,10 @@ Sentinel provides real time metrics, including resource count, response time, co
 ```
 
 2.Display resource information by resource name
-run command　curl http://localhost:8719/cnode?id=xxxx　to query a specified resource name，parameter id for resource name，support fuzzy query。
 
-$curl http://11.138.222.145:8719/cnode?id=machine
+Run command `curl http://localhost:8719/cnode?id=xxxx` to query a specified resource name，parameter id for resource name，support fuzzy query。
+
+`$curl http://11.138.222.145:8719/cnode?id=machine`
 ``` 
 idx id                                thread    pass      blocked   success    total    aRt   1m-pass   1m-block   1m-all   exeption   
 6   /app/aliswitch2/machines.json     0         0         0         0          0        0     0         0          0        0          
@@ -38,7 +39,8 @@ idx id                                thread    pass      blocked   success    t
 ```        
 
 3.Following command will return resource's origin info
-  curl http://localhost:8719/origin?id=xxxx
+
+`curl http://localhost:8719/origin?id=xxxx`
 
 ``` 
 id: nodeA
@@ -127,5 +129,3 @@ curl http://localhost:8719/metric?startTime=XXXX&endTime=XXXX
 1529998912000|2018-06-26 15:41:52|abc|0|18471|0|0|0
 1529998913000|2018-06-26 15:41:53|abc|0|19405|0|0|0
 ```
-
-
