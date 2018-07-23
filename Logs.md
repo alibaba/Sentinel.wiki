@@ -15,18 +15,18 @@ All interception logs will be recorded inn `{user_home}/logs/csp/sentinel-block.
 
 ## Metrics log 
 
-Metrics of resources can be recorded in `{user_home}/logs/csp/{app_name}_{port}_metrics.log`:
+Metrics of resources can be recorded in `{user_home}/logs/csp/{app_name}_{pid}_metrics.log`:
 ```
-1529573107000|2018-06-21 17:25:07|sayHello(java.lang.String,long)|10|10|3601|0|2
+1529573107000|2018-06-21 17:25:07|sayHello(java.lang.String,long)|10|3601|10|0|2
 ```
 1. `1529573107000`，timestamp；
 2. `2018-06-21 17:25:07`，format datetime；
 3. `sayHello(java.lang.String,long)`，resource；
 4. `10`，incoming request count；
-5. `10`，success handled count；
-6. `3601`，blocked count；
+5. `3601`，blocked count；
+6. `10`，success handled count；
 7. `0`，biz exception count；
-8. `2`，average response time。
+8. `2`，average response time(ms)。
 
 ## Other log
 
