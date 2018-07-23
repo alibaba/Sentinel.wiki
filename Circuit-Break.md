@@ -1,14 +1,14 @@
 # Introduction
 
-Degrade is used when resource is in an unstable state, is will be degraded within the following time window. There are two ways to measure whether a resource is in a stable state:
+Circuit break is used to degrade a resource when it is in an unstable state. There are two ways to determine whether a resource is in a stable state:
 
-* Average Response Time ('DegradeRule.Grade=RuleContants.DEGRADE_RT'): When the average RT exceeds the threshold ('count' in 'DegradeRule', ms), the resource enters a quasi-degraded state. If the RT of next coming five requests still exceed this threshold, this resource will be downgraded, which means that in the next time window(Defined in 'timeWindow', s units) all the access to this resource will be blocked.
-* Exception ratio: When the ratio of exception count per second and the success qps exceeds the threshold , access to the resource will be blocked in the coming window.
+* Average Response Time ('DegradeRule.Grade=RuleContants.DEGRADE_RT'): When the average RT exceeds the threshold ('count' in 'DegradeRule', ms), the resource enters a quasi-degraded state. If the RT of next coming five requests still exceeds this threshold, this resource will be degraded, which means that in the next time window(Defined in 'timeWindow', s units) all the access to this resource will be blocked.
+* Exception ratio: Exception ratio= Exception count per second/Success QPS. When the ratio exceeds the threshold, access to the resource will be blocked in the specified time window.
 
 
 # Demo
 
-Run demos, and the out put will be:
+Run the demo and the output will be as follows:
 ```
  1529399827825,total:0, pass:0, block:0
  1529399828825,total:4263, pass:100, block:4164  
