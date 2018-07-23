@@ -113,4 +113,23 @@ Also, the block log would be generated in the dir <user dir>>\logs\csp\sentinel-
 |6| `origin`|the origin of the blocked resource. could be empty|
 |7| `61,0`|61 the blocked count this second. and 0 can be ignored|
 
-3.实时查询
+3.Real time query
+```shell
+curl http://localhost:8719/metric?identity=XXX&startTime=XXXX&endTime=XXXX&maxLines=XXXX
+```
+[History Resource Metrics](https://github.com/alibaba/Sentinel/wiki/Metrics#history-resource-metrics)
+
+```
+1529998904000|2018-06-26 15:41:44|abc|100|0|0|0|0
+1529998905000|2018-06-26 15:41:45|abc|4|104|5579|0|728
+1529998906000|2018-06-26 15:41:46|abc|0|0|15698|0|0
+1529998907000|2018-06-26 15:41:47|abc|0|0|19262|0|0
+1529998908000|2018-06-26 15:41:48|abc|0|0|19502|0|0
+1529998909000|2018-06-26 15:41:49|abc|0|0|18386|0|0
+1529998910000|2018-06-26 15:41:50|abc|0|0|19189|0|0
+1529998911000|2018-06-26 15:41:51|abc|0|0|16543|0|0
+1529998912000|2018-06-26 15:41:52|abc|0|0|18471|0|0
+1529998913000|2018-06-26 15:41:53|abc|0|0|19405|0|0
+```
+
+
