@@ -1,9 +1,11 @@
-Sentinel provides real time metrics, including resource count, response time, concurrency,etc.
+Sentinel provides real time metrics, including resource count, response time, concurrency, etc. Usually we can view these metrics on [Sentinel-Dashboard](https://github.com/alibaba/Sentinel/blob/master/sentinel-dashboard/README.md), but if you are interesting in the metrics api, here is the detail.
 
 ### Metrics for resources
+
 1.After application starts up，we can run following command to fetch resources lists in JSON format.
 
-curl http://localhost:8719/tree?type=fetchSimpleClusterNode”
+`curl http://localhost:8719/clusterNode`
+
 ```javascript
 [
  {"avgRt":0.0, //avg response time per second
@@ -50,14 +52,13 @@ Context.enter(resourceName，origin)
 ```
 
 ### Resource Path 
-1.Global Tree
 
-Any resource which entry node has called following code explicitly, it will be counted as a node in the tree whose root is Node machine-root.
+Any resource which entry node has called following code explicitly, it will be counted as a node in the tree: 
 
 ```java
 Context.enter(resourceName，origin) 
 ```
-Running command curl http://localhost:8719/tree?type=root to display the calling path in a tree form:
+Running command curl http://localhost:8719/tree to display the calling path in a tree form:
 ``` 
 EntranceNode: machine-root(t:0 pq:1 bq:0 tq:1 rt:0 prq:1 1mp:0 1mb:0 1mt:0)
 -EntranceNode1: Entrance1(t:0 pq:1 bq:0 tq:1 rt:0 prq:1 1mp:0 1mb:0 1mt:0)
@@ -66,12 +67,7 @@ EntranceNode: machine-root(t:0 pq:1 bq:0 tq:1 rt:0 prq:1 1mp:0 1mb:0 1mt:0)
 --nodeA(t:0 pq:1 bq:0 tq:1 rt:0 prq:1 1mp:0 1mb:0 1mt:0)
 
 t:threadNum  pq:passQps  bq:blockedQps  tq:totalQps  rt:averageRt  prq: passRequestQps 1mp:1m-passed 1mb:1m-blocked 1mt:1m-total
-``` 
-
-2.Path for orphan node
-For those resources whose entry node hasn't called Context.enter(), it can be counted as node in a tree which root is "Default-node", and can be displayed via following command:
-
-curl http://localhost:8719/tree
+```
 
 ### History Resource Metrics
 
@@ -97,7 +93,7 @@ Resource metrics log is generated in the directory: `${home}\logs\csp\${appName}
 
 2.block log
 
-Also, the block log would be generated in the dir <user dir>>\logs\csp\sentinel-block.log. If no block happens, the log will not be generated.
+Also, the block log would be generated in the dir `${home}\logs\csp\sentinel-block.log`. If no block happens, the log will not be generated.
 
 ```
 2014-06-20 16:35:10|1|sayHello(java.lang.String,long),FlowException,default,origin|61,0
