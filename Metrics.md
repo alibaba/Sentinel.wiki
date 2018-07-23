@@ -71,16 +71,16 @@ t:threadNum  pq:passQps  bq:blockedQps  tq:totalQps  rt:averageRt  prq: passRequ
 2.Path for orphan node
 For those resources whose entry node hasn't called Context.enter(), it can be counted as node in a tree which root is "Default-node", and can be displayed via following command:
 
-curl http://localhost:8719/tree?type=default 
+curl http://localhost:8719/tree
 
 ### History Resource Metrics
 
 1.Resources metrics log
 
-Resource metrics log is generated in the directory: <user dir>\logs\csp\<PORT>_metrics.log.<DATE>.log.<user dir> is the directory where application is running in; port is the server command port, by default, it is 8719; <DATE> is current date. for example, log file name would be: _8719-metrics.log.2018-06-22
+Resource metrics log is generated in the directory: `${home}\logs\csp\${appName}-${pid}-metrics.log.${date}.xx`. For example, log file name would be: `app-3518-metrics.log.2018-06-22.1`
 
 ```
-1529573107000|2018-06-21 17:25:07|sayHello(java.lang.String,long)|10|10|3601|0|2
+1529573107000|2018-06-21 17:25:07|sayHello(java.lang.String,long)|10|3601|10|0|2
 ```
 
 | index| example| description|
@@ -89,8 +89,8 @@ Resource metrics log is generated in the directory: <user dir>\logs\csp\<PORT>_m
 |2| `2018-06-21 17:25:07`|date|
 |3| `sayHello(java.lang.String,long)`|resource name|
 |4| `10`|the count of incoming resource per second|
-|5| `10`|the success exit count of the resource per second|
-|6| `3601`|the block count of the resource per second|
+|5| `3601`|the block count of the resource per second|
+|6| `10`|the success exit count of the resource per second|
 |7| `0`|the exception count per second|
 |8| `2`|the avg response time|
 
@@ -115,21 +115,21 @@ Also, the block log would be generated in the dir <user dir>>\logs\csp\sentinel-
 
 3.Real time query
 ```shell
-curl http://localhost:8719/metric?identity=XXX&startTime=XXXX&endTime=XXXX&maxLines=XXXX
+curl http://localhost:8719/metric?startTime=XXXX&endTime=XXXX
 ```
 [History Resource Metrics](https://github.com/alibaba/Sentinel/wiki/Metrics#history-resource-metrics)
 
 ```
 1529998904000|2018-06-26 15:41:44|abc|100|0|0|0|0
-1529998905000|2018-06-26 15:41:45|abc|4|104|5579|0|728
-1529998906000|2018-06-26 15:41:46|abc|0|0|15698|0|0
-1529998907000|2018-06-26 15:41:47|abc|0|0|19262|0|0
-1529998908000|2018-06-26 15:41:48|abc|0|0|19502|0|0
-1529998909000|2018-06-26 15:41:49|abc|0|0|18386|0|0
-1529998910000|2018-06-26 15:41:50|abc|0|0|19189|0|0
-1529998911000|2018-06-26 15:41:51|abc|0|0|16543|0|0
-1529998912000|2018-06-26 15:41:52|abc|0|0|18471|0|0
-1529998913000|2018-06-26 15:41:53|abc|0|0|19405|0|0
+1529998905000|2018-06-26 15:41:45|abc|4|5579|104|0|728
+1529998906000|2018-06-26 15:41:46|abc|0|15698|0|0|0
+1529998907000|2018-06-26 15:41:47|abc|0|19262|0|0|0
+1529998908000|2018-06-26 15:41:48|abc|0|19502|0|0|0
+1529998909000|2018-06-26 15:41:49|abc|0|18386|0|0|0
+1529998910000|2018-06-26 15:41:50|abc|0|19189|0|0|0
+1529998911000|2018-06-26 15:41:51|abc|0|16543|0|0|0
+1529998912000|2018-06-26 15:41:52|abc|0|18471|0|0|0
+1529998913000|2018-06-26 15:41:53|abc|0|19405|0|0|0
 ```
 
 
