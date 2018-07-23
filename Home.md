@@ -28,14 +28,14 @@ Sentinel can enable applications to handle random incoming requests according to
 ## Principles of Flow Control
 Flow control is based on the following statistics:
 * Calling path between resources;
-* Runtime metrics such as QPS, thread pool, system load;
+* Runtime metrics such as QPS, thread pool, and system load;
 * Desired actions to take, such as reject or queue.
 
 Sentinel allows applications to combine all these statistics in a flexible manner. 
 
 ## Circuit Breaking and Concurrency
 
-Circuit breaking is used to detect failures, and encapsulates the logic of preventing a failure from constantly reoccurring during maintenance, temporary external system failure or unexpected system difficulties. 
+Circuit breaking is used to detect failures and encapsulates the logic of preventing a failure from constantly reoccurring during maintenance, temporary external system failure or unexpected system difficulties. 
 
 To tackle this problem, [Netflix](https://github.com/Netflix/Hystrix/wiki#what-problem-does-hystrix-solve) chose to use threads and thread-pools to achieve isolation. The main benefit of thread pools is that the isolation is clean.
 
@@ -46,7 +46,7 @@ Instead of using thread pools, Sentinel reduces the impact of unstable resources
 
 When the response time of a resource becomes longer, threads will start to be occupied. When the number of threads accumulates to a certain amount, new incoming requests will be rejected. Vice versa, when the resource restores and becomes stable, the occupied thread will be released as well, and new requests will be accepted. 
 
-By restricting concurrent threads instead of thread pools, you do not need to pre-allocate the size of the thread pools and can thus avoid the computational overhead such as the queueing, scheduling, and context switching.
+By restricting concurrent threads instead of thread pools, you no longer need to pre-allocate the size of the thread pools and can thus avoid the computational overhead such as the queueing, scheduling, and context switching.
 
 ### Degradation 
 Besides restricting the concurrent threads, downgrade unstable resources according to their response time is also an effective way to implement circuit breaking. When the response time of a resource is too long, all access to the resource will be rejected in the specified time window.
@@ -55,10 +55,10 @@ Besides restricting the concurrent threads, downgrade unstable resources accordi
 Sentinel can be used to protect your server in case the system load goes too high. It helps you achieve a good balance between system load and incoming requests and the system can be restored very quickly.
 
 # How Sentinel works
-* Provides APIs and adaptations to popular frameworks to define resources
-* Collects runtime information and traces the call path of resources
-* Defines rules in real time 
-* Provides real-time monitoring and extension rules configuration
+* Provides APIs and adaptations to popular frameworks to define resources;
+* Collects runtime information and traces the call path of resources;
+* Defines rules in real time;
+* Provides real-time monitoring and extension rules configuration.
 
 
 # Index
