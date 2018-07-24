@@ -12,17 +12,18 @@
 
 # Introduction
 
-There are mainly 2 steps to use Sentinel:
+To use Sentinel, you only need to complete 2 steps:
 1. Define resources
 2. Define rules
 
-These two steps don’t have to be synchronized. As long as the resources are defined, you can add rules as needed. Resources can be applied to multiple rules simultaneously.
+These two steps don’t have to be synchronized. As long as the resources are defined, you can add rules as needed. Multiple rules can be applied to the same resource simultaneously.
 
 Sentinel provides adaptions to popular frameworks as well. After introducing these adapters, services and methods provided by these frameworks are defined as resources by default. 
 
 # Define Resource
 
 ###  "try" and "catch" mode
+
 ```java
   Entry entry = null;
   try{   
@@ -43,6 +44,7 @@ Sentinel provides adaptions to popular frameworks as well. After introducing the
 }
 ```
 ### Bool Mode
+
 ```java
   if(SphO.entry("helloworld")){
     try {
@@ -66,11 +68,11 @@ Sentinel provides adaptions to popular frameworks as well. After introducing the
 For details, please refer to [Adapters to popular frameworks](https://github.com/alibaba/Sentinel/wiki/%E4%B8%BB%E6%B5%81%E6%A1%86%E6%9E%B6%E7%9A%84%E9%80%82%E9%85%8D).
 
 # Define Rules
-Sentinel provides APIs for users to modify their rules which can be integrated with various kinds of rule repository, such as configuration server, SQL, etc.
+Sentinel provides APIs for you to modify your rules, which can be integrated with various kinds of rule repository, such as configuration server and SQL.
 
 ## Definition of Rules
 
-There are 3 types of rules：**flow control rule**, **circuit breaking rule**, and **system protection rule**.
+There are 3 types of rules：**flow control rules**, **circuit breaking rules**, and **system protection rules**.
 
 ### Flow control rule (FlowRule)
 
@@ -122,6 +124,7 @@ Multiple rules can be applied to the same resource.
 
 ### API
 API:DegradeRuleManager.loadRules() can be used to configure degradation rules.
+
 ```java
  private static void initDegradeRule() {
         List<DegradeRule> rules = new ArrayList<DegradeRule>();
@@ -135,7 +138,7 @@ API:DegradeRuleManager.loadRules() can be used to configure degradation rules.
         DegradeRuleManager.loadRules(rules);
     }
 ```
-For more details please refer to [Circuit Break](https://github.com/alibaba/Sentinel/wiki/%E7%86%94%E6%96%AD%E9%99%8D%E7%BA%A7).
+For more details, please refer to [Circuit Break](https://github.com/alibaba/Sentinel/wiki/%E7%86%94%E6%96%AD%E9%99%8D%E7%BA%A7).
 
 ### System protection rule (SystemRule)
 
@@ -149,6 +152,7 @@ Key factors
 
 ### API
 API:SystemRuleManager.loadRules()
+
 ```java
  private static void initDegradeRule() {
         List<SystemRule> rules = new ArrayList<SystemRule>();
@@ -158,11 +162,11 @@ API:SystemRuleManager.loadRules()
         DegradeRuleManager.loadRules(rules);
     }
 ```
-For more details please refer to [System Protection](https://github.com/alibaba/Sentinel/wiki/%E7%B3%BB%E7%BB%9F%E8%B4%9F%E8%BD%BD%E4%BF%9D%E6%8A%A4).
+For more details, please refer to [System Protection](https://github.com/alibaba/Sentinel/wiki/%E7%B3%BB%E7%BB%9F%E8%B4%9F%E8%BD%BD%E4%BF%9D%E6%8A%A4).
 
 
 ### HTTP Commands for Rules
-You can also use HTTP commands to configure, query and manage Sentinel rules. 
+You can also use HTTP commands to configure, query and update Sentinel rules. 
 
 To use these commands, make sure that the following library has been introduced:
 
@@ -195,6 +199,6 @@ curl http://localhost:8719/setRules?type=<XXXX>&data=<DATA>
 
 ## Integrate with rule repositories
 
-[DataSource](https://github.com/alibaba/Sentinel/blob/master/sentinel-extension/src/main/java/com/alibaba/csp/sentinel/datasource/AbstractDataSource.java) is designed to integrate rules to customized repositories and make rules persistent. With this extension, you can integrate rules with respostories：
+[DataSource](https://github.com/alibaba/Sentinel/blob/master/sentinel-extension/src/main/java/com/alibaba/csp/sentinel/datasource/AbstractDataSource.java) is designed to integrate rules to customized repositories and make rules persistent. 
 
 For more details, you can refer to  [Dynamic Rules](https://github.com/alibaba/Sentinel/wiki/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%99%E6%89%A9%E5%B1%95).
