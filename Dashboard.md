@@ -4,7 +4,7 @@ Sentinel also provides a simple stand-alone dashboard, which can monitor the cli
 * Resource monitor for single machine or clusters with less than 500 nodes
 * Rules management
 
-![Dashboard](https://raw.githubusercontent.com/wiki/alibaba/Sentinel/image/dashboard.gif)
+![Dashboard](./image/dashboard.png)
 
 ## 2. Start dashboard
 ### 2.1 Download and compile dashboard
@@ -48,7 +48,7 @@ After above steps, if any resource is called, your application will start to sen
 And you can check following information on the dashboard:
 
 ### a. "Machine Discovery" will display machines grouped by their application names
-![Dashboard](https://raw.githubusercontent.com/wiki/alibaba/Sentinel/image/machinediscover.gif)
+![machinediscover](./image/machinediscover.png)
 
 ### b. "Resources Tracing" will display resources by machine
 
@@ -56,8 +56,8 @@ And you can check following information on the dashboard:
 
 ### c. "Monitor" will summarize resource metrics of all machines in the same application. 
 
-**Note:** "Monitor" will only record metrics in 1 minutes. If you need to persist these data, please refer to [Metrics](https://github.com/alibaba/Sentinel/wiki/Metrics#history-resource-metrics) .
-![Dashboard](https://raw.githubusercontent.com/wiki/alibaba/Sentinel/image/dashboard.gif)
+**Note:** "Monitor" will only record metrics in 5 minutes. If you need to persist these data, please refer to [Metrics](https://github.com/alibaba/Sentinel/wiki/Metrics#history-resource-metrics) .
+![Dashboard](./image/dashboard.png)
 
 If any information is missed please check your configuration and trouble shoot via record.log and metricStat.log.pid<Pid No>.<Date>. More details please refer to:[logs](https://github.com/alibaba/Sentinel/wiki/Logs).
 
@@ -68,7 +68,7 @@ Dashboard provides rules management as well.
 
 Dashboard query rules via HTTP command exposed by client site, more details please refer to: 
 [HTTP command for rules](https://github.com/alibaba/Sentinel/wiki/How-to-Use#http-commands-for-rules)
-![rules](https://raw.githubusercontent.com/wiki/alibaba/Sentinel/image/rules.gif)
+![rules](./image/rules.png)
 
 ### 5.2 Rule configruation
 
