@@ -6,7 +6,7 @@
 As distributed systems becoming increasingly popular, the stability between services is becoming more important than ever before. Sentinel is a library that takes "flow" as the breakthrough point, and covers multiple fields including flow control, concurrency, circuit breaking, and load protection to protect service stability.
 
 ## History of Sentinel
-* 2012, Sentinel was first used in Alibaba. with the main purpose of flow control.
+* 2012, Sentinel was first used in Alibaba with the main purpose of flow control.
 * 2013-2017, Sentinel grew fast and became a basic component for all applications in Alibaba. It was used in more than 4000 applications and covers almost all core e-commerce scenarios. 
 * 2018，Sentinel evolves into an open source project.
 
