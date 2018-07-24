@@ -2,7 +2,7 @@ Sentinel provides real-time metrics, including resource count, response time, co
 
 ### Metrics for Resources
 
-1. After an application starts, you can run the following command to fetch the resource list in JSON format.
+1.After an application starts, you can run the following command to fetch the resource list in JSON format.
 
   `curl http://localhost:8719/clusterNode`
 
@@ -23,7 +23,7 @@ Sentinel provides real-time metrics, including resource count, response time, co
 
 ```
 
-2. Display resource information by resource name
+2.Display resource information by resource name
 
   Run command `curl http://localhost:8719/cnode?id=xxxx` to query a specified resource name. The parameter id corresponds to the resource name. Fuzzy query is supported.
 
@@ -38,7 +38,7 @@ idx id                                thread    pass      blocked   success    t
 
 ```        
 
-3. Display resources' origin info
+3.Display resources' origin info
 
   `curl http://localhost:8719/origin?id=xxxx`
 
@@ -73,11 +73,11 @@ t:threadNum  pq:passQps  bq:blockedQps  tq:totalQps  rt:averageRt  prq: passRequ
 
 ### History Resource Metrics
 
-1. Resources metrics log
+1.Resources metrics log
 
-  Resource metrics log is generated in the directory: `${home}\logs\csp\${appName}-${pid}-metrics.log.${date}.xx`. For example, log file name would be: `app-3518-metrics.log.2018-06-22.1`
+Resource metrics log is generated in the directory: `${home}\logs\csp\${appName}-${pid}-metrics.log.${date}.xx`. For example, log file name would be: `app-3518-metrics.log.2018-06-22.1`
 
-  ```
+```
 1529573107000|2018-06-21 17:25:07|sayHello(java.lang.String,long)|10|3601|10|0|2
 ```
 
@@ -93,11 +93,11 @@ t:threadNum  pq:passQps  bq:blockedQps  tq:totalQps  rt:averageRt  prq: passRequ
 |8| `2`|the avg response time|
 
 
-2. Block log
+2.Block log
 
-  Also, the block log will be generated in the dir `${home}\logs\csp\sentinel-block.log`. If no block happens, the log will not be generated.
+Also, the block log will be generated in the dir `${home}\logs\csp\sentinel-block.log`. If no block happens, the log will not be generated.
 
-  ```
+```
 2014-06-20 16:35:10|1|sayHello(java.lang.String,long),FlowException,default,origin|61,0
 2014-06-20 16:35:11|1|sayHello(java.lang.String,long),FlowException,default,origin|1,0
 ```
@@ -111,8 +111,8 @@ t:threadNum  pq:passQps  bq:blockedQps  tq:totalQps  rt:averageRt  prq: passRequ
 |6| `origin`|the origin of the blocked resource. could be empty|
 |7| `61,0`|61 the blocked count this second. and 0 can be ignored|
 
-3. Real-time query
-  ```shell
+3.Real-time query
+```shell
 curl http://localhost:8719/metric?startTime=XXXX&endTime=XXXX
 ```
   [History Resource Metrics](https://github.com/alibaba/Sentinel/wiki/Metrics#history-resource-metrics)
