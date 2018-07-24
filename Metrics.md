@@ -4,9 +4,9 @@ Sentinel provides real-time metrics, including resource count, response time, co
 
 1. After an application starts, you can run the following command to fetch the resource list in JSON format.
 
-`curl http://localhost:8719/clusterNode`
+  `curl http://localhost:8719/clusterNode`
 
-```javascript
+  ```javascript
 [
  {"avgRt":0.0, //avg response time per second
  "blockRequest":0, //block count per minute
@@ -23,12 +23,12 @@ Sentinel provides real-time metrics, including resource count, response time, co
 
 ```
 
-2.Display resource information by resource name
+2. Display resource information by resource name
 
-Run command `curl http://localhost:8719/cnode?id=xxxx` to query a specified resource name. The parameter id corresponds to the resource name. Fuzzy query is supported.
+  Run command `curl http://localhost:8719/cnode?id=xxxx` to query a specified resource name. The parameter id corresponds to the resource name. Fuzzy query is supported.
 
-`$curl http://11.138.222.145:8719/cnode?id=machine`
-``` 
+  `$curl http://11.138.222.145:8719/cnode?id=machine`
+  ``` 
 idx id                                thread    pass      blocked   success    total    aRt   1m-pass   1m-block   1m-all   exeption   
 6   /app/aliswitch2/machines.json     0         0         0         0          0        0     0         0          0        0          
 7   /app/sentinel-admin/machines.json 0         1         0         1          1        6     0         0          0        0          
@@ -40,16 +40,16 @@ idx id                                thread    pass      blocked   success    t
 
 3. Display resources' origin info
 
-`curl http://localhost:8719/origin?id=xxxx`
+  `curl http://localhost:8719/origin?id=xxxx`
 
-``` 
+  ``` 
 id: nodeA
 idx origin  threadNum passedQps blockedQps totalQps aRt   1m-passed 1m-blocked 1m-total 
 1   caller1 0         0         0          0        0     0         0          0        
 2   caller2 0         0         0          0        0     0         0          0      
 ``` 
-Among which, `origin` is defined by calling the following method:
-```java
+  Among which, `origin` is defined by calling the following method:
+  ```java
 Context.enter(resourceName，origin) 
 ```
 
@@ -75,9 +75,9 @@ t:threadNum  pq:passQps  bq:blockedQps  tq:totalQps  rt:averageRt  prq: passRequ
 
 1. Resources metrics log
 
-Resource metrics log is generated in the directory: `${home}\logs\csp\${appName}-${pid}-metrics.log.${date}.xx`. For example, log file name would be: `app-3518-metrics.log.2018-06-22.1`
+  Resource metrics log is generated in the directory: `${home}\logs\csp\${appName}-${pid}-metrics.log.${date}.xx`. For example, log file name would be: `app-3518-metrics.log.2018-06-22.1`
 
-```
+  ```
 1529573107000|2018-06-21 17:25:07|sayHello(java.lang.String,long)|10|3601|10|0|2
 ```
 
@@ -95,9 +95,9 @@ Resource metrics log is generated in the directory: `${home}\logs\csp\${appName}
 
 2. Block log
 
-Also, the block log will be generated in the dir `${home}\logs\csp\sentinel-block.log`. If no block happens, the log will not be generated.
+  Also, the block log will be generated in the dir `${home}\logs\csp\sentinel-block.log`. If no block happens, the log will not be generated.
 
-```
+  ```
 2014-06-20 16:35:10|1|sayHello(java.lang.String,long),FlowException,default,origin|61,0
 2014-06-20 16:35:11|1|sayHello(java.lang.String,long),FlowException,default,origin|1,0
 ```
@@ -112,12 +112,12 @@ Also, the block log will be generated in the dir `${home}\logs\csp\sentinel-bloc
 |7| `61,0`|61 the blocked count this second. and 0 can be ignored|
 
 3. Real-time query
-```shell
+  ```shell
 curl http://localhost:8719/metric?startTime=XXXX&endTime=XXXX
 ```
-[History Resource Metrics](https://github.com/alibaba/Sentinel/wiki/Metrics#history-resource-metrics)
+  [History Resource Metrics](https://github.com/alibaba/Sentinel/wiki/Metrics#history-resource-metrics)
 
-```
+  ```
 1529998904000|2018-06-26 15:41:44|abc|100|0|0|0|0
 1529998905000|2018-06-26 15:41:45|abc|4|5579|104|0|728
 1529998906000|2018-06-26 15:41:46|abc|0|15698|0|0|0
