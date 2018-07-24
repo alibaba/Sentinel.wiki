@@ -1,9 +1,9 @@
-All the rules can be queried or modified in memory and these modifications take effects immediately. Sentinel also provides APIs for developers to define your own rules.
+All the rules can be queried or modified in memory and these modifications take effects immediately. Sentinel also provides APIs for you to define your own rules.
 
 
 ### Rule definitions
 
-There are 3 kinds of rules: Flow rules, degradation rules, and system rules.
+There are 3 kinds of rules: flow rules, degradation rules, and system rules.
 
 1.Flow Rules
 
@@ -40,7 +40,7 @@ Run the following command to query current active rules：
 
 `curl http://localhost:8719/getRules?type=? ,type=flow` 
 
-If the type is flow, it will return all flow rules in JSON format. If the type is degrade, it will return all degradation rules in JSON format; and if the type is system, it will return system rules.
+If the type is flow, it will return all flow rules in JSON format; if the type is degrade, it will return all degradation rules in JSON format; and if the type is system, it will return system rules.
 
 
 ### Modify rules
