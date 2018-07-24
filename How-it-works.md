@@ -1,8 +1,8 @@
-When an entry is created, a series of slots are created as well. These slots have different responsibilities, some for tracing; some for collecting and calculating run-time information, some for controlling flow;some for authorization, etc. Users can customize his own logic by adding slots based on following 3 fundamental slots.
+When an entry is created, a series of slots are created as well. These slots have different responsibilities, some for tracing, some for collecting and calculating run-time information, some for controlling flow, some for authorization, and so on. You can customize your own logic by adding slots based on the following 3 fundamental slots.
 
 <img src="https://github.com/alibaba/Sentinel/blob/master/doc/image/slots.gif" width="600" />
 
-##  NodeSelectorSlot: trace nodes and form a calling tree in the memory
+##  NodeSelectorSlot: Trace nodes and form a calling tree in the memory
 ```java
  ContextUtil.enter("entrance1", "appA", null, EntryType.IN);
  Entry nodeA = SphU.entry("nodeA");
@@ -11,7 +11,7 @@ When an entry is created, a series of slots are created as well. These slots hav
  }
  ContextUtil.exit();
 ``` 
-Above code will generate following structure in memory:
+The code above will generate the following structure in memory:
 ```
  	     machine-root
                  /     
@@ -21,7 +21,7 @@ Above code will generate following structure in memory:
              /   
       DefaultNode(nodeA)
 ```
-Each DefaultNode is identified by both the resource id and enter name. In other words, one resource id, may have multiple default nodes distinguished by enter name declared in ContextUtil.enter(name)
+Each DefaultNode is identified by both the resource id and entery name. In other words, one resource id may have multiple default nodes distinguished by the entery names declared in ContextUtil.enter(name)
 ```java
   ContextUtil.enter("entrance1", "appA", null, EntryType.IN);
   Entry nodeA = SphU.entry("nodeA");
@@ -37,7 +37,7 @@ Each DefaultNode is identified by both the resource id and enter name. In other 
   ContextUtil.exit();
 
 ``` 
-Above code will generate the following structure in memory:
+The code above will generate the following structure in memory:
 ``` 
                    machine-root
                    /         \
@@ -58,11 +58,11 @@ EntranceNode: machine-root(t:0 pq:1 bq:0 tq:1 rt:0 prq:1 1mp:0 1mb:0 1mt:0)
 t:threadNum  pq:passQps  bq:blockedQps  tq:totalQps  rt:averageRt  prq: passRequestQps 1mp:1m-passed 1mb:1m-blocked 1mt:1m-total
 ``` 
 
-##  ClusterNodeBuilderSlot - build cluster node named by resource
-This slot maintains resource running statistics (response time, qps, thread, count, exception), and a list of origin callers statistics. The origin caller's name is marked by {@code Context.enter(entryname, origin)}.  
+##  ClusterNodeBuilderSlot: Build cluster node named by resource
+This slot maintains resource runtime statistics (response time, QPS, thread, count, exception), and a list of origin callers' statistics. The origin caller's name is marked by {@code Context.enter(entryname, origin)}.  
 
 
-The information can be displayed by calling url: 
+The information can be displayed by calling the following URL: 
 `curl http://localhost:8719/origin?id=xxxx` 
 ``` 
 id: nodeA
@@ -71,7 +71,7 @@ idx origin  threadNum passedQps blockedQps totalQps aRt   1m-passed 1m-blocked 1
 2   caller2 0         0         0          0        0     0         0          0        
 ```                        
 
-## StatisticSlot - this slots collects runtime statistics 
+## StatisticSlot: Collect runtime statistics 
  - cluster node: total statistics of a cluster node of the resource id  
  - origin node: statistics of a cluster node from different callers   
  - default node: the entry of the node, marked by context entry name and resource id
