@@ -21,7 +21,7 @@ These two steps don’t have to be synchronized. As long as the resources are de
 Sentinel provides adaptions to popular frameworks as well. After introducing these adapters, services and methods provided by these frameworks are defined as resources by default. 
 
 # Define Resource
-
+You can use one of the following two methods to define resources.
 ###  "try" and "catch" mode
 
 ```java
@@ -74,7 +74,7 @@ Sentinel provides APIs for you to modify your rules, which can be integrated wit
 
 There are 3 types of rules：**flow control rules**, **circuit breaking rules**, and **system protection rules**.
 
-### Flow control rule (FlowRule)
+### Flow control rules (FlowRule)
 
 #### Definition:
 key fields：
@@ -109,7 +109,7 @@ private static void initFlowQpsRule() {
 
 For more details please refer to [Flow control](https://github.com/alibaba/Sentinel/wiki/%E6%B5%81%E9%87%8F%E6%8E%A7%E5%88%B6).
 
-### Circuit Break (DegradeRule)
+### Circuit breaking rules (DegradeRule)
 
 Key fields:
 
@@ -140,7 +140,7 @@ API:DegradeRuleManager.loadRules() can be used to configure degradation rules.
 ```
 For more details, please refer to [Circuit Break](https://github.com/alibaba/Sentinel/wiki/%E7%86%94%E6%96%AD%E9%99%8D%E7%BA%A7).
 
-### System protection rule (SystemRule)
+### System protection rules (SystemRule)
 
 Key factors
 
@@ -165,7 +165,7 @@ API:SystemRuleManager.loadRules()
 For more details, please refer to [System Protection](https://github.com/alibaba/Sentinel/wiki/%E7%B3%BB%E7%BB%9F%E8%B4%9F%E8%BD%BD%E4%BF%9D%E6%8A%A4).
 
 
-### HTTP Commands for Rules
+### HTTP commands for rules
 You can also use HTTP commands to configure, query and update Sentinel rules. 
 
 To use these commands, make sure that the following library has been introduced:
