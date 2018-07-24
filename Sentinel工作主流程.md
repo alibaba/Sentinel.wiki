@@ -12,15 +12,18 @@
 
 <img src="https://github.com/alibaba/Sentinel/blob/master/doc/image/slots.gif" width="600" height="450" />
 
-[NoddeSelectorSlot:建立树状结构](https://github.com/alibaba/Sentinel/wiki/%E5%A6%82%E4%BD%95%E5%81%9A#nodeselectorslot)
+[NoddeSelectorSlot:建立树状结构](https://github.com/alibaba/Sentinel/wiki/Sentinel%E5%B7%A5%E4%BD%9C%E4%B8%BB%E6%B5%81%E7%A8%8B#nodeselectorslot)
 
-[ClusterNodeBuilderSlot:根据资源保存统计簇](https://github.com/alibaba/Sentinel/wiki/%E5%A6%82%E4%BD%95%E5%81%9A#clusternodebuilder)
+[ClusterNodeBuilderSlot:根据资源保存统计簇](https://github.com/alibaba/Sentinel/wiki/Sentinel%E5%B7%A5%E4%BD%9C%E4%B8%BB%E6%B5%81%E7%A8%8B#clusterbuilderslot)
 
-[StatisticSlot:统计槽](https://github.com/alibaba/Sentinel/wiki/%E5%A6%82%E4%BD%95%E5%81%9A#statisticslot)
+[StatisticSlot:统计槽](https://github.com/alibaba/Sentinel/wiki/Sentinel%E5%B7%A5%E4%BD%9C%E4%B8%BB%E6%B5%81%E7%A8%8B#statisticslot)
 
-[FlowSlot:限流规则槽](https://github.com/alibaba/Sentinel/wiki/%E5%A6%82%E4%BD%95%E5%81%9A#flowslot)
+[FlowSlot:限流规则槽](https://github.com/alibaba/Sentinel/wiki/Sentinel%E5%B7%A5%E4%BD%9C%E4%B8%BB%E6%B5%81%E7%A8%8B#flowslot)
 
-[degradeslot:降级槽](https://github.com/alibaba/Sentinel/wiki/%E5%A6%82%E4%BD%95%E5%81%9A#degradeslot)
+[degradeslot:降级槽](https://github.com/alibaba/Sentinel/wiki/Sentinel%E5%B7%A5%E4%BD%9C%E4%B8%BB%E6%B5%81%E7%A8%8B#degradeslot)
+
+[Systemslot:系统保护槽](https://github.com/alibaba/Sentinel/wiki/Sentinel%E5%B7%A5%E4%BD%9C%E4%B8%BB%E6%B5%81%E7%A8%8B#systemslot)
+
 
 ##  NodeSelectorSlot: 
 
