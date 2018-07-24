@@ -22,5 +22,5 @@
   - [System Protection](https://github.com/alibaba/Sentinel/wiki/%E7%B3%BB%E7%BB%9F%E8%B4%9F%E8%BD%BD%E4%BF%9D%E6%8A%A4)
   - [Metrics](https://github.com/alibaba/Sentinel/wiki/Metrics)
   - [Dynamic Rule](https://github.com/alibaba/Sentinel/wiki/Dynamic-Rule-Configuration)
-  - [Dashboard](https://github.com/alibaba/Sentinel/wiki/%E6%8E%A7%E5%88%B6%E5%8F%B0)
+  - [Dashboard](https://github.com/alibaba/Sentinel/wiki/Dashboard)
   - [Adapters to Popular Framework](https://github.com/alibaba/Sentinel/wiki/%E4%B8%BB%E6%B5%81%E6%A1%86%E6%9E%B6%E7%9A%84%E9%80%82%E9%85%8D)
