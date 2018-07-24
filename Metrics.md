@@ -1,8 +1,8 @@
-Sentinel provides real time metrics, including resource count, response time, concurrency, etc. Usually we can view these metrics on [Sentinel-Dashboard](https://github.com/alibaba/Sentinel/blob/master/sentinel-dashboard/README.md), but if you are interesting in the metrics api, here is the detail.
+Sentinel provides real-time metrics, including resource count, response time, concurrency, etc. You can view these metrics on [Sentinel-Dashboard](https://github.com/alibaba/Sentinel/blob/master/sentinel-dashboard/README.md), but you can also use the metrics API to retrieve data.
 
-### Metrics for resources
+### Metrics for Resources
 
-1.After application starts up，we can run following command to fetch resources lists in JSON format.
+1. After an application starts, you can run the following command to fetch the resource list in JSON format.
 
 `curl http://localhost:8719/clusterNode`
 
@@ -25,7 +25,7 @@ Sentinel provides real time metrics, including resource count, response time, co
 
 2.Display resource information by resource name
 
-Run command `curl http://localhost:8719/cnode?id=xxxx` to query a specified resource name，parameter id for resource name，support fuzzy query。
+Run command `curl http://localhost:8719/cnode?id=xxxx` to query a specified resource name. The parameter id corresponds to the resource name. Fuzzy query is supported.
 
 `$curl http://11.138.222.145:8719/cnode?id=machine`
 ``` 
@@ -38,7 +38,7 @@ idx id                                thread    pass      blocked   success    t
 
 ```        
 
-3.Following command will return resource's origin info
+3. Display resources' origin info
 
 `curl http://localhost:8719/origin?id=xxxx`
 
@@ -48,19 +48,19 @@ idx origin  threadNum passedQps blockedQps totalQps aRt   1m-passed 1m-blocked 1
 1   caller1 0         0         0          0        0     0         0          0        
 2   caller2 0         0         0          0        0     0         0          0      
 ``` 
-origin is defined by calling
+Among which, `origin` is defined by calling the following method:
 ```java
 Context.enter(resourceName，origin) 
 ```
 
 ### Resource Path 
 
-Any resource which entry node has called following code explicitly, it will be counted as a node in the tree: 
+Any resource which calls the following code explicitly will be regarded as an entranceNode, which is the child of root `machine-root`: 
 
 ```java
 Context.enter(resourceName，origin) 
 ```
-Running command curl http://localhost:8719/tree to display the calling path in a tree form:
+Run command `curl http://localhost:8719/tree` to display the calling path in a tree form:
 ``` 
 EntranceNode: machine-root(t:0 pq:1 bq:0 tq:1 rt:0 prq:1 1mp:0 1mb:0 1mt:0)
 -EntranceNode1: Entrance1(t:0 pq:1 bq:0 tq:1 rt:0 prq:1 1mp:0 1mb:0 1mt:0)
@@ -73,7 +73,7 @@ t:threadNum  pq:passQps  bq:blockedQps  tq:totalQps  rt:averageRt  prq: passRequ
 
 ### History Resource Metrics
 
-1.Resources metrics log
+1. Resources metrics log
 
 Resource metrics log is generated in the directory: `${home}\logs\csp\${appName}-${pid}-metrics.log.${date}.xx`. For example, log file name would be: `app-3518-metrics.log.2018-06-22.1`
 
@@ -93,25 +93,25 @@ Resource metrics log is generated in the directory: `${home}\logs\csp\${appName}
 |8| `2`|the avg response time|
 
 
-2.block log
+2. Block log
 
-Also, the block log would be generated in the dir `${home}\logs\csp\sentinel-block.log`. If no block happens, the log will not be generated.
+Also, the block log will be generated in the dir `${home}\logs\csp\sentinel-block.log`. If no block happens, the log will not be generated.
 
 ```
 2014-06-20 16:35:10|1|sayHello(java.lang.String,long),FlowException,default,origin|61,0
 2014-06-20 16:35:11|1|sayHello(java.lang.String,long),FlowException,default,origin|1,0
 ```
-| index| example| description|
+| Index| Example| Description|
 | :--- | :----: | :---- |
 |1|`2014-06-20 16:35:10`|timestamp|
 |2|`1`|the resource index|
 |3| `sayHello(java.lang.String,long)|resource name|
-|4| `XXXException`| `FlowException` is blocked by flow rules, `DegradeException` is blocked by degrade rules，`SystemException`is blocked by system rules|
+|4| `XXXException`| `FlowException` is blocked by flow rules, `DegradeException` is blocked by degradation rules，`SystemException`is blocked by system rules|
 |5| `default`|the limit app defined in effective rule|
 |6| `origin`|the origin of the blocked resource. could be empty|
 |7| `61,0`|61 the blocked count this second. and 0 can be ignored|
 
-3.Real time query
+3. Real-time query
 ```shell
 curl http://localhost:8719/metric?startTime=XXXX&endTime=XXXX
 ```
