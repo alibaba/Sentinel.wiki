@@ -1,6 +1,6 @@
 ## Interception logs
 
-All interception logs will be recorded inn `{user_home}/logs/csp/sentinel-block.log`:
+All interception logs will be recorded in `{user_home}/logs/csp/sentinel-block.log`:
 ```
 2014-06-20 16:35:10|1|sayHello(java.lang.String,long),FlowException,default,origin|61,0
 2014-06-20 16:35:11|1|sayHello(java.lang.String,long),FlowException,default,origin|1,0
@@ -15,7 +15,7 @@ All interception logs will be recorded inn `{user_home}/logs/csp/sentinel-block.
 
 ## Metrics log 
 
-Metrics of resources can be recorded in `{user_home}/logs/csp/{app_name}_{pid}_metrics.log`:
+Metrics of resources are recorded in `{user_home}/logs/csp/{app_name}_{pid}_metrics.log`:
 ```
 1529573107000|2018-06-21 17:25:07|sayHello(java.lang.String,long)|10|3601|10|0|2
 ```
@@ -28,6 +28,6 @@ Metrics of resources can be recorded in `{user_home}/logs/csp/{app_name}_{pid}_m
 7. `0`，biz exception count；
 8. `2`，average response time(ms)。
 
-## Other log
+## Other logs
 
-Other info is recorded in `{user_home}/logs/csp/record.log`。
+Other info is recorded in `{user_home}/logs/csp/record.log`.
