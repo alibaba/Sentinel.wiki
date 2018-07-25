@@ -27,7 +27,7 @@ $ java -Dserver.port=8080 \
 Perform the following 2 steps to connect your application to the dashboard. 
 
 ### 3.1 Download JAR
-If your project is a pom project, add the following dependency in your pom.xml. Other wise, please download it from Maven. 
+If your project is a pom project, add the following dependency in your pom.xml. Other wise, please download it from Maven.
 ```xml
 <dependency>
     <groupId>com.alibaba.csp</groupId>
@@ -51,9 +51,11 @@ After the above steps are completed, if any resource is called, your application
 
 ### b. "Resources Tracing" will display resources by machine
 
-**Note:** Resources displayed in "Resource Tracing" are stored in memory. 
+**Note:** Resources displayed in "Resource Tracing" are stored in memory.
 
-### c. "Monitor" will summarize resource metrics of all machines in the same application 
+![resourceTree](./image/resourceTree.png)
+
+### c. "Monitor" will summarize resource metrics of all machines in the same application
 
 **Note:** "Monitor" will only record metrics in 5 minutes. If you need to persist these data, please refer to [Metrics](https://github.com/alibaba/Sentinel/wiki/Metrics#history-resource-metrics).
 
@@ -66,7 +68,7 @@ Dashboard provides rules management as well.
 
 ### 5.1 Rule queries
 
-You can query rules on the dashboard via HTTP commands exposed by client site. For details please refer to 
+You can query rules on the dashboard via HTTP commands exposed by client site. For details please refer to
  [HTTP command for rules](https://github.com/alibaba/Sentinel/wiki/How-to-Use#http-commands-for-rules).
 
 ![rules](./image/rules.png)
