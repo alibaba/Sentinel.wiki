@@ -142,7 +142,7 @@ private void initFlowControlRule() {
 
 ## Spring Boot Starter
 
-Sentinel Spring Boot Starter 为使用 Spring Boot 的开发者提供自动化的整合，只要引入以下依赖即自动开启对 Web 应用和 Dubbo 服务的流量控制，享受 Sentinel 的流量防护和监控能力：
+Sentinel Spring Boot Starter provides out-of-box integration with Sentinel for Spring Boot applications. To enable flow control for web applications and Dubbo services, you can simply add the following dependency:
 
 ```xml
 <dependency>
@@ -152,7 +152,7 @@ Sentinel Spring Boot Starter 为使用 Spring Boot 的开发者提供自动化�
 </dependency>
 ```
 
-默认情况下 Sentinel 会对所有的 Web 请求进行流量控制（`/*`）。若希望配置对指定的 URL 模式生效，可以在 Properties 文件中进行配置：
+All web requests (`/*`) are under Sentinel's flow control by default. If you want to enable protection in some specific URL patterns, you can configure in the properties file:
 
 ```
 spring.sentinel.servletFilter.urlPatterns=/foo
