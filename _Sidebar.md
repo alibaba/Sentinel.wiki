@@ -25,3 +25,4 @@
   - [Dynamic Rule](https://github.com/alibaba/Sentinel/wiki/Dynamic-Rule-Configuration)
   - [Dashboard](https://github.com/alibaba/Sentinel/wiki/Dashboard)
   - [Adapters to Popular Framework](https://github.com/alibaba/Sentinel/wiki/Adapters-to-Popular-Framework)
+  - [Contribution Guideline](https://github.com/alibaba/Sentinel/blob/master/CONTRIBUTING.md)
