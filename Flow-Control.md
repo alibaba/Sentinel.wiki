@@ -42,7 +42,7 @@ The output is as follows:
 - 1m-all: the total of incoming and blocked requests within 1 minute; 
 - exception: the count of exceptions in one second.
 
-### Concurrent Thread count###
+### Concurrent Thread count
 
 This mode is usually used to protect threads from being occupied. If a resource takes a long time to finish, threads blocked in this resource will begin to be occupied. The longer the response takes, the more threads might be occupied. 
 
