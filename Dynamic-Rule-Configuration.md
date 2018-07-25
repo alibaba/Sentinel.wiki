@@ -53,9 +53,10 @@ Data is the rules in JSON format.
 
 ### Customize your persistent rules
 
-All the rule configurationS above are stored in memory, which means that rules will be lost if the application restart. You can implement [DataSource](https://github.com/alibaba/Sentinel/blob/master/sentinel-extension/src/main/java/com/alibaba/csp/sentinel/datasource/AbstractDataSource.java) to define his own persist rule logic.
+All the rules' configuration above are stored in memory, which means that rules will be lost if the application restart. We can implement [DataSource](https://github.com/alibaba/Sentinel/blob/master/sentinel-extension/sentinel-datasource-extension/src/main/java/com/alibaba/csp/sentinel/datasource/DataSource.java) to define persist rule logic.
 
-1. Via Diamond. You can refer to [Diamond](https://github.com/alibaba/Sentinel/tree/master/sentinel-adapter/diamond) for the sample file.
-2. Via SQL, GitHub, You can refer to [TODO] for the sample file.
+1. Via [Nacos](https://github.com/alibaba/nacos). You can refer to [TODO] for the sample file.
+2. Via SQL, Git, You can refer to [TODO] for the sample file.
 3. Via Dashboard,  You can refer to [TODO] for the sample file.
+4. Via [File](https://github.com/alibaba/Sentinel/blob/master/sentinel-demo/sentinel-demo-dynamic-file-rule/src/main/java/com/alibaba/csp/sentinel/demo/file/rule/FileDataSourceDemo.java) 
 
