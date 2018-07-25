@@ -70,6 +70,8 @@ For more details of Dubbo filter, see [here](https://dubbo.incubator.apache.org/
 
 ## Spring Cloud
 
+Sentinel Spring Cloud Starter provides out-of-box integration with Sentinel for Spring Cloud applications and services.
+
 Please refer to [Spring Cloud Alibaba](https://github.com/spring-cloud-incubator/spring-cloud-alibabacloud)。
 
 ## gRPC
