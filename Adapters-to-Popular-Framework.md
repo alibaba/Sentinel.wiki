@@ -42,7 +42,7 @@ block handler (the `UrlBlockHandler` interface) and register to `WebCallbackMana
 ## Dubbo
 
 
-Sentinel Dubbo Adapter provides service consumer filter and provider filter for Dubbo services. Add the following dependency in `pom.xml (if you are using Maven):
+Sentinel Dubbo Adapter provides service consumer filter and provider filter for Dubbo services. Add the following dependency in `pom.xml` (if you are using Maven):
 
 ```xml
 <dependency>
@@ -76,7 +76,7 @@ Please refer to [Spring Cloud Alibaba](https://github.com/spring-cloud-incubator
 
 ## gRPC
 
-Sentinel provides integration with [gRPC Java](https://github.com/grpc/grpc-java). Sentinel gRPC Adapter provides client and server interceptor for gRPC services. Add the following dependency in `pom.xml (if you are using Maven):
+Sentinel provides integration with [gRPC Java](https://github.com/grpc/grpc-java). Sentinel gRPC Adapter provides client and server interceptor for gRPC services. Add the following dependency in `pom.xml` (if you are using Maven):
 
 ```xml
 <dependency>
@@ -125,7 +125,7 @@ RocketMQ 用户可以根据不同的 group 和不同的 topic 分别设置限流
 ```java
 private void initFlowControlRule() {
     FlowRule rule = new FlowRule();
-    rule.setResource(KEY); // 对应的 key 为 `groupName:topicName`
+    rule.setResource(KEY); // resourceName: groupName:topicName
     // Max QPS is 2.
     rule.setCount(2);
     rule.setGrade(RuleConstant.FLOW_GRADE_QPS);
@@ -140,7 +140,7 @@ private void initFlowControlRule() {
 }
 ```
 
-结合 RocketMQ Client 使用 Sentinel 时，用户需要在处理消息时手动埋点。详情请见 [Sentinel RocketMQ Demo](https://github.com/alibaba/Sentinel/tree/master/sentinel-demo/sentinel-demo-rocketmq)。
+When using Sentinel with RocketMQ Client, developers should manually wrap their code of handling messages with Sentinel API. Here is a sample for pull consumer: [Sentinel RocketMQ Demo](https://github.com/alibaba/Sentinel/tree/master/sentinel-demo/sentinel-demo-rocketmq).
 
 ## Spring Boot Starter
 
