@@ -10,7 +10,7 @@
 ## Web Servlet
 
 
-Sentinel provides Servlet filter integration to enable flow control for web requests. Add the following dependency in `pom.xml (if you are using Maven):
+Sentinel provides Servlet filter integration to enable flow control for web requests. Add the following dependency in `pom.xml` (if you are using Maven):
 
 ```xml
 <dependency>
@@ -52,21 +52,21 @@ Sentinel Dubbo Adapter provides service consumer filter and provider filter for 
 </dependency>
 ```
 
-引入此依赖后，Dubbo 的服务接口和方法（包括调用端和服务端）就会成为 Sentinel 中的资源，在配置了规则后就可以自动享受到 Sentinel 的防护能力。若不希望开启 Sentinel Dubbo Adapter 中的某个 Filter，可以手动关闭对应的 Filter，比如：
+The two filters are enabled by default. Once you add the dependency, the Dubbo services and methods will become protected resources in Sentinel, which can leverage Sentinel's flow control and guard ability when rules are configured. If you don't want to enable the filter, you can manually disable it. For example:
 
 ```xml
 <!-- disable the Sentinel Dubbo consumer filter -->
 <dubbo:consumer filter="-sentinel.dubbo.consumer.filter"/>
 ```
 
-限流粒度可以是服务接口和服务方法两种粒度：
+The guarded resource can be both service interface and service method:
 
-- 服务接口：resourceName 为 `接口全限定名`，如 `com.alibaba.csp.sentinel.demo.dubbo.FooService`
-- 服务方法：resourceName 为 `接口全限定名:方法签名`，如 `com.alibaba.csp.sentinel.demo.dubbo.FooService:sayHello(java.lang.String)`
+- Service interface：resourceName format is `interfaceName`，e.g. `com.alibaba.csp.sentinel.demo.dubbo.FooService`
+- Service method：resourceName format is `interfaceName:methodSignature`，e.g. `com.alibaba.csp.sentinel.demo.dubbo.FooService:sayHello(java.lang.String)`
 
-有关 Sentinel 在 Dubbo 中的最佳实践，请参考 [Sentinel: Dubbo 服务的流量哨兵](http://dubbo.incubator.apache.org/#!/blog/sentinel-introduction-for-dubbo.md?lang=zh-cn)。
+For Sentinel's best practice in Dubbo, please refer to [Sentinel: Dubbo 服务的流量哨兵](http://dubbo.incubator.apache.org/#!/blog/sentinel-introduction-for-dubbo.md?lang=zh-cn).
 
-关于 Dubbo Filter 的更多信息，请参考 [Dubbo Filter 文档](https://dubbo.incubator.apache.org/#!/docs/dev/impls/filter.md?lang=zh-cn)。
+For more details of Dubbo filter, see [here](https://dubbo.incubator.apache.org/#/docs/dev/impls/filter.md?lang=en-us).
 
 ## Spring Cloud
 
