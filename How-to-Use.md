@@ -25,22 +25,19 @@ You can use one of the following two methods to define resources.
 ###  "try" and "catch" mode
 
 ```java
-  Entry entry = null;
-  try{   
-      entry = SphU.entry("hellowrold");
-    /**
-    * code logic
-    */
-  } catch (BlockException e1) {
-    //resource is rejected
-    /**
-    * logic to handle exception
-    */
-  }finally{
-    if(entry != null){
-      entry.exit();
+Entry entry = null;
+try {
+    entry = SphU.entry(KEY);
+
+    // Your business logic here.
+} catch (BlockException ex) {
+    // Resource is rejected.
+
+    // Here to handle the block exception
+} finally {
+    if (entry != null) {
+        entry.exit();
     }
-  }
 }
 ```
 ### Bool Mode
