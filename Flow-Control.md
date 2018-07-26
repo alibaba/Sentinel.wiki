@@ -65,14 +65,15 @@ When QPS exceeds the threshold, we will take actions to control the incoming req
 	If the usage of the system has been low for a while, but all of a sudden a large amount of requests comes in, the system might not be able to handle all these requests at once. However, if we steadily increase the incoming requests and allows the system to warm up, it may finally be able to handle all the requests.
 	This warmup period can be configured by setting the `warmUpPeriodSec` field in `flowrule`.
 
-<img src="https://github.com/alibaba/Sentinel/wiki/image/warmup.gif" width="300" height="230" />
+![WarmUp](https://github.com/alibaba/Sentinel/wiki/image/warmup.gif)
 　
 3.Rate limiter(RuleConstant.CONTROL_BEHAVIOR_RATE_LIMITER)
-	This strategy strictly controls the interval between requests. In other words, it allows requests to pass at a stable rate.
 
-<img src="https://github.com/alibaba/Sentinel/wiki/image/queue.gif" width="300" height="200" />
+This strategy strictly controls the interval between requests. In other words, it allows requests to pass at a uniform rate.
 
-	This strategy is an implement of leaky bucket (https://en.wikipedia.org/wiki/Leaky_bucket). It is used to handle requests at a stable rate and is often used to process burst requests instead of rejecting them. For instance, a sudden inflow of messages. When a large number of requests arrive at the same time, the system can handle all these incoming requests at a fixed rate.
+![Uniform rate](https://github.com/alibaba/Sentinel/wiki/image/uniform-speed-queue.png)
+
+This strategy is an implement of [leaky bucket](https://en.wikipedia.org/wiki/Leaky_bucket). It is used to handle requests at a stable rate and is often used to process burst requests instead of rejecting them. For instance, a sudden inflow of messages. When a large number of requests arrive at the same time, the system can handle all these incoming requests at a fixed rate.
 
 # Flow Control by Call Path
 We use the NodeSelectorSlot to establish the paths of resources, and the ClusterNodeBuilderSlot to collect the caller's runtime data.
