@@ -76,7 +76,7 @@ If the usage of the system has been low for a while, but all of a sudden a large
 This warm-up period can be configured by setting the `warmUpPeriodSec` field in `FlowRule`.
 
 ![WarmUp](https://github.com/alibaba/Sentinel/wiki/image/warmup.gif)
-　
+
 3.Rate limiter (`RuleConstant.CONTROL_BEHAVIOR_RATE_LIMITER`)
 
 This strategy strictly controls the interval between requests. In other words, it allows requests to pass at a uniform rate.
