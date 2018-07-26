@@ -71,7 +71,7 @@ This is the default behavior. The exceeded requests are rejected immediately and
 
 2.　WarmUp（`RuleConstant.CONTROL_BEHAVIOR_WARM_UP`)
 
-If the usage of the system has been low for a while, but all of a sudden a large amount of requests comes in, the system might not be able to handle all these requests at once. However, if we steadily increase the incoming requests and allows the system to warm up, it may finally be able to handle all the requests.
+If the usage of the system has been low for a while, but all of a sudden a large amount of requests comes in, the system might not be able to handle all these requests at once. However, if we steadily increase the incoming requests and allows the system to warm up, it may be able to handle all the requests eventually.
 
 This warm-up period can be configured by setting the `warmUpPeriodSec` field in `FlowRule`.
 
@@ -91,20 +91,22 @@ We use the NodeSelectorSlot to establish the paths of resources, and the Cluster
 
 ### By caller
 
-When calling `ContextUtil.enter (resourceName, origin)`, the parameter `origin` indicates the identity of the caller. `ClusetNodeBuilderSlot` will collect this info, and uses it to perform flow control.
+When calling `ContextUtil.enter(resourceName, origin)`, the parameter `origin` indicates the identity of the caller. `ClusetNodeBuilderSlot` will collect this info, and uses it to perform flow control.
 
 This information can be displayed by the following command: 
+
 ``` 
 id: nodeA
 idx origin  threadNum passedQps blockedQps totalQps aRt   1m-passed 1m-blocked 1m-total 
 1   caller1 0         0         0          0        0     0         0          0        
 2   caller2 0         0         0          0        0     0         0          0        
 ```   
-The `origin` can be defined by the field `limitApp` in Flow Rule. This field has the following values:
 
--  default: No specific caller. If the total value of this resource exceeds the threshold defined in this rule, the incoming request will be blocked.
--  <<origin>>: A specific caller has exceeded the threshold defined in the rule.
--  other: This rule applies to requests from a caller that is not defined explicitly in the `origin` field for this resource. 
+The `origin` can be defined by the field `limitApp` in FlowRule. This field has the following values:
+
+-  `default`: No specific caller. If the total value of this resource exceeds the threshold defined in this rule, the incoming request will be blocked.
+-  `<<origin>>`: A specific caller has exceeded the threshold defined in the rule.
+-  `other`: This rule applies to requests from a caller that is not defined explicitly in the `origin` field for this resource. 
 
 ### By entrance
 
