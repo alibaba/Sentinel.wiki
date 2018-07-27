@@ -64,7 +64,7 @@ The guarded resource can be both service interface and service method:
 - Service interface：resourceName format is `interfaceName`，e.g. `com.alibaba.csp.sentinel.demo.dubbo.FooService`
 - Service method：resourceName format is `interfaceName:methodSignature`，e.g. `com.alibaba.csp.sentinel.demo.dubbo.FooService:sayHello(java.lang.String)`
 
-For Sentinel's best practice in Dubbo, please refer to [Sentinel: Dubbo 服务的流量哨兵](http://dubbo.incubator.apache.org/#!/blog/sentinel-introduction-for-dubbo.md?lang=zh-cn).
+For Sentinel's best practice in Dubbo, please refer to [Sentinel: the flow sentinel of Dubbo](http://dubbo.incubator.apache.org/#!/blog/sentinel-introduction-for-dubbo.md?lang=zh-cn).
 
 For more details of Dubbo filter, see [here](https://dubbo.incubator.apache.org/#/docs/dev/impls/filter.md?lang=en-us).
 
@@ -118,24 +118,30 @@ Server server = ServerBuilder.forPort(port)
 
 ## Apache RocketMQ
 
-在 RocketMQ 中，当消费者去消费消息的时候，无论是通过 pull 的方式还是 push 的方式，每次收到的消息可能都是批量的多个消息。即使配置了 QPS 模式的限流，如果消费者一瞬间收到了非常多的消息并且同时处理的话，很可能会出现处理不过来导致不稳定的情况。Sentinel 专门为这种场景提供了[匀速器](https://github.com/alibaba/Sentinel/wiki/%E9%99%90%E6%B5%81---%E5%8C%80%E9%80%9F%E5%99%A8)的特性，可以把突然到来的大量请求以匀速的形式均摊，以固定的间隔时间让请求通过，预计超过超时时长的请求将直接拒绝，从而避免流量突刺造成系统负载过高。
+In Apache RocketMQ, when message consumers are consuming messages, there may a sudden inflow of messages, whether using pull or push mode. If all the messages were handled at this time, it would be likely to cause the system to be overloaded and then affect stability. However, in fact, there may be no messages coming within a few seconds. If redundant messages are directly discarded, the system's ability to process the message is not fully utilized. We hope that the sudden inflow of messages can be spread over a period of time, so that the system load can be kept on the stable level while processing as many messages as possible, thus achieving the effect of “shaving the peaks and filling the valley”.
 
-RocketMQ 用户可以根据不同的 group 和不同的 topic 分别设置限流规则，限流控制模式设置为匀速器模式（`RuleConstant.CONTROL_BEHAVIOR_RATE_LIMITER`），比如：
+Sentinel provides a feature for this kind of scenario: [Rate Limiter](https://github.com/alibaba/Sentinel/wiki/Flow-Shaping:-Pace-Limiter), which can spread a large number of sudden request inflow in a uniform rate manner, let the request pass at a fixed interval. It is often used to process burst requests instead of rejecting them. This avoids traffic spurs causing system overloaded. Moreover, the pending requests will be queued and processed one by one. When the request is estimated to exceed the maximum queuing timeout, it will be rejected immediately.
+
+For example, we configure the rule with uniform rate limiting mode and QPS count is 5, which indicates messages are consumed at fixed interval (200 ms) and pending messages will wait (virtual queue). We also set the maximum queuing timeout is 5s, then all requests estimated to exceed the timeout will be rejected immediately.
+
+![Uniform rate](https://github.com/alibaba/Sentinel/wiki/image/uniform-speed-queue.png)
+
+Developer can set rules to different groups and topics (e.g. resouceName is `groupName:topicName`), set the control behaviour to `RuleConstant.CONTROL_BEHAVIOR_RATE_LIMITER`, then the messages can be handled at a fixed rate. Here is an example for the rule:
 
 ```java
 private void initFlowControlRule() {
     FlowRule rule = new FlowRule();
-    rule.setResource(KEY); // resourceName: groupName:topicName
-    // Max QPS is 2.
-    rule.setCount(2);
+    rule.setResource(KEY); // resource name can be `groupName:topicName`
+    rule.setCount(5); // Indicates the interval between two adjacent requests is 200 ms.
     rule.setGrade(RuleConstant.FLOW_GRADE_QPS);
     rule.setLimitApp("default");
 
-    // 匀速器模式下，设置了 QPS 为 2，则请求每 500 ms 允许通过 1 个
+    // Enable rate limiting (uniform). This can ensure fixed intervals between two adjacent calls.
+	// In this example, intervals between two incoming calls (message consumption) will be 200 ms constantly.
     rule.setControlBehavior(RuleConstant.CONTROL_BEHAVIOR_RATE_LIMITER);
-    // 如果更多的请求到达，这些请求会被置于等待队列中。等待队列有一个 timeout，如果请求预计的等待时间超过这个时间会直接被 block
-    // 在这里，timeout 为 10s
-    rule.setMaxQueueingTimeMs(10 * 1000);
+    // If more requests are coming, they'll be put into the waiting queue.
+    // In this example, the max timeout is 5s.
+    rule.setMaxQueueingTimeMs(5 * 1000);
     FlowRuleManager.loadRules(Collections.singletonList(rule));
 }
 ```
