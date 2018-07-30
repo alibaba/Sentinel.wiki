@@ -18,7 +18,7 @@ Resource is a key concept in Sentinel. It can be anything, such as a service, a 
 Once it is wrapped by Sentinel API, it is a defined as a resource and can apply for protections provided by Sentinel.
 
 ## Rules
-Thy way Sentinel protects resources is defined by rules, such as flow control, concurrency, and circuit breaking rules. Rules can be dynamically changed, and take effect in real time.
+The way Sentinel protects resources is defined by rules, such as flow control, concurrency, and circuit breaking rules. Rules can be dynamically changed, and take effect in real time.
 
 # Features and Principles 
 ## Flow Control
