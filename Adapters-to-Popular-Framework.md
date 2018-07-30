@@ -2,13 +2,11 @@
 
 - [Web Servlet](#web-servlet)
 - [Dubbo](#dubbo)
-- [Spring Cloud](#spring-cloud)
+- [Spring Boot / Spring Cloud](#spring-cloud)
 - [gRPC](#grpc)
 - [Apache RocketMQ](#apache-rocketmq)
-- [Spring Boot Starter](#spring-boot-starter)
 
 ## Web Servlet
-
 
 Sentinel provides Servlet filter integration to enable flow control for web requests. Add the following dependency in `pom.xml` (if you are using Maven):
 
@@ -41,8 +39,7 @@ block handler (the `UrlBlockHandler` interface) and register to `WebCallbackMana
 
 ## Dubbo
 
-
-Sentinel Dubbo Adapter provides service consumer filter and provider filter for Dubbo services. Add the following dependency in `pom.xml` (if you are using Maven):
+[Sentinel Dubbo Adapter](https://github.com/dubbo/dubbo-sentinel-support) provides service consumer filter and provider filter for Dubbo services. Add the following dependency in `pom.xml` (if you are using Maven):
 
 ```xml
 <dependency>
@@ -64,7 +61,7 @@ The guarded resource can be both service interface and service method:
 - Service interface：resourceName format is `interfaceName`，e.g. `com.alibaba.csp.sentinel.demo.dubbo.FooService`
 - Service method：resourceName format is `interfaceName:methodSignature`，e.g. `com.alibaba.csp.sentinel.demo.dubbo.FooService:sayHello(java.lang.String)`
 
-For Sentinel's best practice in Dubbo, please refer to [Sentinel: the flow sentinel of Dubbo](http://dubbo.incubator.apache.org/#!/blog/sentinel-introduction-for-dubbo.md?lang=zh-cn).
+For Sentinel's best practice in Dubbo, please refer to [Sentinel: the flow sentinel of Dubbo](http://dubbo.incubator.apache.org/#!/blog/sentinel-introduction-for-dubbo.md?lang=en-us).
 
 For more details of Dubbo filter, see [here](https://dubbo.incubator.apache.org/#/docs/dev/impls/filter.md?lang=en-us).
 
@@ -72,7 +69,7 @@ For more details of Dubbo filter, see [here](https://dubbo.incubator.apache.org/
 
 Sentinel Spring Cloud Starter provides out-of-box integration with Sentinel for Spring Cloud applications and services.
 
-Please refer to [Spring Cloud Alibaba](https://github.com/spring-cloud-incubator/spring-cloud-alibabacloud)。
+Please refer to [Spring Cloud Alibaba](https://github.com/spring-cloud-incubator/spring-cloud-alibabacloud).
 
 ## gRPC
 
