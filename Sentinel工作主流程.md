@@ -1,33 +1,34 @@
-所有的资源，在Sentinel里面，都对应一个entry，以及一个资源名称。Entry要么通过对默认的主流框架的适配自动创建，要么通过调用API显示创建；每一个entry 创建的时候，同时也会创建一系列插槽。这些插槽有不同的职责，例如:
-- NodeSelectorSlot负责收集资源的路径，并将这些资源的调用路径，以树状结构存储起来，用于根据调用路径来限流降级；
-- ClusterNodeBuilderSlot则用于存储资源的统计信息以及调用者信息，例如该资源的RT，QPS，thread count等等，这些信息将用作为多维度限流，降级的依据；
-- StatistcSlot则用于记录，统计不同纬度的runtime信息；
-- 接下来的FlowSlot则用于根据预设的限流规则，以及前面slot统计的状态，来进行限流；
-- AuthorizationSlot则根据黑白名单，来做黑白名单控制；
-- DegradeSlot则通过统计信息，以及预设的规则，来做熔断降级；
-- SystemSlot则通过系统的状态，例如load1等，来控制总的入口流量；
-您也可以通过添加基于以下3个基本插槽的插槽来定制他自己的逻辑。
+## 目录
+
+- [Overview](#overview)
+- [NodeSelectorSlot: 建立树状结构（调用链路）](#nodeselectorslot)
+- [ClusterNodeBuilderSlot: 根据资源保存统计簇点](#clusterbuilderslot)
+- [StatisticSlot: 实时数据统计](#statisticslot)
+- [FlowSlot: 流量控制](#flowslot)
+- [DegradeSlot: 熔断降级](#degradeslot)
+- [SystemSlot: 系统负载保护](#systemslot)
+
+## Overview
+
+在 Sentinel 里面，所有的资源都对应一个资源名称以及一个 Entry。Entry 要么通过对默认的主流框架的适配自动创建，要么通过调用 API 显式创建；每一个 Entry 创建的时候，同时也会创建一系列插槽。这些插槽有不同的职责，例如:
+
+- `NodeSelectorSlot` 负责收集资源的路径，并将这些资源的调用路径，以树状结构存储起来，用于根据调用路径来限流降级；
+- `ClusterNodeBuilderSlot` 则用于存储资源的统计信息以及调用者信息，例如该资源的 RT, QPS, thread count 等等，这些信息将用作为多维度限流，降级的依据；
+- `StatistcSlot` 则用于记录，统计不同纬度的 runtime 信息；
+- `FlowSlot` 则用于根据预设的限流规则，以及前面 slot 统计的状态，来进行限流；
+- `AuthorizationSlot` 则根据黑白名单，来做黑白名单控制；
+- `DegradeSlot` 则通过统计信息，以及预设的规则，来做熔断降级；
+- `SystemSlot` 则通过系统的状态，例如 load1 等，来控制总的入口流量；
+
+您也可以通过添加基于以下3个基本插槽的插槽来定制自己的逻辑。
 
 总体的框架如下:
 
 <img src="https://github.com/alibaba/Sentinel/blob/master/doc/image/slots.gif" width="600" height="450" />
 
-[NoddeSelectorSlot:建立树状结构](https://github.com/alibaba/Sentinel/wiki/Sentinel%E5%B7%A5%E4%BD%9C%E4%B8%BB%E6%B5%81%E7%A8%8B#nodeselectorslot)
+##  NodeSelectorSlot
 
-[ClusterNodeBuilderSlot:根据资源保存统计簇](https://github.com/alibaba/Sentinel/wiki/Sentinel%E5%B7%A5%E4%BD%9C%E4%B8%BB%E6%B5%81%E7%A8%8B#clusterbuilderslot)
-
-[StatisticSlot:统计槽](https://github.com/alibaba/Sentinel/wiki/Sentinel%E5%B7%A5%E4%BD%9C%E4%B8%BB%E6%B5%81%E7%A8%8B#statisticslot)
-
-[FlowSlot:限流规则槽](https://github.com/alibaba/Sentinel/wiki/Sentinel%E5%B7%A5%E4%BD%9C%E4%B8%BB%E6%B5%81%E7%A8%8B#flowslot)
-
-[degradeslot:降级槽](https://github.com/alibaba/Sentinel/wiki/Sentinel%E5%B7%A5%E4%BD%9C%E4%B8%BB%E6%B5%81%E7%A8%8B#degradeslot)
-
-[Systemslot:系统保护槽](https://github.com/alibaba/Sentinel/wiki/Sentinel%E5%B7%A5%E4%BD%9C%E4%B8%BB%E6%B5%81%E7%A8%8B#systemslot)
-
-
-##  NodeSelectorSlot: 
-
-这个slot主要负责收集资源的路径，并将这些资源的调用路径，以树状结构存储起来，用于根据调用路径来限流降级。
+这个 slot 主要负责收集资源的路径，并将这些资源的调用路径，以树状结构存储起来，用于根据调用路径来限流降级。
 
 ```java
  ContextUtil.enter("entrance1", "appA");
@@ -37,9 +38,11 @@
  }
  ContextUtil.exit();
 ``` 
-上述代码通过`ContextUtil.enter()`创建了一个名为`entrance1`的上下文，同时指定调用发起者为`appA`；接着通过`SphU.entry()`请求一个token，如果该方法顺利执行没有抛`BlockException`，表明token请求成功。
+
+上述代码通过 `ContextUtil.enter()` 创建了一个名为 `entrance1` 的上下文，同时指定调用发起者为 `appA`；接着通过  `SphU.entry()`请求一个 token，如果该方法顺利执行没有抛 `BlockException`，表明 token 请求成功。
 
 以上代码将在内存中生成以下结构：
+
 ```
  	     machine-root
                  /     
@@ -50,7 +53,7 @@
       DefaultNode(nodeA)
 ```
 
-注意：每个DefaultNode由资源ID和输入名称来标识。 换句话说，一个资源ID可以有多个不同入口的DefaultNode。
+注意：每个 `DefaultNode` 由资源 ID 和输入名称来标识。换句话说，一个资源 ID 可以有多个不同入口的 DefaultNode。
 
 ```java
   ContextUtil.enter("entrance1", "appA");
@@ -77,7 +80,8 @@
                /                 \
        DefaultNode(nodeA)   DefaultNode(nodeA)
 ``` 
-上面的结构可以通过调用`curl http://localhost:8719/tree?type=root`来显示：
+
+上面的结构可以通过调用 `curl http://localhost:8719/tree?type=root` 来显示：
 
 ``` 
 EntranceNode: machine-root(t:0 pq:1 bq:0 tq:1 rt:0 prq:1 1mp:0 1mb:0 1mt:0)
@@ -115,7 +119,7 @@ idx origin  threadNum passedQps blockedQps totalQps aRt   1m-passed 1m-blocked 1
 这个slot主要针对资源的运行RT，以及预设规则，来决定资源是否在接下来的时间被自动降级掉。
 
 ## SystemSlot
-这个slot会根据对于当前系统的整体情况，对入口的资源进行调配。他的原理是让入口的API和当前系统的API达到一个动态平衡。
+这个slot会根据对于当前系统的整体情况，对入口的资源进行调配。其原理是让入口的API和当前系统的API达到一个动态平衡。
 
 注意这个功能的两个限制:
 
