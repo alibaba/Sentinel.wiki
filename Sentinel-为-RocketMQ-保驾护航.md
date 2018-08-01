@@ -133,15 +133,15 @@ Sentinel 提供 API 用于获取实时的监控信息，对应文档见[此处](
 
 这样在启动 Consumer 示例以后，就可以在 Sentinel 控制台中找到我们的应用了。可以很方便地在控制台中配置限流规则：
 
-![规则配置]() 
+![规则配置](https://github.com/alibaba/Sentinel/wiki/image/mq-sentinel-dashboard-rule.png) 
 
 或者查看实时监控（这里对应匀速模式，图中标注的 `b_qps` 代表每秒被 block 的数目，下同）：
 
-![匀速模式下的秒级实时监控]() 
+![匀速模式下的秒级实时监控](https://github.com/alibaba/Sentinel/wiki/image/mq-sentinel-dashboard-metrics-uniform.png) 
 
 对比普通限流模式下的监控图线：
 
-![普通限流模式的监控]() 
+![普通限流模式的监控](https://github.com/alibaba/Sentinel/wiki/image/mq-sentinel-dashboard-metrics-normal.png) 
 
 可以看到普通限流模式下每次流量突刺都只能在一瞬间处理少量消息，其它请求都会立即被限掉。而匀速模式下可以把突刺的部分平滑到后面的时间中处理，每次消息量激增时都可以处理更多的消息。两种模式对比说明匀速模式下消息处理能力得到了更好的利用。
 
