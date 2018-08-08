@@ -28,7 +28,7 @@ Sentinel 的设计则更为简单。相比 Hystrix Command 强依赖隔离规则
 - try-catch 方式（通过 `SphU.entry(...)`），用户在 catch 块中执行异常处理 / fallback
 - if-else 方式（通过 `SphO.entry(...)`），当返回 false 时执行异常处理 / fallback
 
-未来 Sentinel 还会引入基于注解的资源定义方式，同时可以通过注解参数指定异常处理函数和 fallback 函数。
+从 0.1.1 版本开始，Sentinel 还支持基于注解的资源定义方式，可以通过注解参数指定异常处理函数和 fallback 函数。
 
 Sentinel 提供[多样化的规则配置方式](https://github.com/alibaba/Sentinel/wiki/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%99%E6%89%A9%E5%B1%95)。除了直接通过 `loadRules` API 将规则注册到内存态之外，用户还可以注册各种外部数据源来提供动态的规则。用户可以根据系统当前的实时情况去动态地变更规则配置，数据源会将变更推送至 Sentinel 并即时生效。
 
@@ -109,7 +109,7 @@ Sentinel 目前已经针对 Servlet、Dubbo、Spring Boot/Spring Cloud、gRPC �
 | 实时指标实现    | 滑动窗口     | 滑动窗口（基于 RxJava）     |
 | 规则配置    | 支持多种数据源     | 支持多种数据源     |
 | 扩展性    | 多个扩展点     | 插件的形式     |
-| 基于注解的支持    | 即将支持     | 支持     |
+| 基于注解的支持    | 支持     | 支持     |
 | 限流    | 基于 QPS，支持基于调用关系的限流    | 不支持     |
 | 流量整形    | 支持慢启动、匀速器模式     | 不支持     |
 | 系统负载保护    | 支持     | 不支持     |
