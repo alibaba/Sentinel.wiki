@@ -6,6 +6,7 @@
 - Add Sentinel annotation and AspectJ support ([#43](https://github.com/alibaba/Sentinel/pull/43))
 - Add default fallback support for Dubbo adapter
 - Add Apollo data source extension ([#46](https://github.com/alibaba/Sentinel/pull/46), [@nobodyiam](https://github.com/nobodyiam))
+- Optimize for statistic data structures (leap array)
 - Enhance error handling when parsing bad dashboard addresses (fixes [#38](https://github.com/alibaba/Sentinel/issues/38))
 - Fix bugs about runtime port and heartbeat sending logic (fixes [#20](https://github.com/alibaba/Sentinel/issues/20))
 - Refine degrade rule checking and default value of flow rule attributes
