@@ -8,3 +8,6 @@
 
 - Q: 编译打包的时候 Maven 报错？
 - A: 请将 Maven 版本升级至较新版本（3.5.x）再进行构建。
+
+- Q: 客户端成功接入控制台后，控制台配置规则准确无误，但是客户端收不到规则？
+- A: 排查客户端是否使用了低版本的fastjson，建议使用[1.2.47](https://mvnrepository.com/artifact/com.alibaba/fastjson/1.2.47)或以上版本。
