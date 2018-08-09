@@ -49,7 +49,9 @@ block handler (the `UrlBlockHandler` interface) and register to `WebCallbackMana
 </dependency>
 ```
 
-The two filters are enabled by default. Once you add the dependency, the Dubbo services and methods will become protected resources in Sentinel, which can leverage Sentinel's flow control and guard ability when rules are configured. If you don't want to enable the filter, you can manually disable it. For example:
+The two filters are enabled by default. Once you add the dependency, the Dubbo services and methods will become protected resources in Sentinel, which can leverage Sentinel's flow control and guard ability when rules are configured. 
+
+If you don't want to enable the filter, you can manually disable it. For example:
 
 ```xml
 <!-- disable the Sentinel Dubbo consumer filter -->
@@ -60,6 +62,12 @@ The guarded resource can be both service interface and service method:
 
 - Service interface：resourceName format is `interfaceName`，e.g. `com.alibaba.csp.sentinel.demo.dubbo.FooService`
 - Service method：resourceName format is `interfaceName:methodSignature`，e.g. `com.alibaba.csp.sentinel.demo.dubbo.FooService:sayHello(java.lang.String)`
+
+Since version 0.1.1, Sentinel Dubbo Adapter supports global fallback configuration.
+The global fallback will handle exceptions and give replacement result when blocked by
+flow control, degrade or system load protection. You can implement your own `DubboFallback` interface
+and then register to `DubboFallbackRegistry`. If no fallback is configured, Sentinel will wrap the `BlockException`
+then directly throw it out. Besides, we can also leverage [Dubbo mock mechanism](http://dubbo.apache.org/#!/docs/user/demos/local-mock.md?lang=en-us) to provide fallback implementation of degraded Dubbo services.
 
 For Sentinel's best practice in Dubbo, please refer to [Sentinel: the flow sentinel of Dubbo](http://dubbo.incubator.apache.org/#!/blog/sentinel-introduction-for-dubbo.md?lang=en-us).
 
@@ -146,21 +154,3 @@ private void initFlowControlRule() {
 ```
 
 When using Sentinel with RocketMQ Client, developers should manually wrap their code of handling messages with Sentinel API. Here is a sample for pull consumer: [Sentinel RocketMQ Demo](https://github.com/alibaba/Sentinel/tree/master/sentinel-demo/sentinel-demo-rocketmq).
-
-## Spring Boot Starter
-
-Sentinel Spring Boot Starter provides out-of-box integration with Sentinel for Spring Boot applications. To enable flow control for web applications and Dubbo services, you can simply add the following dependency:
-
-```xml
-<dependency>
-    <groupId>com.alibaba.csp</groupId>
-    <artifactId>sentinel-spring-boot-starter</artifactId>
-    <version>x.y.z</version>
-</dependency>
-```
-
-All web requests (`/*`) are under Sentinel's flow control by default. If you want to enable protection in some specific URL patterns, you can configure in the properties file:
-
-```
-spring.sentinel.servletFilter.urlPatterns=/foo
-```
