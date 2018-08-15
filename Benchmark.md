@@ -1,7 +1,13 @@
-## 吞吐量对比
+## 测试环境
 
 - CPU: Intel(R) Xeon(R) CPU E5-2650 v2 @ 2.60GHz (32 cores)
 - OS: Linux 2.6.32-220.23.2.ali927.el5.x86_64
+
+## 吞吐量对比
+
+### 单线程吞吐量
+
+测试单线程模式下接入 Sentinel 与不接入 Sentinel 吞吐量的对比。我们通过执行一些 CPU 密集型操作（如小数组排序）来模拟不同 QPS 下的情况。相关结果如下：
 
 | Benchmark | Baseline (QPS) | With Sentinel (QPS) | 性能损耗 |
 | -------- | -------- | -------- | -------- |
@@ -12,6 +18,10 @@
 | length=500 | 15332.924 | 15171.024 | 1.06% |
 | length=1000 | 7012.848 | 6984.036 | 0.41% |
 
+可以看到在 QPS 非常大的时候，Sentinel 带来的性能损耗会比较大。这种情况业务逻辑本身的耗时非常小，而 Sentinel 一系列的统计、检查操作会消耗一定的时间。常见的场景有缓存读取操作。
+
 ![benchmark-single-thread-high-qps](https://user-images.githubusercontent.com/9434884/44128904-18baa1f6-a078-11e8-8dab-877afd9266eb.png)
+
+而在 QPS 在 5W 以下的时候，Sentinel 的性能损耗就比较小了，对大多数场景来说都适用。
 
 ![benchmark-single-thread-medium-qps](https://user-images.githubusercontent.com/9434884/44128919-2d79890e-a078-11e8-88ef-25c6e0b27164.png)
