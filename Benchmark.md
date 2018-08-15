@@ -7,6 +7,8 @@
 
 ### 单线程吞吐量
 
+JVM 参数：`-XX:+UseConcMarkSweepGC -Xmn128m -Xmx1024m`
+
 测试单线程模式下接入 Sentinel 与不接入 Sentinel 吞吐量的对比。我们通过执行一些 CPU 密集型操作（如小数组排序）来模拟不同 QPS 下的情况。相关结果如下：
 
 | Benchmark | Baseline (QPS) | With Sentinel (QPS) | 性能损耗 |
