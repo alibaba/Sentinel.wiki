@@ -5,6 +5,8 @@
 
 ## 吞吐量对比
 
+所有的吞吐量测试都基于 JMH 编写。
+
 ### 单线程吞吐量
 
 JVM 参数：`-XX:+UseConcMarkSweepGC -Xmn128m -Xmx1024m`
@@ -26,4 +28,4 @@ JVM 参数：`-XX:+UseConcMarkSweepGC -Xmn128m -Xmx1024m`
 
 而在 QPS 在 5W 以下的时候，Sentinel 的性能损耗就比较小了，对大多数场景来说都适用。
 
-![benchmark-single-thread-medium-qps](https://user-images.githubusercontent.com/9434884/44128919-2d79890e-a078-11e8-88ef-25c6e0b27164.png)
+![benchmark-single-thread-medium-qps](https://user-images.githubusercontent.com/9434884/44148815-56d2dcb6-a0cc-11e8-8d08-e4bf164735a9.png)
