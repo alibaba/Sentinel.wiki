@@ -3,13 +3,20 @@
 - CPU: Intel(R) Xeon(R) CPU E5-2650 v2 @ 2.60GHz (32 cores)
 - OS: Linux 2.6.32-220.23.2.ali927.el5.x86_64
 
+Java 版本：
+```
+java version "1.8.0_77"
+Java(TM) SE Runtime Environment (build 1.8.0_77-b03)
+Java HotSpot(TM) 64-Bit Server VM (build 25.77-b03, mixed mode)
+```
+
 ## 吞吐量对比
 
 所有的吞吐量测试都基于 JMH 编写。
 
 ### 单线程吞吐量
 
-JVM 参数：`-XX:+UseConcMarkSweepGC -Xmn128m -Xmx1024m`
+JVM 参数：`-Xmn256m -Xmx1024m -XX:+UseConcMarkSweepGC`
 
 测试单线程模式下接入 Sentinel 与不接入 Sentinel 吞吐量的对比。我们通过执行一些 CPU 密集型操作（如小数组排序）来模拟不同 QPS 下的情况。相关结果如下：
 
