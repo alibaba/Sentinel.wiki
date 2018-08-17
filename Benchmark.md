@@ -29,10 +29,16 @@ JVM 参数：`-Xmn256m -Xmx1024m -XX:+UseConcMarkSweepGC`
 | length=500 | 15332.924 | 15171.024 | 1.06% |
 | length=1000 | 7012.848 | 6984.036 | 0.41% |
 
-可以看到在 QPS 非常大的时候，Sentinel 带来的性能损耗会比较大。这种情况业务逻辑本身的耗时非常小，而 Sentinel 一系列的统计、检查操作会消耗一定的时间。常见的场景有缓存读取操作。
+可以看到在单机 QPS 非常大的时候（20W+），Sentinel 带来的性能损耗会比较大。这种情况业务逻辑本身的耗时非常小，而 Sentinel 一系列的统计、检查操作会消耗一定的时间。常见的场景有缓存读取操作。
 
 ![benchmark-single-thread-high-qps](https://user-images.githubusercontent.com/9434884/44128904-18baa1f6-a078-11e8-8dab-877afd9266eb.png)
 
-而在 QPS 在 5W 以下的时候，Sentinel 的性能损耗就比较小了，对大多数场景来说都适用。
+而单机 QPS 在 5W 以下的时候，Sentinel 的性能损耗就比较小了，对大多数场景来说都适用。
 
 ![benchmark-single-thread-medium-qps](https://user-images.githubusercontent.com/9434884/44148815-56d2dcb6-a0cc-11e8-8d08-e4bf164735a9.png)
+
+### 多线程吞吐量影响
+
+## 内存占用情况
+
+- 测试场景：6000 entry 循环跑（目前最多支持 6000 个 entry）
