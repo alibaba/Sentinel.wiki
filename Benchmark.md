@@ -39,6 +39,8 @@ JVM 参数：`-Xmn256m -Xmx1024m -XX:+UseConcMarkSweepGC`
 
 ### 多线程吞吐量影响
 
+在相同逻辑（对 length=25 的数组进行 shuffle 并排序）的情况下，测试不同线程数下的性能表现：
+
 ![Multi Thread Single Entry](https://user-images.githubusercontent.com/9434884/44252102-a3cab900-a22d-11e8-8e37-365d2931574d.png)
 
 ## 内存占用情况
