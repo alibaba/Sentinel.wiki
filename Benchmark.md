@@ -18,9 +18,9 @@ Java HotSpot(TM) 64-Bit Server VM (build 25.77-b03, mixed mode)
 
 JVM 参数：`-Xmn256m -Xmx1024m -XX:+UseConcMarkSweepGC`
 
-测试单线程模式下接入 Sentinel 与不接入 Sentinel 吞吐量的对比。我们通过执行一些 CPU 密集型操作（如小数组排序）来模拟不同 QPS 下的情况。相关结果如下：
+测试单线程模式下接入 Sentinel 与不接入 Sentinel 吞吐量的对比。我们通过执行一些 CPU 密集型操作（如小数组排序）来模拟不同 QPS 下的情况，测试逻辑见 [SentinelEntryBenchmark](https://github.com/alibaba/Sentinel/blob/master/sentinel-benchmark/src/main/java/com/alibaba/csp/sentinel/benchmark/SentinelEntryBenchmark.java)。相关结果如下：
 
-| Benchmark | Baseline (QPS) | With Sentinel (QPS) | 性能损耗 |
+| 数组长度 | Baseline (QPS) | With Sentinel (QPS) | 性能损耗 |
 | -------- | -------- | -------- | -------- |
 | length=25 | 604589.916 | 401687.765 | 33.56% |
 | length=50 | 221307.617 | 192407.832 | 13.06% |
