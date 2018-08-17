@@ -39,6 +39,8 @@ JVM 参数：`-Xmn256m -Xmx1024m -XX:+UseConcMarkSweepGC`
 
 ### 多线程吞吐量影响
 
+![Multi Thread Single Entry](https://user-images.githubusercontent.com/9434884/44252102-a3cab900-a22d-11e8-8e37-365d2931574d.png)
+
 ## 内存占用情况
 
 - 测试场景：6000 entry 循环跑（目前最多支持 6000 个 entry）
