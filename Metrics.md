@@ -86,10 +86,10 @@ Resource metrics log is generated in the directory: `${home}\logs\csp\${appName}
 |1| `1529573107000`|time stamp|
 |2| `2018-06-21 17:25:07`|date|
 |3| `sayHello(java.lang.String,long)`|resource name|
-|4| `10`|the count of incoming resource per second|
-|5| `3601`|the block count of the resource per second|
-|6| `10`|the success exit count of the resource per second|
-|7| `0`|the exception count per second|
+|4| `10`|the count of pass resource per second|
+|5| `3601`|the count of blocked resource per second|
+|6| `10`|the count of exit resource per second|
+|7| `0`|the count of exception per second|
 |8| `2`|the avg response time|
 
 
