@@ -63,7 +63,7 @@ A: Sentinel 的核心功能是流量控制和限流降级。分布式链路调�
 
 Q: Sentinel 支持集群限流吗？
 
-A: 集群限流功能将在后续版本引入，见我们的 [RodeMap](https://github.com/alibaba/Sentinel/wiki/Roadmap)。
+A: 集群限流功能将在后续版本引入，见 [RoadMap](https://github.com/alibaba/Sentinel/wiki/Roadmap)。
 
 # Sentinel Transport/Dashboard 相关
 
