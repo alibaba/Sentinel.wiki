@@ -2,6 +2,33 @@
 
 感谢以下热心贡献者参与整理：**宸明，谢佶含**
 
+# 常见问题
+
+- [应用如何接入 Sentinel Dashboard？为何我的应用没有出现，或者没有监控数据？](#q-sentinel-控制台没有显示我的应用或者没有监控展示如何排查)
+- [在控制台配置的规则存在哪里？为什么应用重启规则就消失了？](#)
+- [客户端处配置了动态规则源，但是在 Dashboard 进行推送的时候却没有写到规则源中？](#)
+- [Sentinel 与 Hystrix 的对比](https://github.com/alibaba/Sentinel/wiki/Sentinel-%E4%B8%8E-Hystrix-%E7%9A%84%E5%AF%B9%E6%AF%94)
+
+# 配置相关
+
+Q: 配置参数如何指定？
+
+A: 可通过 JVM -D 参数指定。除 `project.name` 之外，其余参数还可通过 properties 文件指定，路径为 `${home}/logs/csp/${project.name}.properties`。详见 [启动项配置文档](https://github.com/alibaba/Sentinel/wiki/%E5%90%AF%E5%8A%A8%E9%85%8D%E7%BD%AE%E9%A1%B9)。
+
+---
+
+Q: 可否自定义 properties 文件的位置或日志文件的位置吗？
+
+A: 后续版本会进行相关支持。
+
+# Sentinel Core
+
+# Dashboard 相关
+
+# 动态规则数据源（DataSource）
+
+# 其它
+
 ---
 
 Q: 我的服务是基于 Spring Boot 和 Dubbo 编写的，Sentinel 有相应的适配吗？
@@ -10,13 +37,15 @@ A: 当然啦，Sentinel 针对常用框架和库进行了适配，包括 Web Ser
 
 ---
 
-Q: 已经引入了适配模块（比如 `sentinel-dubbo-adapter`），然而在 Sentinel 控制台上没有找到我的应用？
+#### Q: 已经引入了适配模块（比如 `sentinel-dubbo-adapter`），然而在 Sentinel 控制台上没有找到我的应用？
 
 A: 请确保对应的依赖和参数配置正确。接入控制台需要上报的客户端依赖，如 `sentinel-transport-simple-http`，**不引入相关依赖则无法将相关信息上报到控制台**。参数配置详情请参考 [Sentinel 控制台文档](https://github.com/alibaba/Sentinel/wiki/%E6%8E%A7%E5%88%B6%E5%8F%B0)。
 
+详细的排查步骤请见下面。
+
 ---
 
-Q: Sentinel 控制台没有显示我的应用，或者没有监控展示，如何排查？
+#### Q: Sentinel 控制台没有显示我的应用，或者没有监控展示，如何排查？
 
 A: Sentinel Dashboard 是一个单独启动的控制台，应用若想上报监控信息给 Sentinel 控制台，需要引入 Sentinel 上报信息的客户端。它们各自有自己的通信端口，其中控制台的端口可通过启动参数 `-Dserver.port=xxxx` 进行配置，而 Sentinel 客户端的端口可以通过启动参数 `-Dcsp.sentinel.api.port` 进行配置（默认是 **8719**）。两者都启动之后，Sentinel 客户端在首次访问资源时会初始化并给控制台发送心跳，之后控制台会通过客户端提供的端口对 Sentinel 客户端进行访问来拉取相关信息。基于此，接入控制台需要的步骤如下：
 
@@ -25,6 +54,7 @@ A: Sentinel Dashboard 是一个单独启动的控制台，应用若想上报监�
     - 应用名称：`-Dproject.name=xxxx`
     - 控制台地址：`-Dcsp.sentinel.dashboard.server=ip:port`
     - 本地的 Sentinel 客户端端口：`-Dcsp.sentinel.api.port=xxxx`（默认是 8719）
+    - 参数配置详情请参考 [Sentinel 控制台文档](https://github.com/alibaba/Sentinel/wiki/%E6%8E%A7%E5%88%B6%E5%8F%B0)。
 3. 启动控制台，运行应用，当首次访问对应的资源后等待一段时间即可在控制台上看到对应的应用以及相应的监控信息
 
 **注意**：Sentinel 会在客户端首次调用时候进行初始化，开始向控制台发送心跳包。因此需要确保客户端有访问量，才能在控制台上看到监控数据。另外，还是期待大家养成看日志的好习惯，详见 [日志文档](https://github.com/alibaba/Sentinel/wiki/%E6%97%A5%E5%BF%97)。
