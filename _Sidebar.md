@@ -17,6 +17,7 @@
    - [开源贡献指南](https://github.com/alibaba/Sentinel/wiki/%E5%BC%80%E6%BA%90%E8%B4%A1%E7%8C%AE%E6%8C%87%E5%8D%97)
 
 - [相关 Blog](https://github.com/alibaba/Sentinel/wiki/%E7%9B%B8%E5%85%B3-Blog)
+- [Awesome Sentinel](https://github.com/alibaba/sentinel-awesome)
 
 - Documents
   - [Read Me](https://github.com/alibaba/Sentinel)
