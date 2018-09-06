@@ -43,9 +43,9 @@ A: 引入 Sentinel 带来的性能损耗非常小。只有在业务单机量级�
 
 ---
 
-Q: 是否需要在初始化时手工调用 `InitExecutor.doInit()` 方法进行相应的初始化
+Q: 是否需要在初始化时手工调用 `InitExecutor.doInit()` 方法进行相应的初始化？
 
-A: 不需要，sentinel-core 的 Env 类通过 static 块调用了此方法进行初始化，在首次调用资源时即可触发。
+A: 不需要，sentinel-core 的 Env 类通过 static 块调用了此方法进行初始化，在首次调用资源时即可触发。一些 demo 中手动调用此方法是为了不让进程退出。
 
 ---
 
