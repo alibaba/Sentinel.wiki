@@ -55,6 +55,26 @@ A: 可以利用 [Sentinel 注解](https://github.com/alibaba/Sentinel/wiki/%E6%B
 
 ---
 
+Q: 怎么针对特定调用端限流？比如我想针对某个 IP 或者来源应用进行限流？规则里面 limitApp 的作用？
+
+A: Sentinel 支持按来源限流，可以参考 [基于调用关系的限流](https://github.com/alibaba/Sentinel/wiki/%E6%B5%81%E9%87%8F%E6%8E%A7%E5%88%B6#%E5%9F%BA%E4%BA%8E%E8%B0%83%E7%94%A8%E5%85%B3%E7%B3%BB%E7%9A%84%E6%B5%81%E9%87%8F%E6%8E%A7%E5%88%B6)。注意 origin 数量不能太多，否则会导致内存暴涨，并且目前不支持模式匹配。
+
+特别地，流控应用如果使用了 Sentinel Dubbo Adapter，同时 Dubbo 的消费者也引入了 Sentinel Dubbo Adapter（用于透传 `dubboApplication` 这个参数），则填 Dubbo 调用方的 application name 就好（注意是 Dubbo 里配置的应用名而不是 Sentinel 的应用名），消费端引入 adapter 就会自动透传，否则需要自己传来源应用名。
+
+---
+
+Q: 很多开发通过错误码来处理流程，而非通过异常。这种写法，导致 Sentinel 不能拦截到异常，无法触发降级。对于这种情况，有没有什么好的处理方法？
+
+A: 实际上 Sentinel 是通过 `Tracer.trace(e)` 来统计业务异常的，因此可以收到错误码就调用此函数来统计业务异常。
+
+---
+
+Q: 手动通过 `SphU.entry(xxx)` 进行埋点具有侵入性，有没有低侵入性的方案？
+
+A: 可以利用 [Sentinel 注解支持](https://github.com/alibaba/Sentinel/wiki/%E6%B3%A8%E8%A7%A3%E6%94%AF%E6%8C%81)或者对[各种框架的适配](https://github.com/alibaba/Sentinel/wiki/%E4%B8%BB%E6%B5%81%E6%A1%86%E6%9E%B6%E7%9A%84%E9%80%82%E9%85%8D)。
+
+---
+
 Q: Sentinel 未来会考虑支持分布式链路调用跟踪吗？
 
 A: Sentinel 的核心功能是流量控制和限流降级。分布式链路调用跟踪不是 Sentinel 关注的功能，可以参考其它分布式链路调用跟踪系统。
@@ -63,13 +83,52 @@ A: Sentinel 的核心功能是流量控制和限流降级。分布式链路调�
 
 Q: Sentinel 支持集群限流吗？
 
-A: 集群限流功能将在后续版本引入，见 [RoadMap](https://github.com/alibaba/Sentinel/wiki/Roadmap)。
+A: 集群限流功能将在后续版本引入，见 [Roadmap](https://github.com/alibaba/Sentinel/wiki/Roadmap)。
+
+---
+
+Q: Web 端的资源目前都是根据某个特定的 URL 限流，可不可以根据前缀匹配限流？
+
+A: 对于 Sentinel Web Servlet Filter，可以借助 `UrlCleaner` 处理对应的 URL（如提取前缀的操作），这样对应的资源都回归到处理后的资源（如 `/foo/1` 和 `/foo/2` 都归到 `/foo/*` 里面）。`UrlCleaner` 实现 URL 前缀匹配只是个trick，它会把对应的资源也给归一掉，直接在资源名粒度上实现模式匹配还是有很多顾虑的问题的。
 
 # Sentinel Transport/Dashboard 相关
 
 Q：Sentinel Transport 同一台机器起相同的端口不报错？
 
 A: 对于 `sentinel-transport-simple-http`，默认 8719 端口被占用以后会自动选择下一个端口，直到有可用的端口为止。选择端口时间会比较长，本地如果起多个应用建议自己通过 `csp.sentinel.api.port` 设置端口。
+
+---
+
+Q: 为什么 Sentinel Transport 模块里自己用原生 Socket 或 Netty 自己实现的 HTTP Server，为什么不用 Web 容器（如 Tomcat）？
+
+A: 使用 Web 容器作为一个组件来说太过于重量级了，因此我们自己实现了简单的 `sentinel-transport-simple-http` 和 `sentinel-transport-netty-http` 模块，两个模块的功能是相同的，一般用 `sentinel-transport-simple-http` 即可，而 `sentinel-transport-netty-http` 是为了后续的可扩展性和兼容性而设计的。
+
+---
+
+Q: 目前 Sentinel Transport 里面可否自己扩展添加 command？
+
+A: 可以的，用户可以自行实现 `CommandHandler` 接口，并在实现类上加上 `@CommandMapping` 注解（代表 command name）。接着在资源目录下的 `META-INF/services` 目录下添加 `com.alibaba.csp.sentinel.command.CommandHandler` 文件（如果没有的话），在文件里加上自己的实现类的全名即可。比如：
+
+```java
+package io.test;
+
+@CommandMapping(name = "test")
+public class TestCommandHandler implements CommandHandler<String> {
+
+    @Override
+    public CommandResponse<String> handle(CommandRequest request) {
+        return CommandResponse.ofSuccess("666");
+    }
+}
+```
+
+在自己项目目录下的 `resources/META-INF/services/com.alibaba.csp.sentinel.command.CommandHandler` 文件中添加：
+
+```
+io.test.TestCommandHandler
+```
+
+这样初始化 Sentinel Transport Server 的时候，对应的 command 就会自动注册，可以通过 `curl host:ip/test` 来验证是否成功。
 
 ---
 
@@ -128,6 +187,30 @@ Q: Sentinel 控制台有登录或者细粒度的权限控制功能吗？
 
 A: 目前是没有的，权限控制功能需要自己去定制。
 
+---
+
+Q: Sentinel Dashboard 中簇点链路页面里面资源名称为什么会有重复的？
+
+A: 最顶层的是 Context 名，用于区分不同调用链路（入口）。
+
+---
+
+Q: 应用已经退出了，Sentinel 控制台的应用列表里还有显示？
+
+A: 若应用已退出，过 5 分钟没有收到心跳，控制台就会标记对应机器为失联状态，但不会将对应应用从列表中移除。
+
+---
+
+Q: 为什么说 Sentinel 控制台集群资源汇总仅支持 500 台以下的应用集群？
+
+A: 因为 Sentinel 控制台仅作为示范，其监控聚合能力非常有限，但是应用端是没有限制的。若希望支持更多的机器，可以使用动态规则数据源并改造控制台；同时改造实现监控数据持久化。
+
+---
+
+Q: Sentinel 控制台规则配置里面“流控应用”是什么？
+
+A: 对应规则中的 `limitApp`，即请求来源。参见上面的“按调用方进行限流”。
+
 # 规则存储与动态规则数据源（DataSource）
 
 Q: 动态规则数据源分为哪几种？各自的使用场景？
@@ -152,8 +235,6 @@ Q: 我在客户端处配置了动态规则数据源（如基于 ZooKeeper / Naco
 A: 远程存储对应的数据源都是**只读**的。对于配置中心类型的数据源（如 ZooKeeper），我们推荐在推送规则时直接推送至配置中心，然后配置中心再自动推送至所有的客户端（即 `Dashboard -> Config Center -> Sentinel DataSource -> Sentinel`），**目前需要自行改造控制台**。对于本地类型的数据源（如文件），则可以向 Handler 注册写入数据源，在推送规则时会一并推送至本地数据源中。
 
 # 其它
-
----
 
 Q: 编译打包的时候 Maven 报错？
 
