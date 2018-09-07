@@ -89,11 +89,11 @@ A: 集群限流功能将在后续版本引入，见 [Roadmap](https://github.com
 
 Q: Web 端的资源目前都是根据某个特定的 URL 限流，可不可以根据前缀匹配限流？
 
-A: 对于 Sentinel Web Servlet Filter，可以借助 `UrlCleaner` 处理对应的 URL（如提取前缀的操作），这样对应的资源都回归到处理后的资源（如 `/foo/1` 和 `/foo/2` 都归到 `/foo/*` 里面）。`UrlCleaner` 实现 URL 前缀匹配只是个trick，它会把对应的资源也给归一掉，直接在资源名粒度上实现模式匹配还是有很多顾虑的问题的。
+A: 对于 Sentinel Web Servlet Filter，可以借助 `UrlCleaner` 处理对应的 URL（如提取前缀的操作），这样对应的资源都会归到处理后的资源（如 `/foo/1` 和 `/foo/2` 都归到 `/foo/*` 资源里面）。`UrlCleaner` 实现 URL 前缀匹配只是个 trick，它会把对应的资源也给归一掉，直接在资源名粒度上实现模式匹配还是有很多顾虑的问题的。
 
 # Sentinel Transport/Dashboard 相关
 
-Q：Sentinel Transport 同一台机器起相同的端口不报错？
+Q：Sentinel Transport 同一台机器起相同的端口不报错？如果几个应用都没配 `csp.sentinel.api.port` 会出错吗？
 
 A: 对于 `sentinel-transport-simple-http`，默认 8719 端口被占用以后会自动选择下一个端口，直到有可用的端口为止。选择端口时间会比较长，本地如果起多个应用建议自己通过 `csp.sentinel.api.port` 设置端口。
 
