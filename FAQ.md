@@ -15,6 +15,7 @@
 
 - [应用如何接入 Sentinel Dashboard？为何我的应用没有出现，或者没有监控数据？](#q-sentinel-控制台没有显示我的应用或者没有监控展示如何排查)
 - [在控制台配置的规则存在哪里？为什么应用重启规则就消失了？客户端处配置了动态规则源，但是在 Dashboard 进行推送的时候却没有写到规则源中？](#q-在控制台配置的规则存在哪里为什么应用重启规则就消失了)
+- [想要在生产环境中使用 Sentinel 控制台，还需要进行哪些改造？](#q-想要在生产环境中使用-sentinel-控制台还需要进行哪些改造)
 - [Sentinel 与 Hystrix 的对比](https://github.com/alibaba/Sentinel/wiki/Sentinel-%E4%B8%8E-Hystrix-%E7%9A%84%E5%AF%B9%E6%AF%94)
 
 # 配置相关
@@ -138,7 +139,7 @@ io.test.TestCommandHandler
 
 ---
 
-Q: 想要在生产环境中使用 Sentinel 控制台，还需要进行哪些改造？
+#### Q: 想要在生产环境中使用 Sentinel 控制台，还需要进行哪些改造？
 
 A: 在生产环境中使用 Sentinel 控制台需要考虑下面的问题：
 
@@ -166,7 +167,7 @@ A: Sentinel Dashboard 是一个单独启动的控制台，应用若想上报监�
     - 控制台地址：`-Dcsp.sentinel.dashboard.server=ip:port`
     - 本地的 Sentinel 客户端端口：`-Dcsp.sentinel.api.port=xxxx`（默认是 8719）
     - 参数配置详情请参考 [Sentinel 控制台文档](https://github.com/alibaba/Sentinel/wiki/%E6%8E%A7%E5%88%B6%E5%8F%B0)。
-3. 启动控制台，运行应用，当首次访问对应的资源后等待一段时间即可在控制台上看到对应的应用以及相应的监控信息
+3. 启动控制台，运行应用，当**首次访问对应的资源后 等待一段时间**即可在控制台上看到对应的应用以及相应的监控信息。可以通过 `curl http://ip:port/tree` 命令查看调用链，正常情况下会显示出已访问资源的调用链。
 
 **注意**：Sentinel 会在客户端首次调用时候进行初始化，开始向控制台发送心跳包。因此需要确保客户端有访问量，才能在控制台上看到监控数据。另外，还是期待大家养成看日志的好习惯，详见 [日志文档](https://github.com/alibaba/Sentinel/wiki/%E6%97%A5%E5%BF%97)。
 
