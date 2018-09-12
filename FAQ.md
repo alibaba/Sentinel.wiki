@@ -31,6 +31,12 @@ A: 后续版本会进行相关支持。
 
 # Sentinel 核心功能相关
 
+Q: Sentinel 可否用于生产环境？
+
+A: 当然！Sentinel 可用于生产环境，但若要在生产环境中使用 Sentinel 控制台则还需要进行一些改造。
+
+---
+
 Q: 我的服务是基于 Spring Boot 和 Dubbo 编写的，Sentinel 有相应的适配吗？
 
 A: 当然啦，Sentinel 针对常用框架和库进行了适配，包括 Web Servlet、Dubbo、Spring Boot / Spring Cloud、gRPC 等，可以参见 [主流框架的适配](https://github.com/alibaba/Sentinel/wiki/%E4%B8%BB%E6%B5%81%E6%A1%86%E6%9E%B6%E7%9A%84%E9%80%82%E9%85%8D)。
@@ -129,6 +135,16 @@ io.test.TestCommandHandler
 ```
 
 这样初始化 Sentinel Transport Server 的时候，对应的 command 就会自动注册，可以通过 `curl host:ip/test` 来验证是否成功。
+
+---
+
+Q: 想要在生产环境中使用 Sentinel 控制台，还需要进行哪些改造？
+
+A: 在生产环境中使用 Sentinel 控制台需要考虑下面的问题：
+
+- 监控数据持久化
+- 规则推送支持应用维度，并且整合配置中心以便可以直接推送至远程配置中心
+- 权限控制
 
 ---
 
