@@ -1,6 +1,31 @@
 # 0.2.0
 
-This is a milestone version including new cool features like asynchronous invocation support and flow control by frequent (hot spot) parameters.
+This is a milestone version including new cool features like **asynchronous invocation support** and **flow control by frequent (hot spot) parameters**.
+
+**Note**: this is the last version that supports JDK 1.6. Since next milestone version, the minimum JDK version will be 1.7.
+
+- Add support for asynchronous invocation entry ([#146](https://github.com/alibaba/Sentinel/pull/146))
+- Flow control by frequent (hot spot) parameters ([#156](https://github.com/alibaba/Sentinel/pull/156))
+- Support extensible slot chain builder using SPI mechanism ([#145](https://github.com/alibaba/Sentinel/pull/145))
+- Refactor data source hierarchy: spilt into readable and writable data source ([#124](https://github.com/alibaba/Sentinel/pull/124))
+- StatisticSlot callback
+- Add Redis data source extension ([#102](https://github.com/alibaba/Sentinel/pull/102), [@tigerMoon](https://github.com/tigerMoon))
+- Add MetricsRepository interface and reuse original in-memory implementation for Sentinel Dashboard ([#126](https://github.com/alibaba/Sentinel/pull/126))
+- Support JDK-based proxy in Sentinel annotation support ([#111](https://github.com/alibaba/Sentinel/pull/111))
+- Support more kinds of exception types when tracing exception count in Sentinel Dubbo Adapter
+- Enhance FileRefreshableDataSource (check file modified) and support FileWritableDataSource ([#125](https://github.com/alibaba/Sentinel/pull/125), [@yfh0918](https://github.com/yfh0918))
+- Add RequestOriginParser for Sentinel Web Servlet Integration to support extracing request origin
+- Refactor LeapArray to reuse code for current bucket
+- Enhance log and null check for rule managers
+- Add benchmark for Sentinel ([sentinel-benchmark](https://github.com/alibaba/Sentinel/tree/master/sentinel-benchmark))
+- Fix bugs for Sentinel internal error when context count exceeds MAX_CONTEXT_NAME_SIZE ([#151](https://github.com/alibaba/Sentinel/pull/151))
+- Fix bugs for degrade rule checking (fixes [#109](https://github.com/alibaba/Sentinel/issues/109) and [#128](https://github.com/alibaba/Sentinel/issues/128))
+- Fix bug for error file separator regex in Windows environment (fixes [#52](https://github.com/alibaba/Sentinel/issues/52))
+- Fix bug for missing `maxQueueingTimeMs` in equals and hashCode method of FlowRule (fixes [#99](https://github.com/alibaba/Sentinel/issues/99))
+- Fix bug for system rule page in Sentinel Dashboard (fixes [#51](https://github.com/alibaba/Sentinel/issues/51))
+- Fix bug for automatic exit of default context when exiting the entry
+- Fix bug for probability of metric lose when collecting metrics
+- Fix bug for update logic of minRt in metric bucket
 
 TODO
 
