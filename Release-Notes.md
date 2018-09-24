@@ -1,3 +1,15 @@
+# 0.2.0
+
+This is a milestone version including new cool features like asynchronous invocation support and flow control by frequent (hot spot) parameters.
+
+TODO
+
+# 0.1.2
+
+This is a bug-fix version, including bug fixes and enhancement:
+
+TODO
+
 # 0.1.1
 
 - Add Nacos data source extension ([#8](https://github.com/alibaba/Sentinel/pull/8))
