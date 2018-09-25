@@ -28,7 +28,7 @@ This is a milestone version providing new cool features like **asynchronous invo
 - Fix bug for probability of metric lose when collecting metrics
 - Fix bug for update logic of minRt in metric bucket
 
-Thanks for the contributors: [@kimmking](https://github.com/kimmking), [@talshalti](https://github.com/talshalti), [@tigerMoon](https://github.com/tigerMoon), [@yfh0918](https://github.com/yfh0918)
+Thanks for the contributors: [@kimmking](https://github.com/kimmking), [@refactormachine](https://github.com/refactormachine), [@talshalti](https://github.com/talshalti), [@tigerMoon](https://github.com/tigerMoon), [@yfh0918](https://github.com/yfh0918)
 
 # 0.1.2
 
