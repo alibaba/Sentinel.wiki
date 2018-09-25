@@ -19,7 +19,7 @@ This is a milestone version providing new cool features like **asynchronous invo
 - Enhance log and null check for rule managers
 - Add benchmark for Sentinel
 - Extract MetricsReader from MetricSearcher ([#103](https://github.com/alibaba/Sentinel/pull/103), [@refactormachine](https://github.com/refactormachine))
-- Fix bugs for Sentinel internal error when context count exceeds MAX_CONTEXT_NAME_SIZE ([#151](https://github.com/alibaba/Sentinel/pull/151))
+- Fix bugs for Sentinel internal error when context count exceeds MAX_CONTEXT_NAME_SIZE ([#152](https://github.com/alibaba/Sentinel/pull/152))
 - Fix bugs for degrade rule checking (fixes [#109](https://github.com/alibaba/Sentinel/issues/109) and [#128](https://github.com/alibaba/Sentinel/issues/128))
 - Fix bug for error file separator regex in Windows environment (fixes [#52](https://github.com/alibaba/Sentinel/issues/52))
 - Fix bug for missing `maxQueueingTimeMs` in equals and hashCode method of FlowRule (fixes [#99](https://github.com/alibaba/Sentinel/issues/99))
@@ -34,7 +34,7 @@ Thanks for the contributors: [@kimmking](https://github.com/kimmking), [@talshal
 
 This is a bug-fix version, including bug fixes and enhancement:
 
-- Fix bugs for Sentinel internal error when context count exceeds MAX_CONTEXT_NAME_SIZE ([#151](https://github.com/alibaba/Sentinel/pull/151))
+- Fix bugs for Sentinel internal error when context count exceeds MAX_CONTEXT_NAME_SIZE (fixes [#151](https://github.com/alibaba/Sentinel/issues/151))
 - Fix bugs for degrade rule checking (fixes [#109](https://github.com/alibaba/Sentinel/issues/109) and [#128](https://github.com/alibaba/Sentinel/issues/128))
 - Fix bug for error file separator regex in Windows environment (fixes [#52](https://github.com/alibaba/Sentinel/issues/52))
 - Fix bug for missing `maxQueueingTimeMs` in equals and hashCode method of FlowRule (fixes [#99](https://github.com/alibaba/Sentinel/issues/99))
