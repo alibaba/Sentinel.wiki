@@ -12,12 +12,13 @@ This is a milestone version including new cool features like **asynchronous invo
 - Add Redis data source extension ([#102](https://github.com/alibaba/Sentinel/pull/102), [@tigerMoon](https://github.com/tigerMoon))
 - Add MetricsRepository interface and reuse original in-memory implementation for Sentinel Dashboard ([#126](https://github.com/alibaba/Sentinel/pull/126))
 - Support JDK-based proxy in Sentinel annotation support ([#111](https://github.com/alibaba/Sentinel/pull/111))
-- Support more kinds of exception types when tracing exception count in Sentinel Dubbo Adapter
+- Enhance exception tracing in Sentinel Dubbo Adapter
 - Enhance FileRefreshableDataSource (check file modified) and support FileWritableDataSource ([#125](https://github.com/alibaba/Sentinel/pull/125), [@yfh0918](https://github.com/yfh0918))
-- Add RequestOriginParser for Sentinel Web Servlet Integration to support extracing request origin
+- Add RequestOriginParser for Sentinel Web Servlet Integration to support extracting request origin
 - Refactor LeapArray to reuse code for current bucket
 - Enhance log and null check for rule managers
 - Add benchmark for Sentinel ([sentinel-benchmark](https://github.com/alibaba/Sentinel/tree/master/sentinel-benchmark))
+- Extract MetricsReader from MetricSearcher ([#103](https://github.com/alibaba/Sentinel/pull/103), [@refactormachine](https://github.com/refactormachine))
 - Fix bugs for Sentinel internal error when context count exceeds MAX_CONTEXT_NAME_SIZE ([#151](https://github.com/alibaba/Sentinel/pull/151))
 - Fix bugs for degrade rule checking (fixes [#109](https://github.com/alibaba/Sentinel/issues/109) and [#128](https://github.com/alibaba/Sentinel/issues/128))
 - Fix bug for error file separator regex in Windows environment (fixes [#52](https://github.com/alibaba/Sentinel/issues/52))
@@ -27,7 +28,7 @@ This is a milestone version including new cool features like **asynchronous invo
 - Fix bug for probability of metric lose when collecting metrics
 - Fix bug for update logic of minRt in metric bucket
 
-TODO
+Thanks for the contributors: [@kimmking](https://github.com/kimmking), [@talshalti](https://github.com/talshalti), [@tigerMoon](https://github.com/tigerMoon), [@yfh0918](https://github.com/yfh0918)
 
 # 0.1.2
 
