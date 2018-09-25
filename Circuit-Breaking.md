@@ -1,10 +1,9 @@
 # Introduction
 
-Circuit break is used to degrade a resource when it is in an unstable state. There are two ways to determine whether a resource is in a stable state:
+Circuit breaking is used to degrade (cut down, fast fail) a resource when it is in an unstable state. There are two ways to determine whether a resource is in a stable state:
 
-* Average Response Time ('DegradeRule.Grade=RuleContants.DEGRADE_RT'): When the average RT exceeds the threshold ('count' in 'DegradeRule', ms), the resource enters a quasi-degraded state. If the RT of next coming five requests still exceeds this threshold, this resource will be degraded, which means that in the next time window(Defined in 'timeWindow', s units) all the access to this resource will be blocked.
-* Exception ratio: Exception ratio= Exception count per second/Success QPS. When the ratio exceeds the threshold, access to the resource will be blocked in the specified time window.
-
+* Average Response Time (`DEGRADE_RT`): When the average RT exceeds the threshold (`count` in `DegradeRule`, in ms), the resource enters a quasi-degraded state. If the RT of next coming five requests still exceeds this threshold, this resource will be degraded, which means that in the next time window (defined in 'timeWindow', in second) all the access to this resource will be blocked.
+* Exception ratio: `exception ratio = exception count per second / success QPS`. When the ratio exceeds the threshold, access to the resource will be blocked in the specified time window.
 
 # Demo
 
@@ -25,5 +24,4 @@ Run the demo and the output will be as follows:
  1529399839829,total:14494, pass:104, block:14390 //After 10 seconds, the system is restored, and degraded very quickly
  1529399840854,total:18505, pass:0, block:18505
  1529399841854,total:19673, pass:0, block:19676
-
 ```
