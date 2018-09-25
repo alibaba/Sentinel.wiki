@@ -17,7 +17,7 @@ This is a milestone version including new cool features like **asynchronous invo
 - Add RequestOriginParser for Sentinel Web Servlet Integration to support extracting request origin
 - Refactor LeapArray to reuse code for current bucket
 - Enhance log and null check for rule managers
-- Add benchmark for Sentinel ([sentinel-benchmark](https://github.com/alibaba/Sentinel/tree/master/sentinel-benchmark))
+- Add benchmark for Sentinel
 - Extract MetricsReader from MetricSearcher ([#103](https://github.com/alibaba/Sentinel/pull/103), [@refactormachine](https://github.com/refactormachine))
 - Fix bugs for Sentinel internal error when context count exceeds MAX_CONTEXT_NAME_SIZE ([#151](https://github.com/alibaba/Sentinel/pull/151))
 - Fix bugs for degrade rule checking (fixes [#109](https://github.com/alibaba/Sentinel/issues/109) and [#128](https://github.com/alibaba/Sentinel/issues/128))
@@ -34,7 +34,16 @@ Thanks for the contributors: [@kimmking](https://github.com/kimmking), [@talshal
 
 This is a bug-fix version, including bug fixes and enhancement:
 
-TODO
+- Fix bugs for Sentinel internal error when context count exceeds MAX_CONTEXT_NAME_SIZE ([#151](https://github.com/alibaba/Sentinel/pull/151))
+- Fix bugs for degrade rule checking (fixes [#109](https://github.com/alibaba/Sentinel/issues/109) and [#128](https://github.com/alibaba/Sentinel/issues/128))
+- Fix bug for error file separator regex in Windows environment (fixes [#52](https://github.com/alibaba/Sentinel/issues/52))
+- Fix bug for missing `maxQueueingTimeMs` in equals and hashCode method of FlowRule (fixes [#99](https://github.com/alibaba/Sentinel/issues/99))
+- Fix bug for system rule page in Sentinel Dashboard (fixes [#51](https://github.com/alibaba/Sentinel/issues/51))
+- Fix bug for automatic exit of default context when exiting the entry
+- Fix bug for probability of metric lose when collecting metrics
+- Fix bug for update logic of minRt in metric bucket
+- Support JDK-based proxy in Sentinel annotation support ([#111](https://github.com/alibaba/Sentinel/pull/111))
+- Enhance log and null check for rule managers
 
 # 0.1.1
 
