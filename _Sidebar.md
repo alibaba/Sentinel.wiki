@@ -2,7 +2,7 @@
 - 文档
    - [Read Me](https://github.com/alibaba/Sentinel/wiki/%E4%BB%8B%E7%BB%8D)
    - [Wiki](https://github.com/alibaba/Sentinel/wiki/%E4%B8%BB%E9%A1%B5)
-   - [FAQ](https://github.com/alibaba/Sentinel/wiki/FAQ)
+   - [**FAQ**](https://github.com/alibaba/Sentinel/wiki/FAQ)
    - [Roadmap](https://github.com/alibaba/Sentinel/wiki/Roadmap)
    - [如何使用](https://github.com/alibaba/Sentinel/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8)
    - [工作原理](https://github.com/alibaba/Sentinel/wiki/Sentinel%E5%B7%A5%E4%BD%9C%E4%B8%BB%E6%B5%81%E7%A8%8B)
@@ -25,7 +25,7 @@
   - [How to Use](https://github.com/alibaba/Sentinel/wiki/How-to-Use)
   - [How it Works](https://github.com/alibaba/Sentinel/wiki/How-it-works)
   - [Flow Control](https://github.com/alibaba/Sentinel/wiki/Flow-Control)
-  - [Circuit Break](https://github.com/alibaba/Sentinel/wiki/Circuit-Break)
+  - [Circuit Breaking](https://github.com/alibaba/Sentinel/wiki/Circuit-Breaking)
   - [System Protection](https://github.com/alibaba/Sentinel/wiki/%E7%B3%BB%E7%BB%9F%E8%B4%9F%E8%BD%BD%E4%BF%9D%E6%8A%A4)
   - [Metrics](https://github.com/alibaba/Sentinel/wiki/Metrics)
   - [Dynamic Rule](https://github.com/alibaba/Sentinel/wiki/Dynamic-Rule-Configuration)
