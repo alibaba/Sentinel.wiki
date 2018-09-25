@@ -8,7 +8,7 @@ This is a milestone version including new cool features like **asynchronous invo
 - Flow control by frequent (hot spot) parameters ([#156](https://github.com/alibaba/Sentinel/pull/156))
 - Support extensible slot chain builder using SPI mechanism ([#145](https://github.com/alibaba/Sentinel/pull/145))
 - Refactor data source hierarchy: spilt into readable and writable data source ([#124](https://github.com/alibaba/Sentinel/pull/124))
-- StatisticSlot callback
+- Add callback registry for statistic slot for extensions
 - Add Redis data source extension ([#102](https://github.com/alibaba/Sentinel/pull/102), [@tigerMoon](https://github.com/tigerMoon))
 - Add MetricsRepository interface and reuse original in-memory implementation for Sentinel Dashboard ([#126](https://github.com/alibaba/Sentinel/pull/126))
 - Support JDK-based proxy in Sentinel annotation support ([#111](https://github.com/alibaba/Sentinel/pull/111))
