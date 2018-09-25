@@ -1,8 +1,8 @@
 # 0.2.0
 
-This is a milestone version including new cool features like **asynchronous invocation support** and **flow control by frequent (hot spot) parameters**.
+This is a milestone version providing new cool features like **asynchronous invocation support** and **flow control by frequent (hot spot) parameters**.
 
-**Note**: this is the last version that supports JDK 1.6. Since next milestone version, the minimum JDK version will be 1.7.
+**Note**: this is the last milestone version that supports JDK 1.6. Since next milestone version, the minimum JDK version will be 1.7.
 
 - Add support for asynchronous invocation entry ([#146](https://github.com/alibaba/Sentinel/pull/146))
 - Flow control by frequent (hot spot) parameters ([#156](https://github.com/alibaba/Sentinel/pull/156))
