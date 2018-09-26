@@ -11,6 +11,7 @@ This is a milestone version providing new cool features like **asynchronous invo
 - Add callback registry for statistic slot for extensions
 - Add Redis data source extension ([#102](https://github.com/alibaba/Sentinel/pull/102), [@tigerMoon](https://github.com/tigerMoon))
 - Add MetricsRepository interface and reuse original in-memory implementation for Sentinel Dashboard ([#126](https://github.com/alibaba/Sentinel/pull/126))
+- Access control for white-list / black-list (AuthorityRule)
 - Support JDK-based proxy in Sentinel annotation support ([#111](https://github.com/alibaba/Sentinel/pull/111))
 - Enhance exception tracing in Sentinel Dubbo Adapter
 - Enhance FileRefreshableDataSource (check file modified) and support FileWritableDataSource ([#125](https://github.com/alibaba/Sentinel/pull/125), [@yfh0918](https://github.com/yfh0918))
