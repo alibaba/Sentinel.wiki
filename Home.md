@@ -63,15 +63,16 @@ Sentinel can be used to protect your server in case the system load goes too hig
 
 
 # Index
+
 * [How to use](https://github.com/alibaba/Sentinel/wiki/How-to-Use)
 * [How it works](https://github.com/alibaba/Sentinel/wiki/How-it-works)
 * [Flow Control](https://github.com/alibaba/Sentinel/wiki/Flow-Control)
-* [Circuit Break](https://github.com/alibaba/Sentinel/wiki/Circuit-Break)
+* [Circuit Breaking](https://github.com/alibaba/Sentinel/wiki/Circuit-Breaking)
 * [System Protection](https://github.com/alibaba/Sentinel/wiki/%E7%B3%BB%E7%BB%9F%E8%B4%9F%E8%BD%BD%E4%BF%9D%E6%8A%A4)
 * [Metrics](https://github.com/alibaba/Sentinel/wiki/Metrics)
-* [Dashboard](https://github.com/alibaba/Sentinel/wiki/%E6%8E%A7%E5%88%B6%E5%8F%B0)
+* [Dashboard](https://github.com/alibaba/Sentinel/wiki/Dashboard)
 * [Dynamic Rules](https://github.com/alibaba/Sentinel/wiki/Dynamic-Rule-Configuration)
-* [Adapters](https://github.com/alibaba/Sentinel/wiki/%E4%B8%BB%E6%B5%81%E6%A1%86%E6%9E%B6%E7%9A%84%E9%80%82%E9%85%8D)
+* [Adapters to Popular Framework](https://github.com/alibaba/Sentinel/wiki/Adapters-to-Popular-Framework)
 * [Logs](https://github.com/alibaba/Sentinel/wiki/Logs)
 
 
