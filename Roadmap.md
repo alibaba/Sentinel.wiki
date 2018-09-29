@@ -28,6 +28,10 @@ Roadmap 时间点：
 | 多语言支持（集群限流客户端） | 低     | 中  | 长期 |
 | 智能化（动态规则调配） | 低     | 中  | 1.1.0（长期） |
 
+开源生态：
+
+![Sentinel 未来的开源生态](https://user-images.githubusercontent.com/9434884/46240214-9c72ff80-c3d6-11e8-937a-0cffa1e8dc58.png)
+
 ## 异步调用支持
 
 - Milestone: 0.2.0
