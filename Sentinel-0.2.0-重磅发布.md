@@ -93,7 +93,7 @@ public class DemoSlotChainBuilder implements SlotChainBuilder {
 }
 ```
 
-然后在 `resources/META-INF/services` 目录下的 SPI 配置文件 `com.alibaba.csp.sentinel.slotchain.SlotChainBuilder` 中添加上实现的 SlotChainBuilder 的类名即可生效：
+最后在 `resources/META-INF/services` 目录下的 SPI 配置文件 `com.alibaba.csp.sentinel.slotchain.SlotChainBuilder` 中添加上实现的 SlotChainBuilder 的类名即可生效：
 
 ```
 # Custom slot chain builder
