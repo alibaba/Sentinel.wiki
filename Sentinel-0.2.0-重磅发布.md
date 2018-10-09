@@ -40,7 +40,7 @@ try {
 
 这时候就可以使用 Sentinel 的 [热点参数限流功能](https://github.com/alibaba/Sentinel/wiki/%E7%83%AD%E7%82%B9%E5%8F%82%E6%95%B0%E9%99%90%E6%B5%81)。热点参数限流会统计传入参数中的热点参数，并根据配置的限流阈值与模式，对包含热点参数的资源调用进行限流。热点参数限流可以看做是一种特殊的流量控制，仅对包含热点参数的资源调用生效。
 
-<img src="https://github.com/alibaba/Sentinel/wiki/image/sentinel-hot-param-overview-1.png" alt="Sentinel Logo" height="50%" width="50%">
+![Sentinel Parameter Flow Control](https://github.com/alibaba/Sentinel/wiki/image/sentinel-hot-param-overview-1.png)
 
 Sentinel 利用 LRU 策略，结合底层的滑动窗口机制来实现热点参数统计。LRU 策略可以统计单位时间内，最近最常访问的热点参数，而滑动窗口机制可以帮助统计每个参数的 QPS。Sentinel 还支持配置参数限流例外项，可以指定对某个特定的值配置单独的限流阈值。
 
