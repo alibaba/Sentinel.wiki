@@ -54,6 +54,48 @@ Sentinel 内部是通过一系列的 slot 组成的 slot chain 来完成各种�
 
 Sentinel 0.2.0 将 `SlotChainBuilder` 作为 SPI 接口进行扩展，使得 Slot Chain 具备了扩展的能力。用户可以自行加入自定义的 slot 并编排 slot 间的顺序，从而可以给 Sentinel 添加自定义的功能。
 
+比如我们想要在请求 pass 后记录当前的 context 和资源信息，则可以实现一个简单的 slot：
+
+```java
+public class DemoSlot extends AbstractLinkedProcessorSlot<DefaultNode> {
+
+    @Override
+    public void entry(Context context, ResourceWrapper resourceWrapper, DefaultNode node, int count, Object... args)
+        throws Throwable {
+        System.out.println("Current context: " + context.getName());
+        System.out.println("Current entry resource: " + context.getCurEntry().getResourceWrapper().getName());
+        fireEntry(context, resourceWrapper, node, count, args);
+    }
+
+    @Override
+    public void exit(Context context, ResourceWrapper resourceWrapper, int count, Object... args) {
+        System.out.println("Exiting for entry on DemoSlot: " + context.getCurEntry().getResourceWrapper().getName());
+        fireExit(context, resourceWrapper, count, args);
+    }
+}
+```
+
+然后实现一个 `SlotChainBuilder`，可以在 `DefaultSlotChainBuilder` 的基础上将我们新的 slot 添加到链的尾部（当然也可以不用 DefaultSlotChainBuilder，自己自由组合现有的 slot）：
+
+```java
+public class DemoSlotChainBuilder implements SlotChainBuilder {
+
+    @Override
+    public ProcessorSlotChain build() {
+        ProcessorSlotChain chain = new DefaultSlotChainBuilder().build();
+        chain.addLast(new DemoSlot());
+        return chain;
+    }
+}
+```
+
+然后在 `resources/META-INF/services` 目录下的 SPI 配置文件 `com.alibaba.csp.sentinel.slotchain.SlotChainBuilder` 中添加上实现的 SlotChainBuilder 的类名即可生效：
+
+```
+# Custom slot chain builder
+com.alibaba.csp.sentinel.demo.slot.DemoSlotChainBuilder
+```
+
 ## 动态规则数据源重构
 
 Sentinel 的 [动态规则数据源](https://github.com/alibaba/Sentinel/wiki/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%99%E6%89%A9%E5%B1%95) 用于从中读取及写入规则。Sentinel 0.2.0 对动态规则数据源（DataSource）进行了重构，将动态规则数据源划分为两种类型：读数据源（`ReadableDataSource`）和写数据源（`WritableDataSource`），从而使不同类型的数据源职责更加清晰：
