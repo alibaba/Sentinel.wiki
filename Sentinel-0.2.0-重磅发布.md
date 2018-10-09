@@ -77,9 +77,11 @@ public class DemoSlot extends AbstractLinkedProcessorSlot<DefaultNode> {
 }
 ```
 
-然后实现一个 `SlotChainBuilder`，可以在 `DefaultSlotChainBuilder` 的基础上将我们新的 slot 添加到链的尾部（当然也可以不用 DefaultSlotChainBuilder，自己自由组合现有的 slot）：
+然后实现一个 `SlotChainBuilder`，可以在 `DefaultSlotChainBuilder` 的基础上将我们新的 slot 添加到链的尾部（当然也可以不用 DefaultSlotChainBuilder，自由组合现有的 slot）：
 
 ```java
+package com.alibaba.csp.sentinel.demo.slot;
+
 public class DemoSlotChainBuilder implements SlotChainBuilder {
 
     @Override
