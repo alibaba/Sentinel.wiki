@@ -1,6 +1,6 @@
 [Sentinel](https://github.com/alibaba/Sentinel) 是阿里中间件团队开源的，面向分布式服务架构的轻量级流量控制组件，主要以流量为切入点，从流量控制、熔断降级、系统负载保护等多个维度来帮助用户保护服务的稳定性。
 
-Sentinel 的下一个里程碑版本 0.2.0 正式发布。作为一个重要的里程碑版本，Sentinel 0.2.0 带来了多项新特性，如 **异步调用支持**、**热点参数限流** 等，并包括了大量的改进与 bug 修复。下面我们来看一下 Sentinel 0.2.0 的重要新特性。
+Sentinel 的重要里程碑版本 0.2.0 正式发布。作为一个重要的里程碑版本，Sentinel 0.2.0 带来了多项新特性，如 **异步调用支持**、**热点参数限流** 等，并包括了大量的改进与 bug 修复。下面我们来看一下 Sentinel 0.2.0 的重要新特性。
 
 ## 异步调用链路支持
 
@@ -55,6 +55,8 @@ Sentinel 利用 LRU 策略，结合底层的滑动窗口机制来实现热点参
 Sentinel 内部是通过一系列的 slot 组成的 slot chain 来完成各种功能的，包括构建调用链、调用数据统计、规则检查等。各个 slot 之间的顺序非常重要。
 
 Sentinel 0.2.0 将 `SlotChainBuilder` 作为 SPI 接口进行扩展，使得 Slot Chain 具备了扩展的能力。用户可以自行加入自定义的 slot 并编排 slot 间的顺序，从而可以给 Sentinel 添加自定义的功能。
+
+![Slot Chain SPI](https://user-images.githubusercontent.com/9434884/46783631-93324d00-cd5d-11e8-8ad1-a802bcc8f9c9.png)
 
 比如我们想要在请求 pass 后记录当前的 context 和资源信息，则可以实现一个简单的 slot：
 
