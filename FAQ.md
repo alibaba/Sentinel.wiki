@@ -179,6 +179,7 @@ A: Sentinel Dashboard 是一个单独启动的控制台，应用若想上报监�
 常用排查问题列表：
 
 * 确认 Dashboard 正常工作
+* 若是 Spring Boot / Dubbo 等应用，请务必检查**是否引入了整合依赖并进行了相应配置**
 * 检查客户端的启动参数配置是否正确
 * 通过日志排查客户端发送心跳包是否正常，是否正常上报给 Dashboard
 * 确保 fastjson 的版本和 Sentinel 的依赖版本保持一致
