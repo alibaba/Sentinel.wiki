@@ -8,7 +8,7 @@
 
 ## Web Servlet
 
-Sentinel provides Servlet filter integration to enable flow control for web requests. Add the following dependency in `pom.xml` (if you are using Maven):
+Sentinel provides Web Servlet filter integration to enable flow control for web requests. Add the following dependency in `pom.xml` (if you are using Maven):
 
 ```xml
 <dependency>
@@ -32,10 +32,36 @@ To use the filter, you can simply configure your `web.xml` with:
 </filter-mapping>
 ```
 
+For Spring web applications you can configure with Spring bean:
+
+```java
+@Configuration
+public class FilterConfig {
+
+    @Bean
+    public FilterRegistrationBean sentinelFilterRegistration() {
+        FilterRegistrationBean<Filter> registration = new FilterRegistrationBean<>();
+        registration.setFilter(new CommonFilter());
+        registration.addUrlPatterns("/*");
+        registration.setName("sentinelFilter");
+        registration.setOrder(1);
+
+        return registration;
+    }
+}
+```
+
 When a request is blocked, Sentinel servlet filter will give a default page indicating the request blocked.
 If customized block page is set (via `WebServletConfig.setBlockPage(blockPage)` method),
 the filter will redirect the request to provided URL. You can also implement your own
 block handler (the `UrlBlockHandler` interface) and register to `WebCallbackManager`.
+
+The `UrlCleaner` interface is designed for clean and unify the URL resource.
+For REST APIs, you have to clean the URL resource (e.g. `/foo/1` and `/foo/2` -> `/foo/:id`), or
+the amount of context and resources will exceed the threshold.
+
+`RequestOriginParser` interface is useful for extracting request origin (e.g. IP or appName from HTTP Header)
+from HTTP request. You can implement your own `RequestOriginParser` and register to `WebCallbackManager`.
 
 ## Dubbo
 
@@ -67,11 +93,11 @@ Since version 0.1.1, Sentinel Dubbo Adapter supports global fallback configurati
 The global fallback will handle exceptions and give replacement result when blocked by
 flow control, degrade or system load protection. You can implement your own `DubboFallback` interface
 and then register to `DubboFallbackRegistry`. If no fallback is configured, Sentinel will wrap the `BlockException`
-then directly throw it out. Besides, we can also leverage [Dubbo mock mechanism](http://dubbo.apache.org/#!/docs/user/demos/local-mock.md?lang=en-us) to provide fallback implementation of degraded Dubbo services.
+then directly throw it out. Besides, we can also leverage [Dubbo mock mechanism](http://dubbo.apache.org/en-us/docs/user/demos/local-mock.html) to provide fallback implementation of degraded Dubbo services.
 
-For Sentinel's best practice in Dubbo, please refer to [Sentinel: the flow sentinel of Dubbo](http://dubbo.incubator.apache.org/#!/blog/sentinel-introduction-for-dubbo.md?lang=en-us).
+For Sentinel's best practice in Dubbo, please refer to [Sentinel: the flow sentinel of Dubbo](http://dubbo.apache.org/en-us/blog/sentinel-introduction-for-dubbo.html).
 
-For more details of Dubbo filter, see [here](https://dubbo.incubator.apache.org/#/docs/dev/impls/filter.md?lang=en-us).
+For more details of Dubbo filter, see [here](http://dubbo.apache.org/en-us/docs/dev/impls/filter.html).
 
 ## Spring Cloud
 
