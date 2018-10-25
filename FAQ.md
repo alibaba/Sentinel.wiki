@@ -233,9 +233,9 @@ A: 因为 Sentinel 控制台仅作为示范，其监控聚合能力非常有限�
 
 ---
 
-Q: Sentinel 控制台规则配置里面“流控应用”是什么？
+**Q: Sentinel 控制台规则配置里面“流控应用”是什么？**
 
-A: 对应规则中的 `limitApp`，即请求来源。参见上面的“按调用方进行限流”。
+A: 对应规则中的 `limitApp`，即请求来源，通过入口处 `ContextUtil.enter(contextName, origin)` 中的 `origin` 传入。参见上面的“按调用方进行限流”。
 
 # 规则存储与动态规则数据源（DataSource）
 
