@@ -46,7 +46,7 @@ Roadmap 时间点：
 ## 集群限流与 Service Mesh
 
 - Milestone: 1.4.0
-- Motivation：引入集群限流的功能，与单机限流相组合形成两道屏障。同时，集群限流可以作为服务对外提供，可以为 Service Mesh 提供集群流量防护的服务。
+- Motivation：引入集群限流的功能，作为单独的服务，与单机限流相组合形成两道屏障。同时，集群限流可以为 API Gateway 和 Service Mesh 提供集群流量控制的能力。
 
 ## 监控标准化
 
