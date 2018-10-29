@@ -28,6 +28,8 @@ Sentinel 将 `SlotChainBuilder` 作为 SPI 接口进行扩展，使得 Slot Chai
 
 ![Slot Chain SPI](https://user-images.githubusercontent.com/9434884/46783631-93324d00-cd5d-11e8-8ad1-a802bcc8f9c9.png)
 
+下面介绍一下各个 slot 的功能。
+
 ##  NodeSelectorSlot
 
 这个 slot 主要负责收集资源的路径，并将这些资源的调用路径，以树状结构存储起来，用于根据调用路径来限流降级。
@@ -118,7 +120,7 @@ idx origin  threadNum passedQps blockedQps totalQps aRt   1m-passed 1m-blocked 1
 
 ## FlowSlot
 
-这个 slot 主要根据预设的资源的统计信息，按照固定的次序，依次生效。如果一个资源对应两条或者多条规则，则会根据如下次序依次检验，直到全部通过或者有一个规则生效为止:
+这个 slot 主要根据预设的资源的统计信息，按照固定的次序，依次生效。如果一个资源对应两条或者多条流控规则，则会根据如下次序依次检验，直到全部通过或者有一个规则生效为止:
 
 - 指定应用生效的规则，即针对调用方限流的；
 - 调用方为 other 的规则；
