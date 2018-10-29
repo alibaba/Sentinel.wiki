@@ -14,10 +14,10 @@
 
 - `NodeSelectorSlot` 负责收集资源的路径，并将这些资源的调用路径，以树状结构存储起来，用于根据调用路径来限流降级；
 - `ClusterBuilderSlot` 则用于存储资源的统计信息以及调用者信息，例如该资源的 RT, QPS, thread count 等等，这些信息将用作为多维度限流，降级的依据；
-- `StatistcSlot` 则用于记录，统计不同纬度的 runtime 信息；
-- `FlowSlot` 则用于根据预设的限流规则，以及前面 slot 统计的状态，来进行限流；
-- `AuthorizationSlot` 则根据黑白名单，来做黑白名单控制；
-- `DegradeSlot` 则通过统计信息，以及预设的规则，来做熔断降级；
+- `StatisticSlot` 则用于记录、统计不同纬度的 runtime 指标监控信息；
+- `FlowSlot` 则用于根据预设的限流规则以及前面 slot 统计的状态，来进行流量控制；
+- `AuthorityRule` 则根据配置的黑白名单和调用来源信息，来做黑白名单控制；
+- `DegradeSlot` 则通过统计信息以及预设的规则，来做熔断降级；
 - `SystemSlot` 则通过系统的状态，例如 load1 等，来控制总的入口流量；
 
 您也可以通过添加基于以下3个基本插槽的插槽来定制自己的逻辑。
@@ -70,7 +70,9 @@
   }
   ContextUtil.exit();
 ``` 
+
 以上代码将在内存中生成以下结构：
+
 ``` 
                    machine-root
                    /         \
@@ -95,7 +97,7 @@ t:threadNum  pq:passQps  bq:blockedQps  tq:totalQps  rt:averageRt  prq: passRequ
 
 ## ClusterBuilderSlot
 
-此插槽保持资源运行统计信息（响应时间，QPS，线程，计数，例外）以及原始调用者统计信息列表。源调用者的名字由 `Context.enter(entryname，origin)` 中的 `origin` 标记，可通过如下命令查看某个资源不同调用者的访问情况：`curl http://localhost:8719/origin?id=caller`：
+此插槽用于构建资源的 `ClusterNode` 以及调用来源节点。`ClusterNode` 保持资源运行统计信息（响应时间、QPS、block 数目、线程数、异常数等）以及原始调用者统计信息列表。来源调用者的名字由 `Context.enter(contextName，origin)` 中的 `origin` 标记。可通过如下命令查看某个资源不同调用者的访问情况：`curl http://localhost:8719/origin?id=caller`：
 
 ``` 
 id: nodeA
@@ -103,7 +105,9 @@ idx origin  threadNum passedQps blockedQps totalQps aRt   1m-passed 1m-blocked 1
 1   caller1 0         0         0          0        0     0         0          0        
 2   caller2 0         0         0          0        0     0         0          0        
 ```   
-## StatisticSlot 
+## StatisticSlot
+
+`StatisticSlot` 是 Sentinel 的核心功能插槽之一，用于统计实时的调用数据。
 
 - `clusterNode`：资源唯一标识的 ClusterNode 的 runtime 统计
 - `origin`：根据来自不同调用者的统计信息
@@ -124,11 +128,11 @@ idx origin  threadNum passedQps blockedQps totalQps aRt   1m-passed 1m-blocked 1
 
 ## SystemSlot
 
-这个 slot 会根据对于当前系统的整体情况，对入口的资源进行调配。其原理是让入口的 API 和当前系统的 API 达到一个动态平衡。
+这个 slot 会根据对于当前系统的整体情况，对入口的资源进行调配。其原理是让入口的流量和当前系统的 load 达到一个动态平衡。
 
 注意这个功能的两个限制:
 
-- 只对入口流量起作用（调用类型为`EntryType.IN`），对出口流量无效。可通过`SphU.entry()`指定调用类型，如果不指定，默认是`EntryType.OUT`。
+- 只对入口流量起作用（调用类型为`EntryType.IN`），对出口流量无效。可通过 `SphU.entry()` 指定调用类型，如果不指定，默认是`EntryType.OUT`。
 ``` java
  Entry entry = SphU.entry("resourceName"，EntryType.IN);
 ``` 
