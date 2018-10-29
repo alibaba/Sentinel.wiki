@@ -4,16 +4,18 @@
 
 # What Is Sentinel?
 
-As distributed systems becoming increasingly popular, the stability between services is becoming more important than ever before. Sentinel is a library that takes "flow" as the breakthrough point, and covers multiple fields including flow control, concurrency, circuit breaking, and load protection to protect service stability.
+As distributed systems are becoming increasingly popular, the reliability between services is becoming more important than ever before. Sentinel is a library that takes "flow" as the breakthrough point, and covers multiple fields including flow control, concurrency, circuit breaking, and load protection to protect service stability.
 
 ## History of Sentinel
-* 2012, Sentinel was first used in Alibaba with the main purpose of flow control.
+
+* 2012, Sentinel was born in Alibaba with the main purpose of flow control.
 * 2013-2017, Sentinel grew fast and became a basic component for all applications in Alibaba. It was used in more than 4000 applications and covers almost all core e-commerce scenarios. 
-* 2018，Sentinel evolves into an open source project.
+* 2018, Sentinel evolves into an open source project.
 
 # Key Concepts
 
 ## Resource
+
 Resource is a key concept in Sentinel. It can be anything, such as a service, a method, or even a code snippet.
 
 Once it is wrapped by Sentinel API, it is a defined as a resource and can apply for protections provided by Sentinel.
@@ -56,11 +58,11 @@ Besides restricting the concurrent threads, downgrade unstable resources accordi
 Sentinel can be used to protect your server in case the system load goes too high. It helps you achieve a good balance between system load and incoming requests and the system can be restored very quickly.
 
 # How Sentinel works
+
 * Provides APIs and adaptations to popular frameworks to define resources;
 * Collects runtime information and traces the call path of resources;
 * Defines rules in real time;
 * Provides real-time monitoring and extension rules configuration.
-
 
 # Index
 
@@ -68,7 +70,7 @@ Sentinel can be used to protect your server in case the system load goes too hig
 * [How it works](https://github.com/alibaba/Sentinel/wiki/How-it-works)
 * [Flow Control](https://github.com/alibaba/Sentinel/wiki/Flow-Control)
 * [Circuit Breaking](https://github.com/alibaba/Sentinel/wiki/Circuit-Breaking)
-* [System Protection](https://github.com/alibaba/Sentinel/wiki/%E7%B3%BB%E7%BB%9F%E8%B4%9F%E8%BD%BD%E4%BF%9D%E6%8A%A4)
+* [System Protection](#)
 * [Metrics](https://github.com/alibaba/Sentinel/wiki/Metrics)
 * [Dashboard](https://github.com/alibaba/Sentinel/wiki/Dashboard)
 * [Dynamic Rules](https://github.com/alibaba/Sentinel/wiki/Dynamic-Rule-Configuration)
