@@ -47,6 +47,12 @@ Roadmap 时间点：
 
 - Milestone: 1.4.0
 - Motivation：引入集群限流的功能，作为单独的服务，与单机限流相组合形成两道屏障。同时，集群限流可以为 API Gateway 和 Service Mesh 提供集群流量控制的能力。
+- Tasks：
+  - Sentinel 集群限流客户端、服务端接口抽象设计，通信协议设计
+  - Sentinel 集群限流默认实现（基于 Sentinel 的 `LeapArray`）
+  - Sentinel 集群限流 Redis 实现
+  - 与 Envoy Rate Limiting Service 适配
+  - 与 Istio 适配（Quota Management in Istio Mixer）
 
 ## 监控标准化
 
