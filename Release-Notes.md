@@ -1,3 +1,22 @@
+# 1.3.0
+
+This is a production-ready GA version including enhancements for Sentinel dashboard and some other enhancements / bug fixes.
+
+- Support configuring authority rules and parameter rules in Sentinel Dashboard ([#176](https://github.com/alibaba/Sentinel/pull/176), [#189](https://github.com/alibaba/Sentinel/pull/189))
+- Add support for degrading by exception count per minute ([#174](https://github.com/alibaba/Sentinel/pull/174))
+- `@SentinelResource` annotation supports method name as default resource name ([#187](https://github.com/alibaba/Sentinel/pull/187))
+- Enhance rule checking in rule managers and Sentinel Dashboard ([#202](https://github.com/alibaba/Sentinel/pull/202))
+- Support config the log base directory via system property
+- Support config whether the log name contains pid
+- Support to retry when port specified has been used in `sentinel-transport-netty-http` ([#161](https://github.com/alibaba/Sentinel/pull/161), [@jasonjoo2010](https://github.com/jasonjoo2010))
+- LogBase support variable arguments ([#161](https://github.com/alibaba/Sentinel/pull/161), [@jasonjoo2010](https://github.com/jasonjoo2010))
+- Fix bug for wrong coordinate scaling of QPS chart (passed/blocked) in monitoring page of Sentinel Dashboard (fixes [#22](https://github.com/alibaba/Sentinel/issues/22), [@jasonjoo2010](https://github.com/jasonjoo2010))
+- Fix bug for wrong log file name checking and performance problem (fixes [#181](https://github.com/alibaba/Sentinel/issues/181))
+- Fix bug for body reading in HttpServerHandler of `sentinel-transport-netty-http`  (fixes [#184](https://github.com/alibaba/Sentinel/issues/184), [@jasonjoo2010](https://github.com/jasonjoo2010))
+- Fix bug for ConcurrentModificationException when getting machine map in AppInfo of Sentinel Dashboard (fixes [#201](https://github.com/alibaba/Sentinel/issues/201))
+
+Thanks for the contributors: [@jasonjoo2010](https://github.com/jasonjoo2010), [@shannon312](https://github.com/shannon312), [@waveng](https://github.com/waveng)
+
 # 0.2.0
 
 This is a milestone version providing new cool features like **asynchronous invocation support** and **flow control by frequent (hot spot) parameters**.
