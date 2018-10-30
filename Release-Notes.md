@@ -2,7 +2,7 @@
 
 This is a production-ready GA version including enhancements for Sentinel dashboard and some other enhancements / bug fixes.
 
-- Support configuring authority rules and parameter rules in Sentinel Dashboard ([#176](https://github.com/alibaba/Sentinel/pull/176), [#189](https://github.com/alibaba/Sentinel/pull/189))
+- Add support for configuring authority rules and parameter rules in Sentinel Dashboard ([#176](https://github.com/alibaba/Sentinel/pull/176), [#189](https://github.com/alibaba/Sentinel/pull/189))
 - Add support for degrading by exception count per minute ([#174](https://github.com/alibaba/Sentinel/pull/174))
 - `@SentinelResource` annotation supports method name as default resource name ([#187](https://github.com/alibaba/Sentinel/pull/187))
 - Enhance rule checking in rule managers and Sentinel Dashboard ([#202](https://github.com/alibaba/Sentinel/pull/202))
