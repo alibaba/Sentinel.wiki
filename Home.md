@@ -70,11 +70,11 @@ Sentinel can be used to protect your server in case the system load goes too hig
 * [How it works](https://github.com/alibaba/Sentinel/wiki/How-it-works)
 * [Flow Control](https://github.com/alibaba/Sentinel/wiki/Flow-Control)
 * [Circuit Breaking](https://github.com/alibaba/Sentinel/wiki/Circuit-Breaking)
-* [System Protection](#)
+* [System Protection](https://github.com/alibaba/Sentinel/wiki/System-Protection)
 * [Metrics](https://github.com/alibaba/Sentinel/wiki/Metrics)
 * [Dashboard](https://github.com/alibaba/Sentinel/wiki/Dashboard)
-* [Dynamic Rules](https://github.com/alibaba/Sentinel/wiki/Dynamic-Rule-Configuration)
-* [Adapters to Popular Framework](https://github.com/alibaba/Sentinel/wiki/Adapters-to-Popular-Framework)
+* [Dynamic Rule Configuration](https://github.com/alibaba/Sentinel/wiki/Dynamic-Rule-Configuration)
+* [Integrations with frameworks / libraries](https://github.com/alibaba/Sentinel/wiki/Adapters-to-Popular-Framework)
 * [Logs](https://github.com/alibaba/Sentinel/wiki/Logs)
 
 
