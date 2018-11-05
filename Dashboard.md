@@ -4,7 +4,7 @@ Sentinel also provides a simple stand-alone dashboard, on which you can monitor 
 * Resource monitoring for single machine or clusters with less than 500 nodes
 * Rules management
 
-![Dashboard](./image/dashboard.png)
+![Dashboard](https://user-images.githubusercontent.com/9434884/47999307-208a7680-e13d-11e8-8431-f13fda939f91.png)
 
 ## 2. Start dashboard
 ### 2.1 Download and compile dashboard
@@ -59,7 +59,7 @@ After the above steps are completed, if any resource is called, your application
 
 **Note:** "Monitor" will only record metrics in 5 minutes. If you need to persist these data, please refer to [Metrics](https://github.com/alibaba/Sentinel/wiki/Metrics#history-resource-metrics).
 
-![Dashboard](./image/dashboard.png)
+![Dashboard](https://user-images.githubusercontent.com/9434884/47999307-208a7680-e13d-11e8-8431-f13fda939f91.png)
 
 If any information is missed please check your configuration and troubleshoot via record.log and metricStat.log.pid<Pid No>.<Date>. For details please refer to [logs](https://github.com/alibaba/Sentinel/wiki/Logs).
 
