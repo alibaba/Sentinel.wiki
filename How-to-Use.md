@@ -8,7 +8,7 @@
   - [Check block exception](#check-block-exception)
   - [Resource for asynchronous entries](#resource-for-asynchronous-entries)
 - [Configure Rules](#configure-rules)
-  - [Definitions of rules](https://github.com/alibaba/Sentinel/wiki/How-to-Use#definitions-of-rule)
+  - [Definitions of rules](#definition-of-rules)
   - [HTTP APIs for rules](#http-commands-for-rules)
   - [Integrate with rule repositories](#integrate-with-rule-repositories)
 
