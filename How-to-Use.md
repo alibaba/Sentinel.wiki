@@ -1,33 +1,37 @@
 
-* [Introduction](https://github.com/alibaba/Sentinel/wiki/How-to-Use#introduction)
-* [Define Resource](https://github.com/alibaba/Sentinel/wiki/How-to-Use#define-resource)
-  * ["try" and "catch" Mode](https://github.com/alibaba/Sentinel/wiki/How-to-Use#try-and-catch-mode)
-  * [Bool Mode](https://github.com/alibaba/Sentinel/wiki/How-to-Use#bool-mode)
-
-* [Define Rules](https://github.com/alibaba/Sentinel/wiki/How-to-Use#define-rules)
-  * [Definitions of Rule](https://github.com/alibaba/Sentinel/wiki/How-to-Use#definitions-of-rule)
-  * [HTTP Commands for Rules](https://github.com/alibaba/Sentinel/wiki/How-to-Use#http-commands-for-rules)
-  * [Integrate with rule repositories](https://github.com/alibaba/Sentinel/wiki/How-to-Use#integrate-with-rule-repositories)
-
+- [Introduction](#introduction)
+- [Define Resource](#define-resource)
+  - ["try" and "catch" mode](#try-and-catch-mode)
+  - [Bool mode](#bool-mode)
+  - [Annotation mode](#annotation-mode)
+  - [Check block exception](#check-block-exception)
+  - [Resource for asynchronous entries](#)
+- [Configure Rules](#configure-rules)
+  - [Definitions of Rule](https://github.com/alibaba/Sentinel/wiki/How-to-Use#definitions-of-rule)
+  - [HTTP Commands for Rules](https://github.com/alibaba/Sentinel/wiki/How-to-Use#http-commands-for-rules)
+  - [Integrate with rule repositories](https://github.com/alibaba/Sentinel/wiki/How-to-Use#integrate-with-rule-repositories)
 
 # Introduction
 
 To use Sentinel, you only need to complete 2 steps:
+
 1. Define resources
-2. Define rules
+2. Configure rules
 
 These two steps don’t have to be synchronized. As long as the resources are defined, you can add rules as needed. Multiple rules can be applied to the same resource simultaneously.
 
-Sentinel provides adaptions to popular frameworks as well. After introducing these adapters, services and methods provided by these frameworks are defined as resources by default. 
+Sentinel provides [integrations with popular open-source frameworks and libraries](https://github.com/alibaba/Sentinel/wiki/Adapters-to-Popular-Framework) as well (e.g. Spring Cloud, gRPC, Dubbo). After introducing these integrations, services and methods provided by these frameworks are defined as resources by default. 
 
 # Define Resource
-You can use one of the following two methods to define resources.
+
+You can use one of the following approaches to define resources.
+
 ###  "try" and "catch" mode
 
 ```java
 Entry entry = null;
 try {
-    entry = SphU.entry(KEY);
+    entry = SphU.entry(resourceName);
 
     // Your business logic here.
 } catch (BlockException ex) {
@@ -35,45 +39,81 @@ try {
 
     // Here to handle the block exception
 } finally {
+    // DO NOT forget to exit the entry!
     if (entry != null) {
         entry.exit();
     }
 }
 ```
-### Bool Mode
+### Bool mode
 
 ```java
-  if(SphO.entry("helloworld")){
-    try {
-      /**
-      * code logic
-      */
-    } finally {
+if (SphO.entry(resourceName)) {
+  try {
+     // Your code logic here.
+  } finally {
       SphO.exit();
-    }
-  }else{
-    //resource is rejected
-    /**
-    * logic to handle exception
-    */
+  }
+} else {
+    // Resource is rejected.
+    // Your logic to handle blocking here.
   }
 }
 ```
 
-### Adapters to Popular Frameworks
+### Annotation mode
 
-For details, please refer to [Adapters to popular frameworks](https://github.com/alibaba/Sentinel/wiki/%E4%B8%BB%E6%B5%81%E6%A1%86%E6%9E%B6%E7%9A%84%E9%80%82%E9%85%8D).
+Sentinel supports defining resource with `@SentinelResource` annotation. See [annotation support](https://github.com/alibaba/Sentinel/blob/master/sentinel-extension/sentinel-annotation-aspectj/README.md) for guidelines.
 
-# Define Rules
-Sentinel provides APIs for you to modify your rules, which can be integrated with various kinds of rule repository, such as configuration server and SQL.
+### Check block exception
+
+You can check whether an exception is caused by Sentinel's flow control (`BlockException`) via:
+
+```java
+BlockException.isBlockException(Throwable t);
+```
+
+### Integrations with open-source frameworks
+
+For details, please refer to [Adapters to popular frameworks](https://github.com/alibaba/Sentinel/wiki/Adapters-to-Popular-Framework).
+
+### Resource for asynchronous entries
+
+Here is a simple example:
+
+```java
+try {
+    AsyncEntry entry = SphU.asyncEntry(resourceName);
+
+    // Asynchronous invocation.
+    doAsync(userId, result -> {
+        try {
+            // Handle your asynchronous result here.
+        } finally {
+            // Exit after callback completed.
+            entry.exit();
+        }
+    });
+} catch (BlockException ex) {
+    // Request blocked.
+    // Handle the exception (e.g. retry or fallback).
+}
+```
+
+For more advanced usage, you can refer to [AsyncEntryDemo](https://github.com/alibaba/Sentinel/blob/master/sentinel-demo/sentinel-demo-basic/src/main/java/com/alibaba/csp/sentinel/demo/AsyncEntryDemo.java).
+
+# Configure Rules
+
+Sentinel provides APIs for you to modify your rules, which can be integrated with various kinds of rule repository, such as configuration server and NoSQL.
 
 ## Definition of Rules
 
-There are 3 types of rules：**flow control rules**, **circuit breaking rules**, and **system protection rules**.
+There are 4 types of rules：**flow control rules**, **degrade rules**, **system protection rules** and **authority rules**.
 
 ### Flow control rules (FlowRule)
 
 #### Definition:
+
 key fields：
 
 | Field| Description|Default value|
@@ -198,4 +238,4 @@ curl http://localhost:8719/setRules?type=<XXXX>&data=<DATA>
 
 [DataSource](https://github.com/alibaba/Sentinel/blob/master/sentinel-extension/src/main/java/com/alibaba/csp/sentinel/datasource/AbstractDataSource.java) is designed to integrate rules to customized repositories and make rules persistent. 
 
-For more details, you can refer to  [Dynamic Rules](https://github.com/alibaba/Sentinel/wiki/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%99%E6%89%A9%E5%B1%95).
+For more details, you can refer to  [Dynamic Rule Configuration](https://github.com/alibaba/Sentinel/wiki/Dynamic-Rule-Configuration).
