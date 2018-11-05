@@ -47,7 +47,7 @@ After the above steps are completed, if any resource is called, your application
 
 ### a. "Machine Discovery" will display machines grouped by their application names
 
-![machinediscover](./image/machinediscover.png)
+![Machine Discovery](https://user-images.githubusercontent.com/9434884/47998981-f84e4800-e13b-11e8-9e1d-04f0958b58b1.png)
 
 ### b. "Resources Tracing" will display resources by machine
 
