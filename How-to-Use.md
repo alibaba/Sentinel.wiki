@@ -1,3 +1,4 @@
+# Contents
 
 - [Introduction](#introduction)
 - [Define Resource](#define-resource)
@@ -5,11 +6,11 @@
   - [Bool mode](#bool-mode)
   - [Annotation mode](#annotation-mode)
   - [Check block exception](#check-block-exception)
-  - [Resource for asynchronous entries](#)
+  - [Resource for asynchronous entries](#resource-for-asynchronous-entries)
 - [Configure Rules](#configure-rules)
-  - [Definitions of Rule](https://github.com/alibaba/Sentinel/wiki/How-to-Use#definitions-of-rule)
-  - [HTTP Commands for Rules](https://github.com/alibaba/Sentinel/wiki/How-to-Use#http-commands-for-rules)
-  - [Integrate with rule repositories](https://github.com/alibaba/Sentinel/wiki/How-to-Use#integrate-with-rule-repositories)
+  - [Definitions of rules](https://github.com/alibaba/Sentinel/wiki/How-to-Use#definitions-of-rule)
+  - [HTTP APIs for rules](#http-commands-for-rules)
+  - [Integrate with rule repositories](#integrate-with-rule-repositories)
 
 # Introduction
 
@@ -112,23 +113,24 @@ There are 4 types of rules：**flow control rules**, **degrade rules**, **system
 
 ### Flow control rules (FlowRule)
 
-#### Definition:
+#### Definition
 
 key fields：
 
 | Field| Description|Default value|
 | :----: | :----| :----|
-| resource| resource name, defined in entry() ||
-| count| threshold ||
-| grade| calculated by QPS or concurrent thread count |QPS|
-| limitApp| refer to specified caller|default|
-| strategy| by resource itself or other resource (refResource)，or entry (refResource)|resource itself|
-| controlBehavior| reject directly，queue，slow start up|reject directly|
+| resource | resource name ||
+| count | threshold ||
+| grade | flow control metric (QPS or concurrent thread count) |QPS|
+| limitApp | refer to specified caller|default|
+| strategy | by resource itself or other resource (`refResource`)，or entry (refResource)|resource itself|
+| controlBehavior| traffic shaping control behavior (reject directly，queue，slow start up) |reject directly|
 
 Multiple rules can be applied to the same resource.
 
 #### API
-API:FlowRuleManager.loadRules() can be used to configure flow control rules.
+
+`FlowRuleManager.loadRules()` can be used to configure flow control rules.
 
 ```java
 private static void initFlowQpsRule() {
@@ -141,10 +143,10 @@ private static void initFlowQpsRule() {
         rule1.setLimitApp("default");
         rules.add(rule1);
         FlowRuleManager.loadRules(rules);
-    }
+}
 ```
 
-For more details please refer to [Flow control](https://github.com/alibaba/Sentinel/wiki/%E6%B5%81%E9%87%8F%E6%8E%A7%E5%88%B6).
+For more details please refer to [Flow Control](https://github.com/alibaba/Sentinel/wiki/Flow-Control).
 
 ### Circuit breaking rules (DegradeRule)
 
@@ -153,17 +155,18 @@ Key fields:
 | Field| Description|Default value
 | :----: | :----| :----|
 | resource| resource name ||
-| count| threshold ||
-| grade| by response time or exception ratio |response time|
-| timeWindow| degrade time window||
+| count | threshold ||
+| grade| circuit breaking mode, by response time or exception ratio |response time|
+| timeWindow| degrade time window (in second)||
 
 Multiple rules can be applied to the same resource.
 
-### API
-API:DegradeRuleManager.loadRules() can be used to configure degradation rules.
+#### API
+
+`DegradeRuleManager.loadRules()` can be used to configure degrade rules.
 
 ```java
- private static void initDegradeRule() {
+private static void initDegradeRule() {
         List<DegradeRule> rules = new ArrayList<DegradeRule>();
         DegradeRule rule = new DegradeRule();
         rule.setResource(KEY);
@@ -173,9 +176,9 @@ API:DegradeRuleManager.loadRules() can be used to configure degradation rules.
         rule.setTimeWindow(10);
         rules.add(rule);
         DegradeRuleManager.loadRules(rules);
-    }
+}
 ```
-For more details, please refer to [Circuit Break](https://github.com/alibaba/Sentinel/wiki/%E7%86%94%E6%96%AD%E9%99%8D%E7%BA%A7).
+For more details, please refer to [Circuit Breaking](https://github.com/alibaba/Sentinel/wiki/Circuit-Breaking).
 
 ### System protection rules (SystemRule)
 
@@ -187,25 +190,26 @@ Key factors
 | avgRt | average response time  |-1(not valid)|
 | maxThread |concurrent thread count |-1(not valid)|
 
-### API
-API:SystemRuleManager.loadRules()
+#### API
+
+`SystemRuleManager.loadRules()` can be used to configure system protection rules.
 
 ```java
- private static void initDegradeRule() {
-        List<SystemRule> rules = new ArrayList<SystemRule>();
-        SystemRule rule = new SystemRule();
-        rule.setHighestSystemLoad(10);
-        rules.add(rule);
-        DegradeRuleManager.loadRules(rules);
-    }
+private void initSystemProtectionRule() {
+  List<SystemRule> rules = new ArrayList<>();
+  SystemRule rule = new SystemRule();
+  rule.setHighestSystemLoad(10);
+  rules.add(rule);
+  SystemRuleManager.loadRules(rules);
+}
 ```
-For more details, please refer to [System Protection](https://github.com/alibaba/Sentinel/wiki/%E7%B3%BB%E7%BB%9F%E8%B4%9F%E8%BD%BD%E4%BF%9D%E6%8A%A4).
-
+For more details, please refer to [System Protection](https://github.com/alibaba/Sentinel/wiki/System-Protection).
 
 ### HTTP commands for rules
-You can also use HTTP commands to configure, query and update Sentinel rules. 
 
-To use these commands, make sure that the following library has been introduced:
+You can also use HTTP API to configure, query and update Sentinel rules. 
+
+To use these API, make sure that the following library has been introduced:
 
 ```xml
 <dependency>
@@ -216,6 +220,8 @@ To use these commands, make sure that the following library has been introduced:
 ```
 
 #### Query command
+
+API:
 
 ```shell
 curl http://localhost:8719/getRules?type=<XXXX>
@@ -233,9 +239,8 @@ Rules will be returned in JSON format.
 curl http://localhost:8719/setRules?type=<XXXX>&data=<DATA>
 ```
 
-
 ## Integrate with rule repositories
 
 [DataSource](https://github.com/alibaba/Sentinel/blob/master/sentinel-extension/src/main/java/com/alibaba/csp/sentinel/datasource/AbstractDataSource.java) is designed to integrate rules to customized repositories and make rules persistent. 
 
-For more details, you can refer to  [Dynamic Rule Configuration](https://github.com/alibaba/Sentinel/wiki/Dynamic-Rule-Configuration).
+For more details, you can refer to [Dynamic Rule Configuration](https://github.com/alibaba/Sentinel/wiki/Dynamic-Rule-Configuration).
