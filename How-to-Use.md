@@ -235,6 +235,8 @@ Rules will be returned in JSON format.
 
 #### Modification command
 
+> Note: Only for test, do not use in production.
+
 ```shell
 curl http://localhost:8719/setRules?type=<XXXX>&data=<DATA>
 ```
