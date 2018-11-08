@@ -80,17 +80,21 @@ Sentinel Dashboard provides rules management as well.
 
 ### 5.1 Rule queries
 
-You can query rules on the dashboard via HTTP commands exposed by client site. For details please refer to
- [HTTP API for rules](https://github.com/alibaba/Sentinel/wiki/How-to-Use#http-commands-for-rules).
-
 Rule page in Sentinel Dashboard:
 
 ![Rules](https://user-images.githubusercontent.com/9434884/47999114-7b6f9e00-e13c-11e8-9d78-9b937027e608.png)
 
+You can also query rules on the dashboard via HTTP commands exposed by client site. For details please refer to
+ [HTTP API for rules](https://github.com/alibaba/Sentinel/wiki/How-to-Use#http-commands-for-rules).
+
 ### 5.2 Rule configuration
 
-You can also change rules on the dashboard in real time via [HTTP command for rules](https://github.com/alibaba/Sentinel/wiki/How-to-Use#http-commands-for-rules).
+You can add or edit rules in rule pages.
+
+![Add new rule](https://user-images.githubusercontent.com/9434884/48175515-5b5ffa80-e347-11e8-9dc0-c4f222768737.png)
+
+You can also modify rules on the dashboard in real-time via [HTTP API for rules](https://github.com/alibaba/Sentinel/wiki/How-to-Use#http-commands-for-rules).
 
 **Note:** All these rules are stored in memory by default.
 
-We recommend you to use [Dynamic Rule Configuration](https://github.com/alibaba/Sentinel/wiki/Dynamic-Rule-Configuration) to customize your own rule configuration logic.
+We recommend you to use [dynamic rule configuration](https://github.com/alibaba/Sentinel/wiki/Dynamic-Rule-Configuration) to customize your own rule configuration logic.
