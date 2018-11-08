@@ -2,7 +2,7 @@
 
 - [Introduction](#Introduction)
 - [Flow Control by Thread Count / QPS](#flow-control-by-threadqps)
-- [Flow Control by Call Path](#flow-control-by-call-path)
+- [Flow Control by invocation chain](#flow-control-by-call-path)
 
 # Introduction
 
@@ -17,8 +17,8 @@ A flow control rule consists of the following elements, and you can use a combin
 - resource：resource name
 - count: thresholds of flow control
 - grade: threshold type, can be QPS or thread number
-- strategy: select flow control strategy based on calling trace
-
+- strategy: select flow control strategy based on calling trace (invocation chain)
+- controlBehavior: effect of traffic shaping
 
 # Flow Control by Thread/QPS
 
