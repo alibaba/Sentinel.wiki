@@ -16,7 +16,7 @@ You can download the latest Sentinel Dashboard jar from [the release page](https
 
 You can also build from code:
 
-- Download [Dashboard](https://github.com/alibaba/Sentinel/tree/master/sentinel-dashboard) module；
+- Download [Dashboard](https://github.com/alibaba/Sentinel/tree/master/sentinel-dashboard) module (`dashboard/en` branch to build English version)；
 - Package it to fat jar with the following command: `mvn clean package`;
 
 ### 2.2 Run the dashboard
