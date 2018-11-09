@@ -19,3 +19,13 @@ The `loadRules()` methods described above only accept rules in memory. But more 
 We recommend you push the rules to the unified rule configuration center after setting the rules through Sentinel dashboard. Your service (the Sentinel client) implements the `ReadableDataSource` interface to observe changes from configuration center in real time. The process is as follows:
 
 ![push-rules-from-dashboard-to-config-center](https://user-images.githubusercontent.com/9434884/45406233-645e8380-b698-11e8-8199-0c917403238f.png)
+
+## Data source integrations
+
+Currently we support:
+
+- Dynamic file data source
+- ZooKeeper data source
+- Redis data source
+- Nacos data source
+- Apollo data source
