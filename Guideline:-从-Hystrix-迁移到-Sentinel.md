@@ -97,9 +97,7 @@ FlowRule rule = new FlowRule("doSomething") // 资源名称
 FlowRuleManager.loadRules(Collections.singletonList(rule)); // 加载规则
 ```
 
-如果应用接入了 Sentinel 控制台，也可以方便地在控制台上进行配置。
-
-
+如果应用接入了 [Sentinel 控制台](https://github.com/alibaba/Sentinel/wiki/%E6%8E%A7%E5%88%B6%E5%8F%B0)，也可以方便地在控制台上进行配置。
 
 同个资源可以配置多种规则，多条规则。
 
@@ -145,9 +143,9 @@ DegradeRule rule = new DegradeRule("fooService") // 资源名称
 DegradeRuleManager.loadRules(Collections.singletonList(rule));
 ```
 
-如果接入了 Sentinel 控制台，也可以在控制台上直接配置熔断降级规则。
+如果接入了 [Sentinel 控制台](https://github.com/alibaba/Sentinel/wiki/%E6%8E%A7%E5%88%B6%E5%8F%B0)，也可以在控制台上直接配置熔断降级规则。
 
-
+![image](https://user-images.githubusercontent.com/9434884/49210023-fa33c000-f3f6-11e8-98f4-436e5edc0b36.png)
 
 除了异常比率模式之外，Sentinel 还支持根据平均响应时间、分钟级异常数进行自动熔断降级。
 
