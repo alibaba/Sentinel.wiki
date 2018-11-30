@@ -1,18 +1,22 @@
 # Introduction
 
-Circuit breaking is used to degrade (cut down, fast fail) a resource when it is in an unstable state. There are two ways to determine whether a resource is in a stable state:
+Circuit breaking is used to degrade (cut down, fast fail) a resource when it is in an unstable state. There are several ways to determine whether a resource is in a stable state:
 
-* Average Response Time (`DEGRADE_RT`): When the average RT exceeds the threshold (`count` in `DegradeRule`, in ms), the resource enters a quasi-degraded state. If the RT of next coming five requests still exceeds this threshold, this resource will be degraded, which means that in the next time window (defined in 'timeWindow', in second) all the access to this resource will be blocked.
-* Exception ratio: `exception ratio = exception count per second / success QPS`. When the ratio exceeds the threshold, access to the resource will be blocked in the specified time window.
+- Average Response Time (`DEGRADE_RT`): When the average RT exceeds the threshold (`count` in `DegradeRule`, in ms), the resource enters a quasi-degraded state. If the RT of next coming five requests still exceeds this threshold, this resource will be degraded, which means that in the next time window (defined in 'timeWindow', in second) all the access to this resource will be blocked.
+- Exception Ratio: `exception ratio = exception count per second / success QPS`. When the ratio exceeds the threshold, access to the resource will be blocked in the specified time window.
+- Exception Count: circuit breaking by exception count per minute.
+
+For circuit breaking rules, you can refer to [here](https://github.com/alibaba/Sentinel/wiki/How-to-Use#circuit-breaking-rules-degraderule).
 
 # Demo
 
 Run the demo and the output will be as follows:
+
 ```
  1529399827825,total:0, pass:0, block:0
  1529399828825,total:4263, pass:100, block:4164  
  1529399829825,total:19179, pass:4, block:19176
- 1529399830824,total:19806, pass:0, block:19806  //begin degrade
+ 1529399830824,total:19806, pass:0, block:19806  // Circuit breaker opens (begin to degrade)
  1529399831825,total:19198, pass:0, block:19198  
  1529399832824,total:19481, pass:0, block:19481
  1529399833826,total:19241, pass:0, block:19241
