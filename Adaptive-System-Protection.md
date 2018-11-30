@@ -1,6 +1,6 @@
 ## Overview
 
-System protection maintains high system throughput under the premise of reliability of the system.
+Adaptive system protection maintains high system throughput under the premise of reliability of the system.
 
 The idea of [TCP BBR](https://en.wikipedia.org/wiki/TCP_congestion_control#TCP_BBR) gives us inspiration. We should balance the requests that the system can handle and the requests that are allowed to pass, rather than relying on a single metric (system load). Our ultimate goal is to increase the throughput of the system within appropriate system load, rather than the load must be restricted below a threshold.
 
