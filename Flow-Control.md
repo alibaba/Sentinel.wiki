@@ -22,9 +22,9 @@ A flow control rule consists of the following elements, and you can use a combin
 
 # Flow Control by Thread/QPS
 
-## grade
+## Metric Type
 
-You can control either by thread count or QPS. It is defined by the grade field in `FlowRule`. 0 means control by the maximum concurrent thread count and 1 means control by request count per second. Both concurrent thread count and request count are collected at runtime, and you can run the following command to view the statistics:
+You can control either by *thread count* or *QPS*. It is defined by the `grade` field in `FlowRule`. Both concurrent thread count and request count are collected at runtime, and you can run the following command to view the statistics:
 
 ```shell
 curl http//localhost:8719/tree?type=root
@@ -59,7 +59,7 @@ Besides thread count, there are 2 other ways to achieve this, thread pool or sem
 
 The benefit of using thread pools is that you can isolate business logic completely by pre-allocating thread pools. But it also brings us extra costs of context switch and additional threads. If the incoming request is already handled in a separated thread, for instance, a servlet request, it will almost double the thread count if using the thread pool mode.
 
-Compared to semaphore, we prefer to use thread count. It is much easier to implement while achieves the same effect.
+So we recommend to use concurrent thread count flow control, which represents lightweight semaphore isolation.
 
 ### QPS
 
