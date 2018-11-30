@@ -28,7 +28,7 @@
   - [How it Works](https://github.com/alibaba/Sentinel/wiki/How-it-works)
   - [Flow Control](https://github.com/alibaba/Sentinel/wiki/Flow-Control)
   - [Circuit Breaking](https://github.com/alibaba/Sentinel/wiki/Circuit-Breaking)
-  - [System Protection](https://github.com/alibaba/Sentinel/wiki/System-Protection)
+  - [Adaptive System Protection](https://github.com/alibaba/Sentinel/wiki/Adaptive-System-Protection)
   - [Metrics](https://github.com/alibaba/Sentinel/wiki/Metrics)
   - [Dynamic Rule Configuration](https://github.com/alibaba/Sentinel/wiki/Dynamic-Rule-Configuration)
   - [Dashboard](https://github.com/alibaba/Sentinel/wiki/Dashboard)
