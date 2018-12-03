@@ -23,7 +23,7 @@
 
 - Documents
   - [Read Me](https://github.com/alibaba/Sentinel)
-  - [Wiki](https://github.com/alibaba/Sentinel/wiki)
+  - [Introduction](https://github.com/alibaba/Sentinel/wiki)
   - [How to Use](https://github.com/alibaba/Sentinel/wiki/How-to-Use)
   - [How it Works](https://github.com/alibaba/Sentinel/wiki/How-it-works)
   - [Flow Control](https://github.com/alibaba/Sentinel/wiki/Flow-Control)
@@ -32,5 +32,5 @@
   - [Metrics](https://github.com/alibaba/Sentinel/wiki/Metrics)
   - [Dynamic Rule Configuration](https://github.com/alibaba/Sentinel/wiki/Dynamic-Rule-Configuration)
   - [Dashboard](https://github.com/alibaba/Sentinel/wiki/Dashboard)
-  - [Adapters to Popular Framework](https://github.com/alibaba/Sentinel/wiki/Adapters-to-Popular-Framework)
+  - [Integrations with open-source frameworks](https://github.com/alibaba/Sentinel/wiki/Adapters-to-Popular-Framework)
   - [Contribution Guideline](https://github.com/alibaba/Sentinel/blob/master/CONTRIBUTING.md)
