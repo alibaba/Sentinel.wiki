@@ -6,6 +6,8 @@ The idea of [TCP BBR](https://en.wikipedia.org/wiki/TCP_congestion_control#TCP_B
 
 Sentinel's approach to system load protection is to use `load1` as the metric to initiate traffic control, and the traffic allowed to pass is determined by the ability to process the request, including the response time and current QPS.
 
+We've provided a demo for system adaptive protection: [SystemGuardDemo](https://github.com/alibaba/Sentinel/blob/master/sentinel-demo/sentinel-demo-basic/src/main/java/com/alibaba/csp/sentinel/demo/system/SystemGuardDemo.java).
+
 ## Usage
 
 There are several kinds of global protection item:
