@@ -27,7 +27,7 @@ The way Sentinel protects resources is defined by rules, such as flow control, c
 ## Flow Control
 Sentinel can enable applications to handle random incoming requests according to the appropriate shape as needed, as illustrated below:
 
-![Flow Shaping Overview](https://user-images.githubusercontent.com/9434884/49591128-8a9a7380-f9a8-11e8-84d9-7b8919758443.png)
+![Flow Shaping Overview](https://user-images.githubusercontent.com/9434884/49591358-35ab2d00-f9a9-11e8-9305-7c42337d87ae.png)
 
 ## Principles of Flow Control
 Flow control is based on the following statistics:
@@ -71,7 +71,7 @@ Sentinel can be used to protect your server in case the system load goes too hig
 * [How it works](https://github.com/alibaba/Sentinel/wiki/How-it-works)
 * [Flow Control](https://github.com/alibaba/Sentinel/wiki/Flow-Control)
 * [Circuit Breaking](https://github.com/alibaba/Sentinel/wiki/Circuit-Breaking)
-* [System Protection](https://github.com/alibaba/Sentinel/wiki/System-Protection)
+* [System Adaptive Protection](https://github.com/alibaba/Sentinel/wiki/Adaptive-System-Protection)
 * [Metrics](https://github.com/alibaba/Sentinel/wiki/Metrics)
 * [Dashboard](https://github.com/alibaba/Sentinel/wiki/Dashboard)
 * [Dynamic Rule Configuration](https://github.com/alibaba/Sentinel/wiki/Dynamic-Rule-Configuration)
