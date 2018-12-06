@@ -26,7 +26,8 @@ The way Sentinel protects resources is defined by rules, such as flow control, c
 # Features and Principles 
 ## Flow Control
 Sentinel can enable applications to handle random incoming requests according to the appropriate shape as needed, as illustrated below:
-<img src="https://github.com/alibaba/Sentinel/wiki/image/limitflow.gif" width="640" height="360" />
+
+![Flow Shaping Overview](https://user-images.githubusercontent.com/9434884/49591128-8a9a7380-f9a8-11e8-84d9-7b8919758443.png)
 
 ## Principles of Flow Control
 Flow control is based on the following statistics:
