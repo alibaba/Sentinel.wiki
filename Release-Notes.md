@@ -1,3 +1,31 @@
+# 1.4.0
+
+This is a significant milestone version that provides cluster flow control feature.
+
+**Note**: The cluster flow control module requires JDK 1.7 or later versions.
+
+- **Add cluster flow control interface and default implementation** ([#257](https://github.com/alibaba/Sentinel/pull/257), [#294](https://github.com/alibaba/Sentinel/pull/294))
+  - Add basic token client and server interface in Sentinel Core
+  - Add cluster common module for common interface, entity and registry
+  - Add cluster client module for default token client implementation (using Netty as transport library)
+  - Add cluster server module for default token server implementation
+  - Add basic cluster config and rule management mechanism
+  - Support flexible tranformation of cluster mode (between client and embedded server)
+- Add prioritized entry support in ProcessorSlot and SphU ([#255](https://github.com/alibaba/Sentinel/pull/255))
+- Add "warmup with rate limiting" implementation for traffic shaping ([#220](https://github.com/alibaba/Sentinel/pull/220))
+- Add HTTP-method level flow control support in Sentinel Web Servlet Filter ([#282](https://github.com/alibaba/Sentinel/pull/282), [@ro9er](https://github.com/ro9er))
+- Add client ip property in transport common module to resolve ip problem in Docker env ([#261](https://github.com/alibaba/Sentinel/pull/261), [@nick-tan](https://github.com/nick-tan))
+- Optimize the click sensitivity of dashboard's sidebar menu ([#268](https://github.com/alibaba/Sentinel/pull/268), [@cdfive](https://github.com/cdfive))
+- Extract annotation support base class for customized AOP extensions ([#223](https://github.com/alibaba/Sentinel/pull/223), [#214](https://github.com/alibaba/Sentinel/pull/214), [@bitonly](https://github.com/bitonly))
+- Extract flow rule checker from FlowRule ([#234](https://github.com/alibaba/Sentinel/pull/234))
+- Improve log info and condition about fetching metrics in Sentinel dashboard ([#219](https://github.com/alibaba/Sentinel/pull/219), [@xcaspar](https://github.com/xcaspar))
+- Fix padding issue of charts in monitoring page of Sentinel dashboard (fixes [#251](https://github.com/alibaba/Sentinel/issues/251), [@cdfive](https://github.com/cdfive))
+- Fix bug that SentinelResourceAspect can not get @SentinelResource annotation in Proxy Interface (fixes [#284](https://github.com/alibaba/Sentinel/issues/284))
+- Support parameters in entry of Sentinel annotation support to enable parameter flow control
+- Support automatic exception tracing in Sentinel annotation support
+
+Thanks for the contributors: [@bitonly](https://github.com/bitonly), [@canglang1973](https://github.com/canglang1973), [@cdfive](https://github.com/cdfive), [@nick-tan](https://github.com/nick-tan), [@ro9er](https://github.com/ro9er), [@xcaspar](https://github.com/xcaspar)
+
 # 1.3.0
 
 This is a production-ready GA version including enhancements for Sentinel dashboard and some other enhancements / bug fixes.
