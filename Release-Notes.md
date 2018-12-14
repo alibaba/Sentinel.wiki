@@ -20,7 +20,6 @@ This is a significant milestone version that provides cluster flow control featu
 - Extract flow rule checker from FlowRule ([#234](https://github.com/alibaba/Sentinel/pull/234))
 - Improve log info and condition about fetching metrics in Sentinel dashboard ([#219](https://github.com/alibaba/Sentinel/pull/219), [@xcaspar](https://github.com/xcaspar))
 - Fix padding issue of charts in monitoring page of Sentinel dashboard (fixes [#251](https://github.com/alibaba/Sentinel/issues/251), [@cdfive](https://github.com/cdfive))
-- Fix bug that SentinelResourceAspect can not get @SentinelResource annotation in Proxy Interface (fixes [#284](https://github.com/alibaba/Sentinel/issues/284))
 - Support parameters in entry of Sentinel annotation support to enable parameter flow control
 - Support automatic exception tracing in Sentinel annotation support
 
