@@ -1,0 +1,40 @@
+## 规则配置
+
+从 Sentinel 1.4.0 开始，我们抽取出了接口用于向远程配置中心推送规则以及拉取规则：
+
+- `DynamicRuleProvider<T>`: 拉取规则
+- `DynamicRulePublisher<T>`: 推送规则
+
+对于集群限流的场景，由于每个集群限流规则都需要唯一的 flowId，因此我们建议所有的规则配置都通过动态规则源进行管理，并在统一的地方生成集群限流规则。
+
+我们提供了新版的流控规则页面，可以针对应用维度推送规则。用户只需实现 `DynamicRuleProvider` 和 `DynamicRulePublisher` 接口，即可实现应用维度推送。
+
+![flow-rule-v2](https://user-images.githubusercontent.com/9434884/49981148-77336d80-ff91-11e8-88af-343cd2fe3f8a.png)
+
+我们提供了 Nacos 的推送和拉取规则实现。用户只需在 FlowControllerV2 中指定对应的 bean 即可开启 Nacos 适配。
+
+```java
+@Autowired
+@Qualifier("flowRuleNacosProvider")
+private DynamicRuleProvider<List<FlowRuleEntity>> ruleProvider;
+@Autowired
+@Qualifier("flowRuleNacosPublisher")
+private DynamicRulePublisher<List<FlowRuleEntity>> rulePublisher;
+```
+
+默认 Nacos 适配的 dataId 和 groupId 约定如下：
+
+- groupId: `SENTINEL_GROUP`
+- 流控规则 dataId: `{appName}-flow-rules`，比如应用名为 appA，则 dataId 为 `appA-flow-rules`
+
+用户可以在 NacosConfigUtil 修改对应的 groupId 和 dataId postfix。用户可以在 `NacosConfig` 配置对应的 `Converter`，默认已提供 `FlowRuleEntity` 的 decoder 和 encoder。
+
+## 集群限流模式变更/配置
+
+Client 配置：
+
+![image](https://user-images.githubusercontent.com/9434884/49981513-350b2b80-ff93-11e8-8e01-3b7e7a0fb14a.png)
+
+Server 配置：
+
+![image](https://user-images.githubusercontent.com/9434884/49981535-481dfb80-ff93-11e8-87f0-79aaddcc2fb2.png)
