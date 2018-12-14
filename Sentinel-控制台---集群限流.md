@@ -1,5 +1,7 @@
 ## 规则配置
 
+要通过 Sentinel 控制台配置集群限流规则，需要对控制台进行改造。我们提供了相应的接口进行适配。
+
 从 Sentinel 1.4.0 开始，我们抽取出了接口用于向远程配置中心推送规则以及拉取规则：
 
 - `DynamicRuleProvider<T>`: 拉取规则
@@ -11,7 +13,7 @@
 
 ![flow-rule-v2](https://user-images.githubusercontent.com/9434884/49981148-77336d80-ff91-11e8-88af-343cd2fe3f8a.png)
 
-我们提供了 Nacos 的推送和拉取规则实现。用户只需在 FlowControllerV2 中指定对应的 bean 即可开启 Nacos 适配。
+我们提供了 Nacos 的推送和拉取规则实现示例（位于 test 目录下）。若希望使用 Nacos 作为动态规则配置中心，用户只需在 `FlowControllerV2` 中指定对应的 bean 即可开启 Nacos 适配。
 
 ```java
 @Autowired
