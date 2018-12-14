@@ -5,9 +5,9 @@ Roadmap 时间点：
 | 版本 | Milestone | 主要特性 |
 | -------- | -------- | -------- |
 | ✅0.2.0     | **2018.9** | 异步调用支持、热点参数限流、黑白名单功能 |
-| 1.4.0     | **2018.11** | 集群限流（基础版） |
-| 1.5.0     | **2018.12** | 指标/监控 API 标准化，适配 Prothemeus 等 |
-| 1.6.0     | **2019.1** | Service Mesh 初步支持 |
+| ✅1.4.0     | **2018.12** | 集群限流（基础版） |
+| 1.5.0     | **2019.1** | 指标/监控 API 标准化，适配 Prometheus 等 |
+| 1.6.0     | **2019.2** | Service Mesh 初步支持 |
 | 2.0.0     | **2019.2 - 2019.3** | 云原生支持，智能化限流 |
 
 详细 Roadmap:
@@ -48,8 +48,8 @@ Roadmap 时间点：
 - Milestone: 1.4.0
 - Motivation：引入集群限流的功能，作为单独的服务，与单机限流相组合形成两道屏障。同时，集群限流可以为 API Gateway 和 Service Mesh 提供集群流量控制的能力。
 - Tasks：
-  - Sentinel 集群限流客户端、服务端接口抽象设计，通信协议设计
-  - Sentinel 集群限流默认实现（基于 Sentinel 的 `LeapArray`）
+  - ✅Sentinel 集群限流客户端、服务端接口抽象设计，通信协议设计
+  - ✅Sentinel 集群限流默认实现
   - 与 Envoy Rate Limiting Service 适配
   - 与 Istio 适配（Quota Management in Istio Mixer）
 
