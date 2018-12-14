@@ -7,7 +7,7 @@
 
 对于集群限流的场景，由于每个集群限流规则都需要唯一的 flowId，因此我们建议所有的规则配置都通过动态规则源进行管理，并在统一的地方生成集群限流规则。
 
-我们提供了新版的流控规则页面，可以针对应用维度推送规则。用户只需实现 `DynamicRuleProvider` 和 `DynamicRulePublisher` 接口，即可实现应用维度推送。
+我们提供了新版的流控规则页面，可以针对应用维度推送规则，对于集群限流规则可以自动生成 flowId。用户只需实现 `DynamicRuleProvider` 和 `DynamicRulePublisher` 接口，即可实现应用维度推送。
 
 ![flow-rule-v2](https://user-images.githubusercontent.com/9434884/49981148-77336d80-ff91-11e8-88af-343cd2fe3f8a.png)
 
@@ -31,10 +31,14 @@ private DynamicRulePublisher<List<FlowRuleEntity>> rulePublisher;
 
 ## 集群限流模式变更/配置
 
-Client 配置：
+> 注：客户端必须引入集群限流相关依赖（比如需要使用集群限流，则需要引入集群限流 client 依赖；若需要作为嵌入式的集群限流服务端，则还需要引入集群限流 server 依赖），否则无法进行配置。
+
+我们可以在 集群限流 页面变更集群限流模式，并进行相应的配置。
+
+集群限流 Client 配置：
 
 ![image](https://user-images.githubusercontent.com/9434884/49981513-350b2b80-ff93-11e8-8e01-3b7e7a0fb14a.png)
 
-Server 配置：
+集群限流 Server 配置：
 
 ![image](https://user-images.githubusercontent.com/9434884/49981535-481dfb80-ff93-11e8-87f0-79aaddcc2fb2.png)
