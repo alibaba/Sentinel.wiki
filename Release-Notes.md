@@ -10,7 +10,7 @@ This is a significant milestone version that provides cluster flow control featu
   - Add cluster client module for default token client implementation (using Netty as transport library)
   - Add cluster server module for default token server implementation
   - Add basic cluster config and rule management mechanism
-  - Support flexible tranformation of cluster mode (between client and embedded server)
+  - Support flexible transformation of cluster mode (between client and embedded server)
   - Add basic support for cluster mode in Sentinel dashboard ([#302](https://github.com/alibaba/Sentinel/pull/302))
 - Add prioritized entry support in ProcessorSlot and SphU ([#255](https://github.com/alibaba/Sentinel/pull/255))
 - Add "warmup with rate limiting" implementation for traffic shaping ([#220](https://github.com/alibaba/Sentinel/pull/220))
