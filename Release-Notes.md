@@ -11,6 +11,7 @@ This is a significant milestone version that provides cluster flow control featu
   - Add cluster server module for default token server implementation
   - Add basic cluster config and rule management mechanism
   - Support flexible tranformation of cluster mode (between client and embedded server)
+  - Add basic support for cluster mode in Sentinel dashboard ([#302](https://github.com/alibaba/Sentinel/pull/302))
 - Add prioritized entry support in ProcessorSlot and SphU ([#255](https://github.com/alibaba/Sentinel/pull/255))
 - Add "warmup with rate limiting" implementation for traffic shaping ([#220](https://github.com/alibaba/Sentinel/pull/220))
 - Add HTTP-method level flow control support in Sentinel Web Servlet Filter ([#282](https://github.com/alibaba/Sentinel/pull/282), [@ro9er](https://github.com/ro9er))
