@@ -11,9 +11,11 @@
 
 我们提供了新版的流控规则页面，可以针对应用维度推送规则，对于集群限流规则可以自动生成 flowId。用户只需实现 `DynamicRuleProvider` 和 `DynamicRulePublisher` 接口，即可实现应用维度推送。
 
+> 注：新版应用维度推送流控规则页面的默认实现仅仅对旧版 API 的兼容（批量推送有效的机器/拉取最近有效的机器的规则），生产环境下不推荐使用默认实现，建议对接动态规则源。
+
 ![flow-rule-v2](https://user-images.githubusercontent.com/9434884/49981148-77336d80-ff91-11e8-88af-343cd2fe3f8a.png)
 
-我们提供了 Nacos 的推送和拉取规则实现示例（位于 test 目录下）。若希望使用 Nacos 作为动态规则配置中心，用户只需在 `FlowControllerV2` 中指定对应的 bean 即可开启 Nacos 适配。
+我们提供了 Nacos 的推送和拉取规则实现示例（位于 test 目录下）。若希望使用 Nacos 作为动态规则配置中心，用户可以提取出相关的类，然后只需在 `FlowControllerV2` 中指定对应的 bean 即可开启 Nacos 适配。
 
 ```java
 @Autowired
