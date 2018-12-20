@@ -29,7 +29,7 @@ A: 可通过 JVM -D 参数指定。除 `project.name` 之外，其余参数还�
 
 Q: 可否自定义 properties 文件的位置或日志文件的位置？
 
-A: 后续版本会进行相关支持。
+A: 1.3.0 版本开始支持配置日志文件的目录，可以参考 [启动项配置文档](https://github.com/alibaba/Sentinel/wiki/%E5%90%AF%E5%8A%A8%E9%85%8D%E7%BD%AE%E9%A1%B9)；若希望自定义 properties 文件的位置或使用其它的加载方式，可以结合 Spring Cloud Alibaba Sentinel 使用。
 
 # Sentinel 核心功能相关
 
@@ -99,7 +99,7 @@ A: Sentinel 的核心功能是流量控制和限流降级。分布式链路调�
 
 Q: Sentinel 支持集群限流吗？
 
-A: 集群限流功能将在后续版本引入，见 [Roadmap](https://github.com/alibaba/Sentinel/wiki/Roadmap)。
+A: 1.4.0 版本开始已经支持，可以参考 [集群流控文档](https://github.com/alibaba/Sentinel/wiki/%E9%9B%86%E7%BE%A4%E6%B5%81%E6%8E%A7)。
 
 ---
 
