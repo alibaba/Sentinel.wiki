@@ -183,7 +183,7 @@ A: Sentinel Dashboard 是一个单独启动的控制台，应用若想上报监�
 **注意**：Sentinel 会在客户端首次调用时候进行初始化，开始向控制台发送心跳包。因此需要确保客户端有访问量，才能在控制台上看到监控数据。另外，还是期待大家养成看日志的好习惯，详见 [日志文档](https://github.com/alibaba/Sentinel/wiki/%E6%97%A5%E5%BF%97)。
 
 * 控制台推送规则的日志默认位于 `${user.home}/logs/csp/sentinel-dashboard.log`
-* 客户端接收规则日志默认位于 `${user.home}/logs/csp/record.log`
+* 客户端接收规则日志默认位于 `${user.home}/logs/csp/sentinel-record.log.xxx`
 
 常用排查问题列表：
 
