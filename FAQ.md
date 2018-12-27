@@ -18,6 +18,7 @@
 - [怎么针对特定调用端限流？比如我想针对某个 IP 或者来源应用进行限流？规则里面 limitApp（流控应用）的作用？为何不生效？](#q-怎么针对特定调用端限流比如我想针对某个-ip-或者来源应用进行限流规则里面-limitapp流控应用的作用)
 - [想要在生产环境中使用 Sentinel 控制台，还需要进行哪些改造？](#q-想要在生产环境中使用-sentinel-控制台还需要进行哪些改造)
 - [Sentinel 与 Hystrix 的对比](https://github.com/alibaba/Sentinel/wiki/Sentinel-%E4%B8%8E-Hystrix-%E7%9A%84%E5%AF%B9%E6%AF%94)
+- [Guideline: 从 Hystrix 迁移到 Sentinel](https://github.com/alibaba/Sentinel/wiki/Guideline:-%E4%BB%8E-Hystrix-%E8%BF%81%E7%A7%BB%E5%88%B0-Sentinel)
 
 # 配置相关
 
@@ -36,6 +37,12 @@ A: 1.3.0 版本开始支持配置日志文件的目录，可以参考 [启动项
 Q: Sentinel 可否用于生产环境？
 
 A: 当然！Sentinel 可用于生产环境，但若要在生产环境中使用 Sentinel 控制台则还需要进行一些改造。
+
+---
+
+#### Q: 想从 Hystrix 迁移到 Sentinel，有没有相关指南？
+
+A: 可以参考 [Guideline: 从 Hystrix 迁移到 Sentinel](https://github.com/alibaba/Sentinel/wiki/Guideline:-%E4%BB%8E-Hystrix-%E8%BF%81%E7%A7%BB%E5%88%B0-Sentinel)。
 
 ---
 
