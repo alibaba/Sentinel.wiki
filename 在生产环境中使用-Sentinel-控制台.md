@@ -4,7 +4,7 @@ Sentinel 控制台作为 Sentinel 的一大利器，提供了多个维度的监�
 
 首先的一个问题就是：生产环境下 Sentinel 控制台需要具备哪些特性呢？
 
-- 监控数据持久化，支持实时监控和历史监控数据查询
+- 监控数据持久化，支持可靠、快速的实时监控和历史监控数据查询
 - 规则持久化，支持实时向配置中心推送规则
 - 权限控制
 
@@ -88,6 +88,8 @@ public class FileDataSourceInit implements InitFunc {
 2. 我们需要针对每个应用（appName），每种规则设置不同的 path（可随时修改）；或者约定大于配置（如 path 的模式统一为 `/sentinel_rules/{appName}/{ruleType}`，e.g. `sentinel_rules/appA/flowRule`）。
 3. 规则配置页需要进行相应的改造，直接针对**应用维度**进行规则配置；修改同个应用多个资源的规则时可以批量进行推送，也可以分别推送。Sentinel 控制台将规则缓存在内存中（如 `InMemFlowRuleStore`），可以对其进行改造使其支持应用维度的规则缓存（key 为 appName），每次添加/修改/删除规则都先更新内存中的规则缓存，然后需要推送的时候从规则缓存中获取全量规则，然后通过上面实现的 Client 将规则推送到 ZooKeeper 即可。
 4. 应用客户端需要注册对应的读数据源以监听变更，可以参考 [相关文档](https://github.com/alibaba/Sentinel/wiki/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%99%E6%89%A9%E5%B1%95)。
+
+从 Sentinel 1.4.0 开始，Sentinel 提供 `DynamicRulePublisher` 和 `DynamicRuleProvider` 接口用于实现应用维度的规则推送和拉取，并提供了相关的示例。我们推荐在生产中结合动态配置源使用集群流控特性。注意集群流控中每条集群规则的 `flowId` 需要保证全局唯一，因此推荐通过 DB 存储规则来生成 ID 或通过全局的计数器来生成 ID，配合规则推送。
 
 ## 监控数据持久化
 
