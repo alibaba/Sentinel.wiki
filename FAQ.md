@@ -66,7 +66,7 @@ A: 不需要，sentinel-core 的 Env 类通过 static 块调用了此方法进�
 
 Q: 降级规则生效后，除了抛异常之外还有没有其它的处理方式？
 
-A: 可以利用 [Sentinel 注解](https://github.com/alibaba/Sentinel/wiki/%E6%B3%A8%E8%A7%A3%E6%94%AF%E6%8C%81)来配置 fallback 函数，在方法被资源时进行相应处理。另外，对于 Dubbo 适配，我们支持注册全局全局的 fallback 函数，见 [Dubbo 适配文档](https://github.com/alibaba/Sentinel/wiki/%E4%B8%BB%E6%B5%81%E6%A1%86%E6%9E%B6%E7%9A%84%E9%80%82%E9%85%8D#dubbo)。
+A: 可以利用 [Sentinel 注解](https://github.com/alibaba/Sentinel/wiki/%E6%B3%A8%E8%A7%A3%E6%94%AF%E6%8C%81) 来配置 fallback 函数，在资源被降级时进行相应处理。另外，对于 Dubbo 服务，我们支持注册全局的 fallback 函数，可参考 [Dubbo 适配文档](https://github.com/alibaba/Sentinel/wiki/%E4%B8%BB%E6%B5%81%E6%A1%86%E6%9E%B6%E7%9A%84%E9%80%82%E9%85%8D#dubbo)。
 
 ---
 
