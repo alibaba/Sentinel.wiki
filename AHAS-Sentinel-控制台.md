@@ -1,4 +1,4 @@
-AHAS Sentinel 控制台是 Sentinel 控制台的阿里云上版本，提供企业级的控制台服务，包括：
+[AHAS Sentinel 控制台](https://ahas.console.aliyun.com/#/SystemGuard) 是 Sentinel 控制台的阿里云上版本，提供企业级的控制台服务，包括：
 
 - **可靠的实时监控和历史监控数据查询**，无需自行存储、拉取
 - **动态规则管理/推送，无需自行配置外部数据源**
@@ -28,13 +28,13 @@ AHAS Sentinel 控制台是 Sentinel 控制台的阿里云上版本，提供企�
 
 ## 开通 AHAS 限流降级
 
-引入依赖后，您需要到阿里云控制台开通 AHAS 功能。可以根据 [开通 AHAS 文档](https://help.aliyun.com/document_detail/90323.html) 和 [快速接入 AHAS 流控降级文档](https://help.aliyun.com/document_detail/90328.html#h2--sdk1) 里面的指引进行开通。
+引入依赖后，您需要到[阿里云控制台](https://ahas.console.aliyun.com/)开通 AHAS 功能。可以根据 [开通 AHAS 文档](https://help.aliyun.com/document_detail/90323.html) 和 [快速接入 AHAS 流控降级文档](https://help.aliyun.com/document_detail/90328.html#h2--sdk1) 里面的指引进行开通。
 
 > 注意：若您的应用运行在阿里云北京、杭州或深圳 VPC 环境，可以在左上角选择对应的 Region。若运行在其它环境或本地，可以在左上角选择 **公网** 环境。
 
 ## 获取启动参数
 
-开通后您可以点击左侧侧边栏的 **流控降级**，进入 Sentinel 控制台应用总览页面。在页面右上角，单击添加应用，选择 SDK 接入页签，到 **配置启动参数** 页签拿到需要的启动参数，类似于：
+开通后您可以点击左侧侧边栏的 **流控降级**，进入 Sentinel 控制台应用总览页面。在页面右上角，单击添加应用，选择 [SDK 接入页签](https://help.aliyun.com/document_detail/90328.html#h2--sdk1)，到 **配置启动参数** 页签拿到需要的启动参数，类似于：
 
 ```bash
 -Dproject.name=AppName -Dahas.license=<License>
@@ -47,3 +47,28 @@ AHAS Sentinel 控制台是 Sentinel 控制台的阿里云上版本，提供企�
 接下来我们就可以在本地启动应用了，启动应用时需要加上拿到的启动参数。当应用开始运行后，我们刷新一下控制台页面，就可以在控制台上看到我们的应用了：
 
 ![app-overview-ahas-sentinel](https://aliware-images.oss-cn-hangzhou.aliyuncs.com/ahas/pg_safeguarding.png)
+
+## 4. 查看监控/配置规则
+
+点击我们的应用卡片，我们就进入到了应用的监控详情页。AHAS Sentinel 控制台的布局和开源 Sentinel 控制台类似，共分为几大块：
+
+- 监控详情（实时监控）
+- 请求链路（簇点链路）
+- 流控规则
+- 降级规则
+- 系统规则
+- 机器列表
+
+### 4.1 实时监控
+
+监控详情页面展现当前应用中的所有资源的实时监控数据，同时针对每个资源可以查看 30 分钟之内的历史数据。
+
+![AHAS Sentinel Dashboard](https://user-images.githubusercontent.com/9434884/50573511-4d42cd80-0e10-11e9-9f4a-496bfe4b8fcf.png)
+
+操作指南可以参考 [监控详情文档](https://help.aliyun.com/document_detail/97578.html#h2-u76D1u63A7u8BE6u60C52)。
+
+### 4.2 请求链路
+
+### 4.3 机器列表
+
+### 4.4 规则管理
