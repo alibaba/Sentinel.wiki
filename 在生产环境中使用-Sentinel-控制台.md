@@ -2,13 +2,13 @@ Sentinel 控制台作为 Sentinel 的一大利器，提供了多个维度的监�
 
 ## 引言
 
-首先的一个问题就是：生产环境下 Sentinel 控制台需要具备哪些特性呢？
+首先的一个问题就是：生产环境下 Sentinel 控制台需要具备哪些特性呢？除了基本的监控和规则管理功能之外，生产环境下还需要有以下的能力
 
-- 监控数据持久化，支持可靠、快速的实时监控和历史监控数据查询
-- 规则持久化，支持实时向配置中心推送规则
+- **监控数据持久化**，支持可靠、快速的实时监控和历史监控数据查询
+- **规则持久化**，支持实时向配置中心推送规则
 - 权限控制
 
-Sentinel 在阿里云上提供了 AHAS Sentinel 控制台，提供企业级的控制台服务。我们只需更改一下依赖即可快速从开源 Sentinel 控制台切换到 AHAS Sentinel 控制台，享受生产级的特性。若希望深入地体验生产环境下 Sentinel 控制台需要进行哪些改造，可以到 [AHAS Sentinel 控制台](https://help.aliyun.com/document_detail/90328.html) 体验一下。
+Sentinel 在阿里云上提供了 AHAS Sentinel 控制台，提供企业级的控制台功能。我们只需更改一下依赖即可快速从开源 Sentinel 控制台切换到 AHAS Sentinel 控制台，享受生产级的特性。若希望深入地体验生产环境下 Sentinel 控制台需要进行哪些改造，可以到 [AHAS Sentinel 控制台](https://help.aliyun.com/document_detail/90328.html) 体验一下。
 
 在生产环境中使用开源 Sentinel 控制台只需要两步改造：
 
