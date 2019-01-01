@@ -1,0 +1,49 @@
+AHAS Sentinel 控制台是 Sentinel 控制台的阿里云上版本，提供企业级的控制台服务，包括：
+
+- **可靠的实时监控和历史监控数据查询**，无需自行存储、拉取
+- **动态规则管理/推送，无需自行配置外部数据源**
+- 实时请求链路查看
+
+若您已是 Sentinel 用户并接入了 [开源 Sentinel 控制台](https://github.com/alibaba/Sentinel/wiki/%E6%8E%A7%E5%88%B6%E5%8F%B0)，您只需替换一下依赖即可快速接入到 AHAS Sentinel 控制台。
+
+本文指引您通过简单几步快速从开源版本 Sentinel 控制台切换到 AHAS Sentinel 控制台。
+
+## 引入 Sentinel 依赖
+
+如果您的应用使用了 Maven，则在 `pom.xml` 文件中加入以下依赖即可：
+
+```xml
+<dependency>
+    <groupId>com.alibaba.csp</groupId>
+    <artifactId>ahas-sentinel-client</artifactId>
+    <version>1.0.2</version>
+</dependency>
+```
+
+若您之前接入了开源 Sentinel 控制台，则需要将相关的通信依赖（如 `sentinel-transport-simple-http` 或 `sentinel-transport-netty-http`）替换成此依赖，否则将无法正确连接 AHAS Sentinel 控制台。
+
+`ahas-sentinel-client` 中会包含 `sentinel-core` 等必要依赖，以及连接 AHAS Sentinel 控制台所需模块。
+
+如果您未使用依赖管理工具，请到 [Maven Center Repository](https://mvnrepository.com/artifact/com.alibaba.csp/ahas-sentinel-client) 直接下载 JAR 包，然后将其添加到 classpath 下即可。
+
+## 开通 AHAS 限流降级
+
+引入依赖后，您需要到阿里云控制台开通 AHAS 功能。可以根据 [开通 AHAS 文档](https://help.aliyun.com/document_detail/90323.html) 和 [快速接入 AHAS 流控降级文档](https://help.aliyun.com/document_detail/90328.html#h2--sdk1) 里面的指引进行开通。
+
+> 注意：若您的应用运行在阿里云北京、杭州或深圳 VPC 环境，可以在左上角选择对应的 Region。若运行在其它环境或本地，可以在左上角选择 **公网** 环境。
+
+## 获取启动参数
+
+开通后您可以点击左侧侧边栏的 **流控降级**，进入 Sentinel 控制台应用总览页面。在页面右上角，单击添加应用，选择 SDK 接入页签，到 **配置启动参数** 页签拿到需要的启动参数，类似于：
+
+```bash
+-Dproject.name=AppName -Dahas.license=<License>
+```
+
+其中 `project.name` 代表应用名（会显示在控制台），`ahas.license` 代表自己的授权 license。
+
+## 启动应用
+
+接下来我们就可以在本地启动应用了，启动应用时需要加上拿到的启动参数。当应用开始运行后，我们刷新一下控制台页面，就可以在控制台上看到我们的应用了：
+
+![app-overview-ahas-sentinel](https://aliware-images.oss-cn-hangzhou.aliyuncs.com/ahas/pg_safeguarding.png)
