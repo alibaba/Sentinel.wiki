@@ -27,7 +27,7 @@ Sentinel 的 [动态规则数据源](https://github.com/alibaba/Sentinel/wiki/%E
 
 下面我们分别来分析一下它们结合 Sentinel 控制台的使用场景，以及相应的需要改造的点。
 
-### 原始情况
+#### 原始情况
 
 我们提供的Dashboard的推送规则方式是通过 API 将规则推送至客户端并直接更新到内存中：
 
@@ -35,7 +35,7 @@ Sentinel 的 [动态规则数据源](https://github.com/alibaba/Sentinel/wiki/%E
 
 **这种做法的好处是简单，无依赖；坏处是应用重启规则就会消失，仅用于简单测试，不能用于生产环境。**
 
-### pull 模式的数据源
+#### pull 模式的数据源
 
 pull 模式的数据源（如本地文件、RDBMS 等）一般是可写入的。使用时需要在客户端注册数据源：将对应的读数据源注册至对应的 RuleManager，将写数据源注册至 transport 的 `WritableDataSourceRegistry` 中。以本地文件数据源为例：
 
@@ -72,7 +72,7 @@ public class FileDataSourceInit implements InitFunc {
 
 这种实现方法的好处是简单，不引入新的依赖，坏处是无法保证监控数据的一致性
 
-### push 模式的数据源
+#### push 模式的数据源
 
 生产环境下一般更常用的是 push 模式的数据源。对于 push 模式的数据源,如远程配置中心(ZK,Nacos,Apollo等等)，推送的操作不应由 Sentinel 客户端进行，而应该经控制台统一进行管理，直接进行推送，数据源仅负责获取配置中心推送的配置并更新到本地。因此推送规则正确做法应该是 **配置中心控制台/Sentinel 控制台 → 配置中心 → Sentinel 数据源 → Sentinel**，而不是经 Sentinel 数据源推送至配置中心。这样的流程就非常清晰了：
 
@@ -98,11 +98,18 @@ Sentinel core 会记录资源访问的秒级数据（若没有访问则不进行
 
 其中默认的监控数据类型为 `MetricEntity`，包含应用名称、时间戳、资源名称、异常数、请求通过数、请求 block 数、平均响应时间等信息。
 
-同时用户可以自行进行扩展，适配 Grafana 等可视化平台，以便将监控数据更好地进行可视化。
+同时用户可以自行进行扩展，适配 Grafana 等可视化平台，以便将监控数据更好地进行可视化。 
+
+对于监控数据的存储，用户需要根据自己的存储精度，来考虑如何存储这些监控数据。
 
 ## 最佳实践
 
+我们提供了一个Demo,这个版本目前部署在阿里云上。通过这个版本，开发者可以看到一个完整的生产环境的控制台的功能全集。
 
+使用这个Demo,您需要申请阿里云的帐号（免费），下载一个JAR包。这个jar包除了包含sentinel-core的功能以外，还包含一些和阿里云控制台的认证功能。这个认证功能保证您的机器信息等只能被您自己看到，别人无法看到。
 
+这个Demo是采用了Push模式，通过第三方配置软件ACM,将规则推送到您的机器；并且通过sentinel-core提供的API,将您的运行数据拉取到控制台。如果您不想使用这个Demo,停止并删除这个jar包即可。这个jar包在运行的时候不会在您的机器上留下任何的记录。
+
+(https://github.com/alibaba/Sentinel/wiki/AHAS-Sentinel-%E6%8E%A7%E5%88%B6%E5%8F%B0)
 ## 其它
-同时也可以到 [Awesome Sentinel](https://github.com/alibaba/sentinel-awesome) 去参考社区用户的一些扩展和解决方案，也欢迎大家将一些比较好的扩展实现添加进来。
+[Awesome Sentinel](https://github.com/alibaba/sentinel-awesome) 里记录非常多的社区用户的一些扩展和解决方案，也欢迎大家将一些比较好的扩展实现添加进来。
