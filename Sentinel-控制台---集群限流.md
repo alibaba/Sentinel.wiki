@@ -1,6 +1,6 @@
 ## 规则配置
 
-要通过 Sentinel 控制台配置集群限流规则，需要对控制台进行改造。我们提供了相应的接口进行适配。
+要通过 Sentinel 控制台配置集群流控规则，需要对控制台进行改造。我们提供了相应的接口进行适配。
 
 从 Sentinel 1.4.0 开始，我们抽取出了接口用于向远程配置中心推送规则以及拉取规则：
 
@@ -33,11 +33,11 @@ private DynamicRulePublisher<List<FlowRuleEntity>> rulePublisher;
 
 用户可以在 NacosConfigUtil 修改对应的 groupId 和 dataId postfix。用户可以在 `NacosConfig` 配置对应的 `Converter`，默认已提供 `FlowRuleEntity` 的 decoder 和 encoder。
 
-## 集群限流模式变更/配置
+## 集群流控 - 单台机器配置
 
 > 注：客户端必须引入集群限流相关依赖（比如需要使用集群限流，则需要引入集群限流 client 依赖；若需要作为嵌入式的集群限流服务端，则还需要引入集群限流 server 依赖），否则无法进行配置。
 
-我们可以在 集群限流 页面变更集群限流模式，并进行相应的配置。
+我们可以在 集群流控 页面变更集群限流模式，并进行相应的配置。
 
 集群限流 Client 配置：
 
@@ -46,3 +46,9 @@ private DynamicRulePublisher<List<FlowRuleEntity>> rulePublisher;
 集群限流 Server 配置：
 
 ![image](https://user-images.githubusercontent.com/9434884/49981535-481dfb80-ff93-11e8-87f0-79aaddcc2fb2.png)
+
+## 集群流控管理
+
+Sentinel 1.4.1 版本的控制台引入了应用维度的集群流控管理页面，可以方便地从应用维度分配 token server、查看相关状态。
+
+![image](https://user-images.githubusercontent.com/9434884/50597120-41730c00-0ee1-11e9-8e0b-ffcd4c802ac2.png)
