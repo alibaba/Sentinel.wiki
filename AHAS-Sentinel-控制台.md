@@ -34,7 +34,7 @@
 
 ## 3. 获取启动参数
 
-开通后您可以点击左侧侧边栏的 **流控降级**，进入 Sentinel 控制台应用总览页面。在页面右上角，单击添加应用，选择 [SDK 接入页签](https://help.aliyun.com/document_detail/90328.html#h2--sdk1)，到 **配置启动参数** 页签拿到需要的启动参数，类似于：
+开通后您可以点击左侧侧边栏的 **流控降级**，进入 Sentinel 控制台应用总览页面。在页面右上角，单击添加应用，选择 SDK 接入页签，到 **配置启动参数** 页签拿到需要的启动参数（详情请参考 [SDK 接入文档](https://help.aliyun.com/document_detail/90328.html#h2--sdk1)），类似于：
 
 ```bash
 -Dproject.name=AppName -Dahas.license=<License>
@@ -59,7 +59,7 @@
 
 ### 4.1 实时监控
 
-监控详情页面展现当前应用中的所有资源的实时监控数据，同时针对每个资源可以查看 30 分钟之内的历史数据。
+**监控详情页面**展现当前应用中的所有资源的实时监控数据，同时针对每个资源可以查看 30 分钟之内的历史数据。
 
 ![AHAS Sentinel Dashboard](https://user-images.githubusercontent.com/9434884/50573511-4d42cd80-0e10-11e9-9f4a-496bfe4b8fcf.png)
 
@@ -67,11 +67,31 @@
 
 ### 4.2 请求链路
 
+**请求链路页面**会展示某个应用在单台机器（实例）上的所有资源以及实时的调用数据。共有两种视图：
+
+- 平铺视图：不区分调用链路关系，平铺展示资源的运行情况。
+- 树状视图：根据资源的调用链路关系，展示树状结构。
+
+操作指南可以参考 [请求链路文档](https://help.aliyun.com/document_detail/97578.html#h2-u8BF7u6C42u94FEu8DEF3)。
+
+> 注： 只有当应用中的资源有访问量时，才会显示在请求链路页面。
+
+![image](https://aliware-images.oss-cn-hangzhou.aliyuncs.com/ahas/sc_request_links.png)
+
 ### 4.3 机器列表
+
+**机器列表页面**会展示您的某个应用接入 AHAS Sentinel 控制台的所有实例。当一段时间没有向 AHAS Sentinel 控制台发送心跳时，此实例会自动被标记为失联状态。
+
+![image](https://aliware-images.oss-cn-hangzhou.aliyuncs.com/ahas/page_instance_list.png)
 
 ### 4.4 规则管理
 
 AHAS Sentinel 控制台同时提供完善的动态规则管理以及推送的功能。您无需再配置动态规则源，只需引入 `ahas-sentinel-client` 依赖即可自动接入云上的配置中心，无需自己配置。
 
-规则管理包括几种规则的页面：流控规则、降级规则、系统保护规则。您可以在页面查看、管理规则：
+规则管理包括几种规则的页面：[流控规则](https://help.aliyun.com/document_detail/101077.html)、[降级规则](https://help.aliyun.com/document_detail/101078.html)、[系统保护规则](https://help.aliyun.com/document_detail/101079.html)。您可以在页面查看、管理规则：
 
+![image](https://user-images.githubusercontent.com/9434884/50578330-b871bb80-0e73-11e9-9557-829499bbcd40.png)
+
+同时您也可以新建/编辑规则，变更后的规则会自动推送到应用端：
+
+![image](https://user-images.githubusercontent.com/9434884/50578332-bc054280-0e73-11e9-8439-bd73c8f07b48.png)
