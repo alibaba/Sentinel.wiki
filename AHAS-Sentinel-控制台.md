@@ -48,6 +48,12 @@
 
 ![app-overview-ahas-sentinel](https://aliware-images.oss-cn-hangzhou.aliyuncs.com/ahas/pg_safeguarding.png)
 
+若没有在控制台上找到应用，请排查：
+
+- 确保选择了正确的 region（在本地运行或在非阿里云环境运行，要在左上角选择**公网**环境）
+- 确保引入了相应的依赖，并进行了正确的配置
+- 确保应用资源有访问量
+
 点击我们的应用卡片，我们就进入到了应用的监控详情页。AHAS Sentinel 控制台的布局和开源 Sentinel 控制台类似，共分为几大块：
 
 - 监控详情（实时监控）
