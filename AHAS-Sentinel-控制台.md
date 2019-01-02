@@ -8,6 +8,8 @@
 
 本文指引您通过简单几步快速从开源版本 Sentinel 控制台切换到 AHAS Sentinel 控制台。
 
+> 注意：若要使用阿里云 AHAS Sentinel 控制台，您需要有阿里云账号。
+
 ## 1. 引入 Sentinel 相关依赖
 
 如果您的应用使用了 Maven，则在 `pom.xml` 文件中加入以下依赖即可：
