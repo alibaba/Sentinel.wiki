@@ -16,13 +16,13 @@ Sentinel核心库目前已可用于生产环境，目前除了阿里以外，也
 
 | 推送模式| 说明| 优点|缺点|
 | :---: | :---- | :---- |:---- |
-|[原始情况](#原始情况)| API 将规则推送至客户端并直接更新到内存中，扩展写数据源（[`WritableDataSource`](https://github.com/alibaba/Sentinel/wiki/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%99%E6%89%A9%E5%B1%95)）|简单，无任何依赖|不保证一致性；规则保存在内存中，重启即消失。严重不建议用于生产环境|
+|[原始模式](#原始模式)| API 将规则推送至客户端并直接更新到内存中，扩展写数据源（[`WritableDataSource`](https://github.com/alibaba/Sentinel/wiki/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%99%E6%89%A9%E5%B1%95)）|简单，无任何依赖|不保证一致性；规则保存在内存中，重启即消失。严重不建议用于生产环境|
 |[Pull模式](#Pull模式)|扩展写数据源（[`WritableDataSource`](https://github.com/alibaba/Sentinel/wiki/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%99%E6%89%A9%E5%B1%95)）， 客户端主动向某个规则管理中心定期轮询拉取规则，这个规则中心可以是 RDBMS、文件 等|简单，无任何依赖；规则持久化|不保证一致性；实时性不保证，拉取过于频繁也可能会有性能问题。|
 |**[Push模式](#Push模式)**| 扩展读数据源（[`ReadableDataSource`](https://github.com/alibaba/Sentinel/wiki/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%99%E6%89%A9%E5%B1%95)），规则中心统一推送，客户端通过注册监听器的方式时刻监听变化，比如使用 Nacos、Zookeeper 等配置中心。这种方式有更好的实时性和一致性保证。**生产环境下一般采用 push 模式的数据源。**|规则持久化；一致性；快速|引入依赖|
 
-#### 原始情况
+#### 原始模式
 
-我们提供的Dashboard的推送规则方式是通过 API 将规则推送至客户端并直接更新到内存中：
+如果不做任何修改，Dashboard的推送规则方式是通过 API 将规则推送至客户端并直接更新到内存中：
 
 ![Original push rules from Sentinel Dashboard](https://cdn.nlark.com/lark/0/2018/png/47688/1536660296273-4f440bba-5b9e-4205-9402-fb6083b66912.png) 
 
@@ -63,7 +63,7 @@ public class FileDataSourceInit implements InitFunc {
 
 首先 Sentinel 控制台通过 API 将规则推送至客户端并更新到内存中，接着注册的写数据源会将新的规则保存到本地的文件中。使用 pull 模式的数据源时一般不需要对 Sentinel 控制台进行改造。
 
-这种实现方法**好处是简单，不引入新的依赖，坏处是无法保证监控数据的一致性**
+这种实现方法好处是简单，不引入新的依赖，坏处是无法保证监控数据的一致性
 
 #### Push模式
 
@@ -105,8 +105,7 @@ Sentinel core 会记录资源访问的秒级数据（若没有访问则不进行
 
 使用这个Demo,您需要申请阿里云的帐号（免费），下载一个JAR包。这个JAR包主要包含sentinel-core，第三方配置软件ACM以及阿里云控制台的认证功能，认证功能保证您的机器信息等只能被您自己看到，别人无法看到。如果您不想使用这个Demo,停止并删除这个JAR包即可。这个JAR包在运行的时候不会在您的机器上留下任何的记录。
 
-该Demo是采用了Push模式，通过第三方配置软件ACM,将规则推送到您的机器；并且通过sentinel-core提供的API,拉取Sentinel资源信息。
+请参考这个[链接](https://github.com/alibaba/Sentinel/wiki/AHAS-Sentinel-%E6%8E%A7%E5%88%B6%E5%8F%B0)来参考如何在生产环境中使用控制台.
 
-(https://github.com/alibaba/Sentinel/wiki/AHAS-Sentinel-%E6%8E%A7%E5%88%B6%E5%8F%B0)
 ## 其它
 [Awesome Sentinel](https://github.com/alibaba/sentinel-awesome) 里记录非常多的社区用户的一些扩展和解决方案，也欢迎大家将一些比较好的扩展实现添加进来。
