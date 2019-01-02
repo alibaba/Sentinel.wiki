@@ -163,7 +163,7 @@ A: 在生产环境中使用 Sentinel 控制台需要考虑下面的问题：
 - 规则推送支持应用维度，并且整合配置中心以便可以直接推送至远程配置中心
 - 权限控制
 
-详细指南请参考此 blog: [在生产环境中使用 Sentinel 控制台](https://github.com/alibaba/Sentinel/wiki/%E5%9C%A8%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83%E4%B8%AD%E4%BD%BF%E7%94%A8-Sentinel-%E6%8E%A7%E5%88%B6%E5%8F%B0)。
+详细指南请参考此 blog: [在生产环境中使用 Sentinel 控制台](https://github.com/alibaba/Sentinel/wiki/%E5%9C%A8%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83%E4%B8%AD%E4%BD%BF%E7%94%A8-Sentinel)。
 
 ---
 
