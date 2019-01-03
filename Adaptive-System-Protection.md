@@ -30,7 +30,7 @@ Note that the system rules will take effect only for **inbound traffic** (`Entry
 The request will be blocked under the condition:
 
 - Current system load (`load1`) exceeds the threshold (`highestSystemLoad`);
-- Current concurrent requests exceeds the capacity (`thread count > minRt * maxQps`)
+- Current concurrent requests exceeds the estimated capacity (`thread count > minRt * maxQps`)
 
 ### Global Metrics Protection
 
