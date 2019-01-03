@@ -17,11 +17,13 @@ There are several kinds of global protection item:
 - Global average response time
 - Global max thread count
 
-**Note that the system rules will take effect only for inbound traffic (`EntryType.IN`).
+Note that the system rules will take effect only for **inbound traffic** (`EntryType.IN`).
 
 ## Principle
 
 ### Load Protection
+
+> Note: load protection only takes effect in Linux/Unix-like OS.
 
 ![TCP BBR](https://camo.githubusercontent.com/5b1fd9b8d18c504f0c910c00b2b58876ab4eb452/687474703a2f2f617461322d696d672e636e2d68616e677a686f752e696d672d7075622e616c6979756e2d696e632e636f6d2f62313766326563396132346261376639373033643034626334343239633637342e6a7067)
 
