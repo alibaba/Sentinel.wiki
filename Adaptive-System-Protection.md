@@ -13,9 +13,11 @@ We've provided a demo for system adaptive protection: [SystemGuardDemo](https://
 There are several kinds of global protection item:
 
 - System load
-- Global QPS
+- Global inbound QPS
 - Global average response time
 - Global max thread count
+
+**Note that the system rules will take effect only for inbound traffic (`EntryType.IN`).
 
 ## Principle
 
@@ -30,4 +32,4 @@ The request will be blocked under the condition:
 
 ### Global Metrics Protection
 
-We have a global statistic node `ENTRY_NODE` which records global metrics (e.g. QPS, average RT and thread count).
+We have a global statistic node `ENTRY_NODE` which records global metrics (e.g. inbound QPS, average RT and thread count).
