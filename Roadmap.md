@@ -54,20 +54,20 @@ Roadmap 时间点：
   - 与 Envoy Rate Limiting Service 适配
   - 与 Istio 适配（Quota Management in Istio Mixer）
 
-## 监控标准化
+## Reactive 支持
 
 - Milestone: 1.5.0
+- Motivation: 响应式编程是 Java 社区未来的发展趋势。越来越多的人开始用 RxJava 1.x/2.x，Java 9 也将 Reactive Streams 的接口引入了 JDK，Spring 5.0 也引入了 Spring WebFlux / Project Reactor。可以说后续 reactive 是发展趋势。
+- 目标：支持 Reactive 的形式（包括指标统计的实现，限流、降级、负载等算子的实现）
+
+## 监控标准化
+
+- Milestone: 1.6.0
 - Motivation：目前 Sentinel 的监控统计指标提供方式还可以更丰富（比如 percentile, gauge, histogram 等 metrics 信息）。同时监控 API 比较简单，缺乏对外提供的标准。而监控信息的展示（可视化）也没有比较标准的和开源整合的方案。
 - 目标：
   - 指标统计标准化、完善，可以对外提供完善的 metrics 的功能
   - 监控 API 标准化，同时可以适配常用的开源方案（如 Prometheus）
   - 监控信息的可视化与开源方案适配（如 Grafana）
-
-## Reactive 支持
-
-- Milestone: 1.6.0
-- Motivation: 响应式编程是 Java 社区未来的发展趋势。越来越多的人开始用 RxJava 1.x/2.x，Java 9 也将 Reactive Streams 的接口引入了 JDK，Spring 5.0 也引入了 Spring WebFlux / Project Reactor。可以说后续 reactive 是发展趋势。
-- 目标：支持 Reactive 的形式（包括指标统计的实现，限流、降级、负载等算子的实现）
 
 ## 更多适配（生态）
 
