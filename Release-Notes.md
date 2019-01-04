@@ -1,3 +1,35 @@
+# 1.4.1
+
+This is a milestone version that provides enhancements for cluster flow control.
+
+## Features / Enhancements
+
+- **Improve Sentinel dashboard for cluster flow control management** ([#384](https://github.com/alibaba/Sentinel/pull/384))
+- Support multiple tokens per request entry ([#380](https://github.com/alibaba/Sentinel/pull/380))
+- Improve retry and stop control logic in cluster token client
+- Improve cluster state manager to modify cluster mode more flexible
+- Enhance config and log for cluster token client
+- Improve namespace register logic for embedded cluster token server mode
+- Add cluster embedded mode handling logic for parameter flow checker
+- Add basic monitoring command API for cluster token server
+- Upgrade nacos-client version and construct NacosDataSource by Properties ([#348](https://github.com/alibaba/Sentinel/pull/348), [@fangjian0423](https://github.com/fangjian0423))
+- Make the default statistic max RT value `TIME_DROP_VALVE` configurable ([#292](https://github.com/alibaba/Sentinel/pull/292), [@cdfive](https://github.com/cdfive))
+- Rearrange the constructor of LeapArray to match with interval and sampleCount property
+- Refinement for heartbeat logic in `sentinel-transport` related module
+- Polish cluster flow control demo to be more instructive
+- Add some unit test for `sentinel-transport-netty-http` module ([#321](https://github.com/alibaba/Sentinel/pull/321), [@cdfive](https://github.com/cdfive))
+
+## Bug fixes
+
+- Fix bug in search logic of metric files ([#331](https://github.com/alibaba/Sentinel/pull/331))
+- Fix wrong empty check in `FlowRuleApiPublisher` of Sentinel dashboard ([#353](https://github.com/alibaba/Sentinel/pull/353), [@foreveryang321](https://github.com/foreveryang321))
+
+Thanks for the contributors: [@allencloud](https://github.com/allencloud), [@canglang1973](https://github.com/canglang1973), [@cdfive](https://github.com/cdfive), [@fangjian0423](https://github.com/fangjian0423), [@foreveryang321](https://github.com/foreveryang321), [@jz0630](https://github.com/jz0630), [@YoungHu](https://github.com/YoungHu)
+
+# 1.3.1
+
+This is a bug-fix version based on 1.3.0-GA.
+
 # 1.4.0
 
 This is a significant milestone version that provides cluster flow control feature.
