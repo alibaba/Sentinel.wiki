@@ -9,7 +9,7 @@
 
 对于集群限流的场景，由于每个集群限流规则都需要唯一的 flowId，因此我们建议所有的规则配置都通过动态规则源进行管理，并在统一的地方生成集群限流规则。
 
-我们提供了新版的流控规则页面，可以针对应用维度推送规则，对于集群限流规则可以自动生成 flowId。用户只需实现 `DynamicRuleProvider` 和 `DynamicRulePublisher` 接口，即可实现应用维度推送。
+我们提供了新版的流控规则页面，可以针对应用维度推送规则，对于集群限流规则可以自动生成 flowId。用户只需实现 `DynamicRuleProvider` 和 `DynamicRulePublisher` 接口，即可实现应用维度推送（URL: `/v2/flow`）。
 
 > 注：应用维度推送流控规则页面的默认实现仅仅是对旧版 API 的兼容（批量推送有效的机器/拉取最近有效的机器的规则），对集群规则无效。生产环境下不推荐使用默认实现，建议对接动态规则源。
 
@@ -33,22 +33,14 @@ private DynamicRulePublisher<List<FlowRuleEntity>> rulePublisher;
 
 用户可以在 NacosConfigUtil 修改对应的 groupId 和 dataId postfix。用户可以在 `NacosConfig` 配置对应的 `Converter`，默认已提供 `FlowRuleEntity` 的 decoder 和 encoder。
 
-## 集群流控 - 单台机器配置
-
-> 注：客户端必须引入集群限流相关依赖（比如需要使用集群限流，则需要引入集群限流 client 依赖；若需要作为嵌入式的集群限流服务端，则还需要引入集群限流 server 依赖），否则无法进行配置。
-
-我们可以在 集群流控 页面变更集群限流模式，并进行相应的配置。
-
-集群限流 Client 配置：
-
-![image](https://user-images.githubusercontent.com/9434884/49981513-350b2b80-ff93-11e8-8e01-3b7e7a0fb14a.png)
-
-集群限流 Server 配置：
-
-![image](https://user-images.githubusercontent.com/9434884/49981535-481dfb80-ff93-11e8-87f0-79aaddcc2fb2.png)
+## Token Server 列表
 
 ## 集群流控管理
+
+> 注：客户端必须引入集群限流相关依赖（比如需要使用集群限流，则需要引入集群限流 client 依赖；若需要作为嵌入式的集群限流服务端，则还需要引入集群限流 server 依赖），否则无法进行配置。
 
 Sentinel 1.4.1 版本的控制台引入了应用维度的集群流控管理页面，可以方便地从应用维度分配 token server、查看相关状态。
 
 ![image](https://user-images.githubusercontent.com/9434884/50597120-41730c00-0ee1-11e9-8e0b-ffcd4c802ac2.png)
+
+## Token Client 列表
