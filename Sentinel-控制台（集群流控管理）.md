@@ -39,7 +39,7 @@ private DynamicRulePublisher<List<FlowRuleEntity>> rulePublisher;
 
 > 注：客户端必须引入集群限流相关依赖（比如需要使用集群限流，则需要引入集群限流 client 依赖；若需要作为嵌入式的集群限流服务端，则还需要引入集群限流 server 依赖），否则无法进行配置。
 
-Sentinel 1.4.1 版本的控制台引入了应用维度的集群流控管理页面，可以方便地从应用维度分配 token server、查看相关状态。
+Sentinel 1.4.1 版本的控制台引入了应用维度的集群流控管理页面，可以方便地从应用维度分配 token server、查看相关状态。我们可以在侧边栏点击“集群流控”，进入 Token Server 列表页面，可以查看当前应用下所有的 token server 列表及相关状态：
 
 ![image](https://user-images.githubusercontent.com/9434884/50681555-e529fc80-1046-11e9-99e4-6f1bc2ea3bb1.png)
 
@@ -48,3 +48,5 @@ Sentinel 1.4.1 版本的控制台引入了应用维度的集群流控管理页�
 ![image](https://user-images.githubusercontent.com/9434884/50681583-0985d900-1047-11e9-8e99-73e43ff78098.png)
 
 ## Token Client 列表
+
+![image](https://user-images.githubusercontent.com/9434884/50681769-a2b4ef80-1047-11e9-9139-34cf5c40b511.png)
