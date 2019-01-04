@@ -2,8 +2,6 @@
 
 This is a milestone version that provides enhancements for cluster flow control.
 
-## Features / Enhancements
-
 - **Improve Sentinel dashboard for cluster flow control management** ([#384](https://github.com/alibaba/Sentinel/pull/384))
 - Support multiple tokens per request entry ([#380](https://github.com/alibaba/Sentinel/pull/380))
 - Improve retry and stop control logic in cluster token client
@@ -18,9 +16,6 @@ This is a milestone version that provides enhancements for cluster flow control.
 - Refinement for heartbeat logic in `sentinel-transport` related module
 - Polish cluster flow control demo to be more instructive
 - Add some unit test for `sentinel-transport-netty-http` module ([#321](https://github.com/alibaba/Sentinel/pull/321), [@cdfive](https://github.com/cdfive))
-
-## Bug fixes
-
 - Fix bug in search logic of metric files ([#331](https://github.com/alibaba/Sentinel/pull/331))
 - Fix wrong empty check in `FlowRuleApiPublisher` of Sentinel dashboard ([#353](https://github.com/alibaba/Sentinel/pull/353), [@foreveryang321](https://github.com/foreveryang321))
 
