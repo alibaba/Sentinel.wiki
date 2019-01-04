@@ -41,6 +41,10 @@ private DynamicRulePublisher<List<FlowRuleEntity>> rulePublisher;
 
 Sentinel 1.4.1 版本的控制台引入了应用维度的集群流控管理页面，可以方便地从应用维度分配 token server、查看相关状态。
 
-![image](https://user-images.githubusercontent.com/9434884/50597120-41730c00-0ee1-11e9-8e0b-ffcd4c802ac2.png)
+![image](https://user-images.githubusercontent.com/9434884/50681555-e529fc80-1046-11e9-99e4-6f1bc2ea3bb1.png)
+
+我们可以点击右上角的“添加 Token Server”按钮来添加新的 token server 并分配 client：
+
+![image](https://user-images.githubusercontent.com/9434884/50681583-0985d900-1047-11e9-8e99-73e43ff78098.png)
 
 ## Token Client 列表
