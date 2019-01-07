@@ -142,9 +142,7 @@ DegradeRule rule = new DegradeRule("fooService")
 DegradeRuleManager.loadRules(Collections.singletonList(rule));
 ```
 
-If you are using Sentinel dashboard, you can also easily configure the circuit breaking rules in dashboard.
-
-
+If you are using [Sentinel dashboard](https://github.com/alibaba/Sentinel/wiki/Dashboard), you can also easily configure the circuit breaking rules in dashboard.
 
 In addition to the exception ratio mode, Sentinel also supports automatic circuit breaking based on average response time and minute exceptions.
 
