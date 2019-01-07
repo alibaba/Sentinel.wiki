@@ -150,6 +150,72 @@ In addition to the exception ratio mode, Sentinel also supports automatic circui
 
 ## Annotation Support
 
+Hystrix provides annotation support to encapsulate command and configure it. Here is an example of Hystrix annotation:
+
+```java
+// original method
+@HystrixCommand(fallbackMethod = "fallbackForGetUser")
+User getUserById(String id) {
+    throw new RuntimeException("getUserById command failed");
+}
+
+// fallback method
+User fallbackForGetUser(String id) {
+    return new User("admin");
+}
+```
+
+Hystrix rule configuration is bundled with command execution. We can configure rules for command in the `commandProperties` property of the `@HystrixCommand annotation`, such as:
+
+```java
+@HystrixCommand(commandProperties = {
+        @HystrixProperty(name = "circuitBreaker.errorThresholdPercentage", value = "50")
+    })
+public User getUserById(String id) {
+    return userResource.getUserById(id);
+}
+```
+
+Using Sentinel annotations is similar to Hystrix, as follows:
+
+- Add the annotation support dependency: `sentinel-annotation-aspectj` and register the aspect as a Spring bean (if you are using [Spring Cloud Alibaba](https://github.com/spring-cloud-incubator/spring-cloud-alibaba) then the bean will be injected automatically);
+- Add the `@SentinelResource` annotation to the method that needs flow control and circuit breaking. You can set `fallback` or `blockHandler` functions in the annotation;
+- Configure rules
+
+For the details, you can refer to [the annotation support document](https://github.com/alibaba/Sentinel/blob/master/sentinel-extension/sentinel-annotation-aspectj/README.md). An example for Sentinel annotation:
+
+```java
+// original method
+@SentinelResource(fallback = "fallbackForGetUser")
+User getUserById(String id) {
+    throw new RuntimeException("getUserById command failed");
+}
+
+// fallback method (only invoked when the original resource triggers circuit breaking); If we need to handle for flow control / system protection, we can set `blockHandler` method
+User fallbackForGetUser(String id) {
+    return new User("admin");
+}
+```
+
+Then configure the rules:
+
+- via API (e.g. `DegradeRuleManager.loadRules(rules)` method)
+
+```java
+DegradeRule rule = new DegradeRule("getUserById")
+    .setGrade(RuleConstant.DEGRADE_GRADE_EXCEPTION_RATIO) // exception ratio mode
+    .setCount(0.5) // ratio threshold (0.5 -> 50%)
+    .setTimeWindow(10); // sleep window (10s)
+// load the rules
+DegradeRuleManager.loadRules(Collections.singletonList(rule));
+```
+
+- via [Sentinel dashboard](https://github.com/alibaba/Sentinel/wiki/Dashboard)
+
 ## Integrations
 
+Sentinel has integration modules with Web Servlet, Dubbo, Spring Cloud and gRPC. Users can quickly use Sentinel by introducing adapter dependencies and do simple configuration. If you have been using Spring Cloud Netflix before, you may consider migrating to the [Spring Cloud Alibaba](https://github.com/spring-cloud-incubator/spring-cloud-alibaba).
+
 ## Dynamic Configuration
+
+
