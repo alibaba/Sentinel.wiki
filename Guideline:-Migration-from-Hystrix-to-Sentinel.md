@@ -218,4 +218,6 @@ Sentinel has integration modules with Web Servlet, Dubbo, Spring Cloud and gRPC.
 
 ## Dynamic Configuration
 
+Sentinel provides dynamic rule data-source support for dynamic rule management. The `ReadableDataSource` and `WritableDataSource` interfaces provided by Sentinel are easy to use.
 
+The Sentinel dynamic rule data-source provides extension module to integrate with popular configuration centers and remote storage. Currently, it supports many dynamic rule sources such as Nacos, ZooKeeper, Apollo, and Redis, which can cover many production scenarios.
