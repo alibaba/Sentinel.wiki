@@ -1,4 +1,4 @@
-[AHAS Sentinel 控制台](https://ahas.console.aliyun.com/#/SystemGuard) 是 Sentinel 控制台的阿里云上版本，提供企业级的控制台服务，包括：
+[AHAS Sentinel 控制台](https://ahas.console.aliyun.com/) 是 Sentinel 控制台的阿里云上版本，提供企业级的控制台服务，包括：
 
 - **可靠的实时监控和历史监控数据查询**，无需自行存储、拉取
 - **动态规则管理/推送，无需自行配置外部数据源**
@@ -18,7 +18,7 @@
 <dependency>
     <groupId>com.alibaba.csp</groupId>
     <artifactId>ahas-sentinel-client</artifactId>
-    <version>1.0.2</version>
+    <version>1.0.5</version>
 </dependency>
 ```
 
@@ -30,13 +30,13 @@
 
 ## 2. 开通 AHAS 限流降级
 
-引入依赖后，您需要到[阿里云控制台](https://ahas.console.aliyun.com/)开通 AHAS 功能。可以根据 [开通 AHAS 文档](https://help.aliyun.com/document_detail/90323.html) 和 [快速接入 AHAS 流控降级文档](https://help.aliyun.com/document_detail/90328.html#h2--sdk1) 里面的指引进行开通。
+引入依赖后，您需要到[阿里云控制台](https://ahas.console.aliyun.com/)开通 AHAS 功能。可以根据 [开通 AHAS 文档](https://help.aliyun.com/document_detail/90323.html) 和 [流控降级 Demo 快速入门](https://help.aliyun.com/document_detail/101410.html) 里面的指引进行开通。
 
-> 注意：若您的应用运行在阿里云北京、杭州或深圳 VPC 环境，可以在左上角选择对应的 Region。若运行在其它环境或本地，可以在左上角选择 **公网** 环境。
+> 注意：若您的应用运行在阿里云 Region 环境，可以在左上角选择对应的 Region。若运行在其它环境或本地，可以在左上角选择 **公网** 环境。
 
 ## 3. 获取启动参数
 
-开通后您可以点击左侧侧边栏的 **流控降级**，进入 Sentinel 控制台应用总览页面。在页面右上角，单击添加应用，选择 SDK 接入页签，到 **配置启动参数** 页签拿到需要的启动参数（详情请参考 [SDK 接入文档](https://help.aliyun.com/document_detail/90328.html#h2--sdk1)），类似于：
+开通后您可以点击左侧侧边栏的 **流控降级**，进入 Sentinel 控制台应用总览页面。在页面右上角，单击添加应用，选择 SDK 接入页签，到 **配置启动参数** 页签拿到需要的启动参数（详情请参考 [SDK 接入文档](https://help.aliyun.com/document_detail/101088.html)），类似于：
 
 ```bash
 -Dproject.name=AppName -Dahas.license=<License>
