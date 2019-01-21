@@ -33,7 +33,7 @@ private DynamicRulePublisher<List<FlowRuleEntity>> rulePublisher;
 
 用户可以在 NacosConfigUtil 修改对应的 groupId 和 dataId postfix。用户可以在 `NacosConfig` 配置对应的 `Converter`，默认已提供 `FlowRuleEntity` 的 decoder 和 encoder。
 
-## Token Server 列表
+**注意**：接入端也需要注册对应的动态规则源，参考 [集群流控规则配置文档](https://github.com/alibaba/Sentinel/wiki/%E9%9B%86%E7%BE%A4%E6%B5%81%E6%8E%A7#%E9%85%8D%E7%BD%AE%E6%96%B9%E5%BC%8F)。
 
 ## 集群流控管理
 
