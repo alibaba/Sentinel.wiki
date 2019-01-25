@@ -1,6 +1,6 @@
 [集群限流](https://github.com/alibaba/Sentinel/wiki/集群流控) 是保障服务稳定性的利器，然而使用 Sentinel 集群限流需要对动态数据源进行相关配置，增加了使用成本。为了大家更好地理解集群流控的使用，我们提供了云上版本的 Sentinel 集群限流控制台示例。只需要简单的几步即可快速接入 AHAS Sentinel 集群限流控制台，无需手动配置动态数据源。
 
-> 注：本示例中 Token Server 模式为嵌入模式。
+> 注：本示例位于云上环境，需要使用阿里云账号登录。
 
 ## 1. 引入依赖
 
@@ -20,7 +20,7 @@
 
 ## 2. 开通 AHAS，获取启动参数
 
-引入依赖后，我们需要到 [阿里云控制台](https://ahas.console.aliyun.com/) 开通 AHAS 功能。可以根据 [开通 AHAS 文档](https://help.aliyun.com/document_detail/90323.html) 和 [流控降级 Demo 快速入门](https://help.aliyun.com/document_detail/101410.html) 里面的指引进行开通。注意若应用运行在非阿里云 ECS 环境或本地，需要在左上角选择切换 **公网** 环境。
+引入依赖后，我们需要到 [阿里云控制台](https://ahas.console.aliyun.com/) 开通 AHAS 功能（不收费）。可以根据 [开通 AHAS 文档](https://help.aliyun.com/document_detail/90323.html) 和 [流控降级 Demo 快速入门](https://help.aliyun.com/document_detail/101410.html) 里面的指引进行开通。注意若应用运行在非阿里云 ECS 环境或本地，需要在左上角选择切换 **公网** 环境。
 
 开通后我们可以点击左侧侧边栏的 **流控降级**，进入 Sentinel 控制台应用总览页面。在页面右上角，单击 **应用接入**，选择 Java SDK 接入页签，到 **配置启动参数** 页签拿到需要的启动参数（详情请参考 [SDK 接入文档](https://help.aliyun.com/document_detail/101088.html)），类似于：
 
@@ -41,6 +41,8 @@
 ![image](https://user-images.githubusercontent.com/9434884/51729893-732a5d80-20b0-11e9-8cf1-d93d0ee14beb.png)
 
 ## 4. 分配 Token Server
+
+> 注：本示例中 Token Server 模式为嵌入模式。
 
 我们需要通过特定的 URL 来进入 AHAS 集群流控 Demo 页面（其中 appName 为我们的应用名）：
 
