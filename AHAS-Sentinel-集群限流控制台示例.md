@@ -20,7 +20,7 @@
 
 ## 2. 开通 AHAS，获取启动参数
 
-引入依赖后，我们需要到 [阿里云控制台](https://ahas.console.aliyun.com/) 开通 AHAS 功能。可以根据 [开通 AHAS 文档](https://help.aliyun.com/document_detail/90323.html) 和 [流控降级 Demo 快速入门](https://help.aliyun.com/document_detail/101410.html) 里面的指引进行开通。注意若应用运行在其它环境或本地，需要在左上角选择切换 **公网** 环境。
+引入依赖后，我们需要到 [阿里云控制台](https://ahas.console.aliyun.com/) 开通 AHAS 功能。可以根据 [开通 AHAS 文档](https://help.aliyun.com/document_detail/90323.html) 和 [流控降级 Demo 快速入门](https://help.aliyun.com/document_detail/101410.html) 里面的指引进行开通。注意若应用运行在非阿里云 ECS 环境或本地，需要在左上角选择切换 **公网** 环境。
 
 开通后我们可以点击左侧侧边栏的 **流控降级**，进入 Sentinel 控制台应用总览页面。在页面右上角，单击 **应用接入**，选择 Java SDK 接入页签，到 **配置启动参数** 页签拿到需要的启动参数（详情请参考 [SDK 接入文档](https://help.aliyun.com/document_detail/101088.html)），类似于：
 
@@ -29,6 +29,8 @@
 ```
 
 其中 `project.name` 代表应用名（会显示在控制台），`ahas.license` 代表自己的授权 license。
+
+> 注意：若应用运行在非阿里云 ECS 环境或本地，需要在左上角切换到 **公网** 环境。
 
 详细接入步骤可以参考 [AHAS Sentinel 控制台文档](https://github.com/alibaba/Sentinel/wiki/AHAS-Sentinel-%E6%8E%A7%E5%88%B6%E5%8F%B0)。
 
