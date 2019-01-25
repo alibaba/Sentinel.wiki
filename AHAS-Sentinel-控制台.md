@@ -32,7 +32,7 @@
 
 引入依赖后，您需要到[阿里云控制台](https://ahas.console.aliyun.com/)开通 AHAS 功能。可以根据 [开通 AHAS 文档](https://help.aliyun.com/document_detail/90323.html) 和 [流控降级 Demo 快速入门](https://help.aliyun.com/document_detail/101410.html) 里面的指引进行开通。
 
-> 注意：若您的应用运行在阿里云 Region 环境，可以在左上角选择对应的 Region。若运行在其它环境或本地，可以在左上角选择 **公网** 环境。
+> 注意：若您的应用运行在阿里云 ECS 环境，可以在左上角选择对应的 Region。若运行在其它环境或本地，可以在左上角选择 **公网** 环境。
 
 ## 3. 获取启动参数
 
