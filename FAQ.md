@@ -194,14 +194,13 @@ A: Sentinel Dashboard 是一个单独启动的控制台，应用若想上报监�
 
 常用排查问题列表：
 
-* 确认 Dashboard 正常工作
-* 若是 Spring Boot / Dubbo 等应用，请务必检查**是否引入了整合依赖并进行了相应配置**
-* 检查客户端的启动参数配置是否正确
-* 通过日志排查客户端发送心跳包是否正常，是否正常上报给 Dashboard
-* 确保 fastjson 的版本和 Sentinel 的依赖版本保持一致
-* 通过 `curl IP:port/getRules?type=flow` 等命令查看结果，查看规则是否推送成功
-* 发送到客户端的规则格式是否正确，例如确认一下降级规则的表单是否填写完整
-* 某些不能访问互联网的坏境比如堡垒机可能导致前端文件无法下载也可能导致图出不来，可以浏览器调试查看到
+- 确认 Dashboard 已经正常启动并可以正常访问
+- 若是 Spring Boot / Dubbo 等应用，请务必检查**是否引入了整合依赖并进行了相应配置**
+- **检查接入端的启动参数配置是否正确（如控制台地址是否配置正确）**
+- 通过 `~/logs/csp/sentinel-record.log` 日志排查客户端发送心跳包是否正常，是否正常上报给 Dashboard
+- 确保 fastjson 的版本和 Sentinel 的依赖版本保持一致
+- 通过 `curl IP:port/getRules?type=flow` 等命令查看结果，查看规则是否推送成功
+- 发送到客户端的规则格式是否正确，例如确认一下降级规则的表单是否填写完整
 
 ---
 
@@ -213,7 +212,7 @@ A: 请确保 Sentinel 控制台所在的机器时间与自己应用的机器时�
 
 **Q: 客户端成功接入控制台后，控制台配置规则准确无误，但是客户端收不到规则或者报错？比如配置的规则 resourceName 正确但却报 resourceName 为空的错误？**
 
-A: 排查客户端是否使用了低版本的 fastjson，建议使用和 Sentinel 相关组件一致版本的 fastjson。
+A: 排查客户端是否使用了低版本的 fastjson，低版本的 fastjson 可能会有此问题，建议使用和 Sentinel 相关组件一致版本的 fastjson。
 
 ---
 
