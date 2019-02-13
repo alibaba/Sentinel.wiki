@@ -122,6 +122,10 @@ A: 对于 Sentinel Web Servlet Filter，可以借助 `UrlCleaner` 处理对应�
 
 A: 请参考以下步骤排查：
 
+- 请确保接入端引入了 Sentinel 集群流控相关的依赖；
+- 检查 `~/logs/csp/sentinel-record.log` 查看 Token Server / Client 是否加载成功，是否成功启动；客户端规则和集群规则是否都接收成功；
+- 在 Token Client 端检查 `~/logs/csp/sentinel-cluster-client.log` 日志，看一下是否是 Token Server 未启动或者规则未接收到的问题；
+
 ---
 
 Q: 通过 Sentinel 控制台或 API 来分配管理 Token Server 时，返回错误：token client/server mode not available: no SPI found
@@ -132,6 +136,21 @@ A: 请确保接入端引入了 Sentinel 集群流控相关的依赖（嵌入模�
 - Token Server: `sentinel-cluster-server-default`
 
 更多信息可参见 [集群流控文档](https://github.com/alibaba/Sentinel/wiki/%E9%9B%86%E7%BE%A4%E6%B5%81%E6%8E%A7#%E6%A8%A1%E5%9D%97%E7%BB%93%E6%9E%84)。
+
+---
+
+Q: 集群流控规则中“单机均摊”阈值模式是什么意思？
+
+A: 单机均摊模式下配置的阈值等同于单机能够承受的平均限额。Token Server 会根据客户端对应的 namespace（默认为 `project.name` 定义的应用名）下的连接数来计算总的阈值（比如独立模式下有 3 个 client 连接到了 token server，然后配的单机均摊阈值为 10，则计算出的集群总量就为 30）。**单机均摊阈值仅用于计算总体阈值，不是说每台机器一定要控制在均摊阈值上**。配置方式：若希望某个资源限制集群总量为 Q，服务实例为 N，则可以配置单机均摊阈值为 `Q / N`。
+
+---
+
+Q: 集群流控 Token Server 中的 namespace set 有什么用处？
+
+A: namespace set 即 Token Server 服务的作用域（命名空间集合），用于指定该 Token Server 可以为哪些应用提供集群流控服务，一般设置为接入端应用名的集合。Token Client 在连接到 token server 后会上报自己的命名空间（默认为 `project.name` 配置的应用名），token server 会根据上报的命名空间名称统计连接数。
+
+- 嵌入模式下一般仅服务自身，默认嵌入模式的 namespace set 为该应用本身
+- 所有 Token Server 都自带一个默认的命名空间 `default`，一般情况下不会用到
 
 ## Sentinel Transport/Dashboard 相关
 
