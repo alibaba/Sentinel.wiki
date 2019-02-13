@@ -1,3 +1,40 @@
+# 1.4.2
+
+## Features / Enhancements
+
+- Add Zuul 1.x adapter module for Sentinel ([#188](https://github.com/alibaba/Sentinel/pull/188), [@tigerMoon](https://github.com/tigerMoon))
+- Add catch throwable logic in ClusterStateManager to detect fatal error when loading SPI
+- Add back thread count metric type support for parameter flow control
+- Carry the triggered rule in subclasses of BlockException ([#469](https://github.com/alibaba/Sentinel/pull/469))
+- Support tracing exception count for specific entry or context in `Tracer`
+- Add volatile in double-checked locking field in ClusterBuilderSlot ([@mjaow](https://github.com/mjaow))
+- Improve ClusterServerConfigManager in `sentinel-cluster-server-default` and add basic test cases
+- Remove slf4j dependency in `sentinel-annotation-aspectj` module
+- Improve and fix bugs for ConnectionManager and add test cases
+- Update Nacos SDK version to 0.8 in Nacos data-source extension module and update Nacos namespace demo ([#474](https://github.com/alibaba/Sentinel/pull/474), [@yanlinly](https://github.com/yanlinly))
+- HashMap init optimize when adding new ClusterNode to cluster node map ([#465](https://github.com/alibaba/Sentinel/pull/465), [@luoxn28](https://github.com/luoxn28))
+- Make build faster by reducing fixed waiting time in tests ([#449](https://github.com/alibaba/Sentinel/pull/449), [@aalmiray](https://github.com/aalmiray))
+- Add some unit test for StatisticNode, ClusterNode and DefaultNodeBuilder class ([#423](https://github.com/alibaba/Sentinel/pull/423), [@cdfive](https://github.com/cdfive))
+- Update dependency version of fastjson and jacoco-maven-plugin
+
+## Bug fixes
+
+- Fix negative waitTime bug in RateLimiterController (fixes [#420](https://github.com/alibaba/Sentinel/issues/420))
+- Fix zero-count divide overflow bug in RateLimiterController ([#461](https://github.com/alibaba/Sentinel/pull/461), [@mjaow](https://github.com/mjaow))
+- Fix error value type and rename variable in EntranceNode class ([#457](https://github.com/alibaba/Sentinel/pull/457), [@mjaow](https://github.com/mjaow))
+- Fix NPE bug when creating connection group in ConnectionManager of token server ([#467](https://github.com/alibaba/Sentinel/pull/467))
+
+## Dashboard
+
+- Rename dashboard package name from `com.taobao.*` to `com.alibaba.*` ([#435](https://github.com/alibaba/Sentinel/pull/435))
+- Make fallbackToLocalWhenFail of cluster rule configurable in Sentinel dashboard ([#370](https://github.com/alibaba/Sentinel/pull/370), [@cdfive](https://github.com/cdfive))
+- Fix data model problem in edit dialog of Sentinel dashboard ([#370](https://github.com/alibaba/Sentinel/pull/370), [@cdfive](https://github.com/cdfive))
+- Add healthyMachineCount and totalCount information in sidebar of Sentinel dashboard ([#376](https://github.com/alibaba/Sentinel/pull/376), [@jz0630](https://github.com/jz0630))
+- Change text of p_qps and b_qps to be more intuitive in monitoring page ([#398](https://github.com/alibaba/Sentinel/pull/398), [@Arlmls](https://github.com/Arlmls))
+- When clicking the first-level menu of sidebar, don't jump to the home page ([#422](https://github.com/alibaba/Sentinel/pull/422), [@cdfive](https://github.com/cdfive))
+
+Thanks for the contributors: [@aalmiray](https://github.com/aalmiray), [@all4you](https://github.com/all4you), [@Arlmls](https://github.com/Arlmls), [@cdfive](https://github.com/cdfive), [@jz0630](https://github.com/jz0630), [@kangyl](https://github.com/kangyl), [@kexianjun](https://github.com/kexianjun), [@Leishunyu](https://github.com/Leishunyu), [@luoxn28](https://github.com/luoxn28), [@mjaow](https://github.com/mjaow), [@pig4cloud](https://github.com/pig4cloud), [@tigerMoon](https://github.com/tigerMoon), [@wangjunwei87](https://github.com/wangjunwei87), [@yanlinly](https://github.com/yanlinly)
+
 # 1.4.1
 
 This is a milestone version that provides enhancements for cluster flow control.
