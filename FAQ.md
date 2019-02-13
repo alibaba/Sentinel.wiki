@@ -2,25 +2,27 @@
 
 感谢以下热心贡献者参与整理：**宸明，谢佶含**
 
-# 目录
+## 目录
 
 - [常见问题](#常见问题)
 - [配置相关](#配置相关)
 - [Sentinel 核心功能相关](#sentinel-核心功能相关)
+- [Sentinel 集群限流相关](#sentinel-集群限流相关)
 - [Sentinel Transport / Dashboard 相关](#sentinel-transportdashboard-相关)
 - [规则存储与 DataSource 相关](#规则存储与动态规则数据源datasource)
 - [其它](#其它)
 
-# 常见问题
+## 常见问题
 
 - [应用如何接入 Sentinel Dashboard？为何我的应用没有出现，或者没有监控数据？](#q-sentinel-控制台没有显示我的应用或者没有监控展示如何排查)
 - [在控制台配置的规则存在哪里？为什么应用重启规则就消失了？客户端处配置了动态规则源，但是在 Dashboard 进行推送的时候却没有写到规则源中？](#q-在控制台配置的规则存在哪里为什么应用重启规则就消失了)
 - [怎么针对特定调用端限流？比如我想针对某个 IP 或者来源应用进行限流？规则里面 limitApp（流控应用）的作用？为何不生效？](#q-怎么针对特定调用端限流比如我想针对某个-ip-或者来源应用进行限流规则里面-limitapp流控应用的作用)
+- [集群限流配置后没有生效？](#q-集群限流没有生效)
 - [想要在生产环境中使用 Sentinel 控制台，还需要进行哪些改造？](#q-想要在生产环境中使用-sentinel-控制台还需要进行哪些改造)
 - [Sentinel 与 Hystrix 的对比](https://github.com/alibaba/Sentinel/wiki/Sentinel-%E4%B8%8E-Hystrix-%E7%9A%84%E5%AF%B9%E6%AF%94)
 - [Guideline: 从 Hystrix 迁移到 Sentinel](https://github.com/alibaba/Sentinel/wiki/Guideline:-%E4%BB%8E-Hystrix-%E8%BF%81%E7%A7%BB%E5%88%B0-Sentinel)
 
-# 配置相关
+## 配置相关
 
 Q: 配置参数如何指定？
 
@@ -32,11 +34,11 @@ Q: 可否自定义 properties 文件的位置或日志文件的位置？
 
 A: 1.3.0 版本开始支持配置日志文件的目录，可以参考 [启动项配置文档](https://github.com/alibaba/Sentinel/wiki/%E5%90%AF%E5%8A%A8%E9%85%8D%E7%BD%AE%E9%A1%B9)；若希望自定义 properties 文件的位置或使用其它的加载方式，可以结合 Spring Cloud Alibaba Sentinel 使用。
 
-# Sentinel 核心功能相关
+## Sentinel 核心功能相关
 
 Q: Sentinel 可否用于生产环境？
 
-A: 当然！Sentinel 可用于生产环境，但若要在生产环境中使用 Sentinel 控制台则还需要进行一些改造。
+A: 当然可以！Sentinel 可用于生产环境，但若要在生产环境中使用 Sentinel 控制台则还需要进行一些改造。
 
 ---
 
@@ -114,7 +116,24 @@ Q: Web 端的资源目前都是根据某个特定的 URL 限流，可不可以�
 
 A: 对于 Sentinel Web Servlet Filter，可以借助 `UrlCleaner` 处理对应的 URL（如提取前缀的操作），这样对应的资源都会归到处理后的资源（如 `/foo/1` 和 `/foo/2` 都归到 `/foo/*` 资源里面）。`UrlCleaner` 实现 URL 前缀匹配只是个 trick，它会把对应的资源也给归一掉，直接在资源名粒度上实现模式匹配还是有很多顾虑的问题的。
 
-# Sentinel Transport/Dashboard 相关
+## Sentinel 集群限流相关
+
+#### Q: 集群限流没有生效？
+
+A: 请参考以下步骤排查：
+
+---
+
+Q: 通过 Sentinel 控制台或 API 来分配管理 Token Server 时，返回错误：token client/server mode not available: no SPI found
+
+A: 请确保接入端引入了 Sentinel 集群流控相关的依赖（嵌入模式两者都需要）：
+
+- Token Client: `sentinel-cluster-client-default`
+- Token Server: `sentinel-cluster-server-default`
+
+更多信息可参见 [集群流控文档](https://github.com/alibaba/Sentinel/wiki/%E9%9B%86%E7%BE%A4%E6%B5%81%E6%8E%A7#%E6%A8%A1%E5%9D%97%E7%BB%93%E6%9E%84)。
+
+## Sentinel Transport/Dashboard 相关
 
 Q：Sentinel Transport 同一台机器起相同的端口不报错？如果几个应用都没配 `csp.sentinel.api.port` 会出错吗？
 
@@ -252,7 +271,7 @@ A: 因为 Sentinel 控制台仅作为示范，其监控聚合能力非常有限�
 
 A: 对应规则中的 `limitApp`，即请求来源，通过入口处 `ContextUtil.enter(contextName, origin)` 中的 `origin` 传入。参见上面的“按调用方进行限流”。
 
-# 规则存储与动态规则数据源（DataSource）
+## 规则存储与动态规则数据源（DataSource）
 
 Q: 动态规则数据源分为哪几种？各自的使用场景？
 
@@ -277,7 +296,7 @@ A: push 模式的数据源（如配置中心）都是**只读**的。对于配�
 
 对于 pull 模式的数据源（如本地文件），则可以向 transport-common 模块的 `WritableDataSourceRegistry` 注册写入数据源，在推送规则时会一并推送至本地数据源中。
 
-# 其它
+## 其它
 
 Q: 编译打包的时候 Maven 报错？
 
