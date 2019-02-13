@@ -6,11 +6,10 @@ Roadmap 时间点：
 | -------- | -------- | -------- |
 | ✅0.2.0     | **2018.9** | 异步调用支持、热点参数限流、黑白名单功能 |
 | ✅1.4.0     | **2018.12** | 集群限流（基础版） |
-| 1.5.0     | **2019.1 - 2019.2** | Reactive 支持（RxJava / Spring Reactor） |
-| 1.6.0     | **2019.2** | 指标/监控 API 标准化，适配 Prometheus 等  |
-| 1.7.0     | **2019.2 - 2019.3** | 集群流控多语言 / Service Mesh 初步支持 |
-| 1.？     | **？** | 多语言 / GO, PHP,C++|
-| 2.0.0     | **2019.4** | 云原生支持，更丰富的自适应限流策略 |
+| 1.5.0     | **2019.3** | Reactive 支持（RxJava / Spring Reactor） |
+| 1.6.0     | **2019.4** | 指标/监控 API 标准化，适配 Prometheus 等  |
+| 1.7.0     | **2019.4 - 2019.5** | 集群流控多语言 (C++, Golang) / Service Mesh 初步支持 |
+| 2.0.0     | **2019.6** | 云原生支持，更丰富的自适应限流策略 |
 
 详细 Roadmap:
 
@@ -54,6 +53,7 @@ Roadmap 时间点：
   - ✅Sentinel 集群限流默认实现
   - 与 Envoy Rate Limiting Service 适配
   - 与 Istio 适配（Quota Management in Istio Mixer）
+  - 集群限流客户端多语言支持（C++ / Golang 等）
 
 ## Reactive 支持
 
