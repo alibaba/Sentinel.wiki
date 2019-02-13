@@ -125,6 +125,7 @@ A: 请参考以下步骤排查：
 - 请确保接入端引入了 Sentinel 集群流控相关的依赖；
 - 检查 `~/logs/csp/sentinel-record.log` 查看 Token Server / Client 是否加载成功，是否成功启动；客户端规则和集群规则是否都接收成功；
 - 在 Token Client 端检查 `~/logs/csp/sentinel-cluster-client.log` 日志，看一下是否是 Token Server 未启动或者规则未接收到的问题；
+- 若从开源 Sentinel 控制台推送集群规则，请务必确保按照 [Sentinel 集群流控控制台文档](https://github.com/alibaba/Sentinel/wiki/Sentinel-%E6%8E%A7%E5%88%B6%E5%8F%B0%EF%BC%88%E9%9B%86%E7%BE%A4%E6%B5%81%E6%8E%A7%E7%AE%A1%E7%90%86%EF%BC%89) 进行了相应改造，并且接入端按照 [集群规则配置文档](https://github.com/alibaba/Sentinel/wiki/%E9%9B%86%E7%BE%A4%E6%B5%81%E6%8E%A7#%E9%9B%86%E7%BE%A4%E8%A7%84%E5%88%99%E9%85%8D%E7%BD%AE%E6%96%B9%E5%BC%8F) 配置了相关动态规则源；
 
 ---
 
