@@ -23,6 +23,8 @@
 - Fix zero-count divide overflow bug in RateLimiterController ([#461](https://github.com/alibaba/Sentinel/pull/461), [@mjaow](https://github.com/mjaow))
 - Fix error value type and rename variable in EntranceNode class ([#457](https://github.com/alibaba/Sentinel/pull/457), [@mjaow](https://github.com/mjaow))
 - Fix NPE bug when creating connection group in ConnectionManager of token server ([#467](https://github.com/alibaba/Sentinel/pull/467))
+- Fix NPE bug when adding event count concurrently for different parameter values in ParamMapBucket ([#494](https://github.com/alibaba/Sentinel/pull/494))
+- Fix bug of calculating param size and amount in ParamFlowRequestDataWriter of Sentinel cluster ([#495](https://github.com/alibaba/Sentinel/pull/495))
 
 ## Dashboard
 
