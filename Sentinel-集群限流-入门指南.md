@@ -55,7 +55,7 @@ Sentinel 提供 API 来对 client / server 进行配置以及指定模式，但�
 [{"clientSet":["112.12.88.66@8729","112.12.88.67@8727"],"ip":"112.12.88.68","machineId":"112.12.88.68@8728","port":11111}]
 ```
 
-![assign-topology](https://intranetproxy.alipay.com/skylark/lark/0/2019/png/47688/1546951949653-a436817a-e626-4308-b734-7892597f2eca.png) 
+![image](https://user-images.githubusercontent.com/9434884/53382092-fdb2f500-39ad-11e9-89ed-f9c2c21e8086.png)
 
 然后像 Token Client / Token Server 通信配置、集群流控模式等配置源都可以监听这个分配映射表对应的数据源，来解析自己的身份和相关通信配置。当分配映射表变更时每台机器对应的身份和配置也会实时变更，实时生效。Sentinel 1.4.1 改进了 Sentinel 控制台集群流控的管理页面，可以直接以应用维度来分配 Token Server。可以参考本文后面的指引来使用。
 
@@ -77,12 +77,12 @@ Sentinel 提供 API 来对 client / server 进行配置以及指定模式，但�
 <dependency>
     <groupId>com.alibaba.csp</groupId>
     <artifactId>sentinel-cluster-client-default</artifactId>
-    <version>1.4.1</version>
+    <version>1.4.2</version>
 </dependency>
 <dependency>
     <groupId>com.alibaba.csp</groupId>
     <artifactId>sentinel-cluster-server-default</artifactId>
-    <version>1.4.1</version>
+    <version>1.4.2</version>
 </dependency>
 ```
 
@@ -90,7 +90,7 @@ Sentinel 提供 API 来对 client / server 进行配置以及指定模式，但�
 
 要想使用集群流控功能，我们需要在应用端配置动态规则源，并通过 Sentinel 控制台实时进行推送。流程如下所示：
 
-![Remote push rules to config center](https://cdn.nlark.com/lark/0/2018/png/47688/1536660393347-c5bc2ad6-0d00-4871-8b9b-388f437611ef.png) 
+![Remote push rules to config center](https://user-images.githubusercontent.com/9434884/53381986-a0b73f00-39ad-11e9-90cf-b49158ae4b6f.png)
 
 以流控规则为例，假设我们使用 ZooKeeper 作为配置中心，则可以向客户端 `FlowRuleManager` 注册 ZooKeeper 动态规则源：
 
@@ -131,26 +131,25 @@ Sentinel 控制台提供应用维度推送的页面（`/v2/flow`）。在上述�
 
 当上面的步骤都完成后，我们就可以在 Sentinel 控制台的“集群流控” Token Server 列表页面管理分配 token server 了。假设我们启动了三个应用实例，我们选择一个实例为 token server，其它两个为 token client：
 
-![token server assignment](https://intranetproxy.alipay.com/skylark/lark/0/2019/png/47688/1546419944338-e6a3893c-f769-4964-a9f2-b2fa8125b609.png) 
+![image](https://user-images.githubusercontent.com/9434884/53382122-1d4a1d80-39ae-11e9-8637-1a90f200f1b0.png)
 
 页面上机器的显示方式为 `ip@commandPort`，其中 `commandPort` 为应用端暴露给 Sentinel 控制台的端口。选择好以后，点击 保存 按钮，刷新页面即可以看到 token server 分配成功：
 
-![image](https://intranetproxy.alipay.com/skylark/lark/0/2019/png/47688/1546420042705-262b263b-ea1d-45d6-a4ca-9ba7709012f2.png) 
+![image](https://user-images.githubusercontent.com/9434884/53382130-2a670c80-39ae-11e9-9f28-f2cfd308c65b.png)
 
 并且我们可以在页面查看 token server 的连接情况：
 
-![image](https://intranetproxy.alipay.com/skylark/lark/0/2019/png/47688/1546420083233-6b14de39-23d7-4e05-a48a-929e398fcf29.png) 
+![image](https://user-images.githubusercontent.com/9434884/53382150-39e65580-39ae-11e9-9bf3-46360794ef5e.png)
 
 （5）配置规则，观察效果
 
 接下来我们配置一条集群限流规则，限制 `com.alibaba.csp.sentinel.demo.cluster.app.service.DemoService:sayHello(java.lang.String)` 资源的集群总 QPS 为 10，选中“是否集群”选项，阈值模式选择**总体阈值**：
 
-![set-cluster-rules](https://intranetproxy.alipay.com/skylark/lark/0/2019/png/47688/1546420272641-831d995d-fabc-436a-b94d-4e3dbe113cba.png) 
+![image](https://user-images.githubusercontent.com/9434884/53382174-4ff41600-39ae-11e9-840d-4898a0b10c59.png)
 
 模拟流量同时请求这三台机器，过一段时间后观察效果。可以在监控页面看到对应资源的集群维度的总 QPS 稳定在 10：
 
-![monitoring-10qps](https://intranetproxy.alipay.com/skylark/lark/0/2019/png/47688/1546421375797-a9e05569-64e9-486b-84a0-38aa0c5162d7.png) 
-
+![monitoring-10qps](https://user-images.githubusercontent.com/9434884/53382178-52ef0680-39ae-11e9-8de3-b7254e55cb03.png)
 ## 总结
 
 集群流控能够精确地控制整个集群的 QPS，结合单机限流兜底，可以更好地发挥流量控制的效果。还有更多的场景等待大家发掘，比如：
