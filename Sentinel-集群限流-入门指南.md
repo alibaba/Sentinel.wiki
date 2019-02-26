@@ -44,7 +44,7 @@ Sentinel 提供 API 来对 client / server 进行配置以及指定模式，但�
 
 集群规则配置需要借助动态规则源。以集群流控规则为例，对于客户端，我们可以用之前的方式向 `FlowRuleManager` 注册动态规则源。而对于 Token Server，我们需要向集群规则管理器 `ClusterFlowRuleManager` 注册规则源。我们推荐的方式是在应用端注册动态规则源，然后在 Sentinel 控制台直接推送规则到配置中心，即 push 模式：
 
-![Remote push rules to config center](https://camo.githubusercontent.com/e612b90a4c7065edd8ee2890e1a0da135017b713/68747470733a2f2f63646e2e6e6c61726b2e636f6d2f6c61726b2f302f323031382f706e672f34373638382f313533363636303339333334372d63356263326164362d306430302d343837312d386239622d3338386634333736313165662e706e67) 
+![Remote push rules to config center](https://user-images.githubusercontent.com/9434884/53381986-a0b73f00-39ad-11e9-90cf-b49158ae4b6f.png)
 
 ### Token Server / Client 的分配
 
