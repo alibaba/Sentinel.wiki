@@ -6,7 +6,7 @@ Roadmap 时间点：
 | -------- | -------- | -------- |
 | ✅0.2.0     | **2018.9** | 异步调用支持、热点参数限流、黑白名单功能 |
 | ✅1.4.0     | **2018.12** | 集群限流（基础版） |
-| 1.5.0     | **2019.3** | Reactive 支持（RxJava / Spring Reactor） |
+| ✅1.5.0     | **2019.3** | Reactive 支持（RxJava / Spring Reactor） |
 | 1.6.0     | **2019.4** | 指标/监控 API 标准化，适配 Prometheus 等  |
 | 1.7.0     | **2019.4 - 2019.5** | 集群流控多语言 (C++, Golang) / Service Mesh 初步支持 |
 | 2.0.0     | **2019.6** | 云原生支持，更丰富的自适应限流策略 |
@@ -58,8 +58,8 @@ Roadmap 时间点：
 ## Reactive 支持
 
 - Milestone: 1.5.0
-- Motivation: 响应式编程是 Java 社区未来的发展趋势。越来越多的人开始用 RxJava 1.x/2.x，Java 9 也将 Reactive Streams 的接口引入了 JDK，Spring 5.0 也引入了 Spring WebFlux / Project Reactor。可以说后续 reactive 是发展趋势。
-- 目标：支持 Reactive 的形式（包括指标统计的实现，限流、降级、负载等算子的实现）
+- Motivation: 响应式编程是 Java 社区未来的发展趋势。越来越多的人开始用 RxJava 和 Reactor，Java 9 也将 Reactive Streams 的接口引入了 JDK，Spring 5.0 也引入了 Spring WebFlux / Project Reactor。可以说后续 reactive 是发展趋势。
+- 目标：支持 Reactive 适配，包括 Reactor、RxJava 2.x 等，并适配各种 reactive 库和框架。
 
 ## 监控标准化
 
