@@ -2,7 +2,7 @@
 
 Sentinel 的核心骨架，将不同的 Slot 按照顺序串在一起（责任链模式），从而将不同的功能（限流、降级、系统保护）组合在一起。slot chain 其实可以分为两部分：统计数据构建部分（statistic）和判断部分（rule checking）。核心结构：
 
-![sentinel-slot-chain](https://intranetproxy.alipay.com/skylark/lark/0/2019/png/47688/1551949183050-a9f8cd0c-3a01-4a77-9dce-6230a3976808.png)
+![sentinel-slot-chain](https://raw.githubusercontent.com/sentinel-group/sentinel-website/master/docs/zh-cn/img/sentinel-slot-chain-architecture.png)
 
 目前的设计是 one slot chain per resource，因为某些 slot 是 per resource 的（比如 NodeSelectorSlot）。
 
