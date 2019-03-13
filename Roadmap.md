@@ -59,7 +59,9 @@ Roadmap 时间点：
 
 - Milestone: 1.5.0
 - Motivation: 响应式编程是 Java 社区未来的发展趋势。越来越多的人开始用 RxJava 和 Reactor，Java 9 也将 Reactive Streams 的接口引入了 JDK，Spring 5.0 也引入了 Spring WebFlux / Project Reactor。可以说后续 reactive 是发展趋势。
-- 目标：支持 Reactive 适配，包括 Reactor、RxJava 2.x 等，并适配各种 reactive 库和框架。
+- 目标：
+  - 支持 Reactive 适配，包括 Reactor、RxJava 2.x 等，并适配各种 reactive 库和框架。
+  - 结合 back-pressure 等特性实现自适应限流（长期目标）。
 
 ## 监控标准化
 
