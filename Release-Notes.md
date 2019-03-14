@@ -6,13 +6,13 @@ Since 1.5.0, the minimum JDK version has been updated to **1.7**. JDK 1.6 is no 
 
 There are some changes in `Node` interface: the return type of `xxxQps` methods (e.g. `passQps`, `blockQps`) has been changed from `long` to `double` to be more accurate.
 
-In 1.5.0 we added common occupy mechanism in `LeapArray` so that Sentinel can occupy future buckets of the sliding window to support "prioritized requests". The `Sph.entryWithPriority(xxx)` method will take effect now in local flow control mode.
+In 1.5.0 we added common occupy mechanism in `LeapArray` so that Sentinel can occupy future buckets of the sliding window to support "final pass for prioritized requests when QPS exceeds the threshold". The `Sph.entryWithPriority(xxx)` method will take effect now in local flow control mode.
 
 ## Features / Enhancements
 
 - **Update minimum JDK version to 1.7 (for all modules)**
 - Refactor Node interface: change return type of QPS get method to double ([#564](https://github.com/alibaba/Sentinel/pull/564))
-- **Add occupy mechanism for future buckets of sliding window to support "prioritized requests"**
+- **Add occupy mechanism for future buckets of sliding window to support "prioritized requests"** ([#568](https://github.com/alibaba/Sentinel/pull/568))
 - Add occupiable LeapArray support and code refactor/rearrangement
 - **Add Sentinel Reactor module to support reactive integration** ([#545](https://github.com/alibaba/Sentinel/pull/545))
 - **Add adapter module and implementation for Spring WebFlux** ([#556](https://github.com/alibaba/Sentinel/pull/556))
@@ -20,6 +20,7 @@ In 1.5.0 we added common occupy mechanism in `LeapArray` so that Sentinel can oc
 - Add an ApiCommandHandler to list all available commands and description ([#491](https://github.com/alibaba/Sentinel/pull/491))
 - Add CPU usage checking support in system protection rule ([#484](https://github.com/alibaba/Sentinel/pull/484))
 - Add a CommandCenterProvider to resolve and cache the CommandCenter instance ([#409](https://github.com/alibaba/Sentinel/pull/409))
+- Automatically de-duplicate rules when loading rules ([#571](https://github.com/alibaba/Sentinel/pull/571))
 - Support recording total inbound traffic data in metric file ([#555](https://github.com/alibaba/Sentinel/pull/555))
 - Support passing args in `Sph.entryWithPriority(xxx)`
 - Allow negative paramIndex as reversed-order index in ParamFlowRule ([#549](https://github.com/alibaba/Sentinel/pull/549))
