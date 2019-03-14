@@ -21,13 +21,25 @@ To use Sentinel, you only need to complete 2 steps:
 
 These two steps don’t have to be synchronized. As long as the resources are defined, you can add rules as needed. Multiple rules can be applied to the same resource simultaneously.
 
-Sentinel provides [integrations with popular open-source frameworks and libraries](https://github.com/alibaba/Sentinel/wiki/Adapters-to-Popular-Framework) as well (e.g. Spring Cloud, gRPC, Dubbo). After introducing these integrations, services and methods provided by these frameworks are defined as resources by default. 
+Sentinel provides [integrations with popular open-source frameworks and libraries](https://github.com/alibaba/Sentinel/wiki/Adapters-to-Popular-Framework) as well (e.g. Spring Cloud, gRPC, Dubbo, Spring WebFlux, Reactor). After introducing these integrations, services and methods provided by these frameworks are defined as resources by default. 
 
 # Define Resource
 
 You can use one of the following approaches to define resources.
 
 ###  "try" and "catch" mode
+
+Since 1.5.0 we can leverage *try-with-resources* feature of JDK 1.7:
+
+```java
+try (Entry entry = SphU.entry("resourceName")) {
+  // do something here (your business logic)...
+} catch (BlockException ex) {
+  // Here to handle the rejection
+}
+```
+
+Before 1.5.0:
 
 ```java
 Entry entry = null;
@@ -42,7 +54,7 @@ try {
 } finally {
     // DO NOT forget to exit the entry!
     if (entry != null) {
-        entry.exit();
+        entry.exit(); // Mark as completed.
     }
 }
 ```
@@ -64,7 +76,7 @@ if (SphO.entry(resourceName)) {
 
 ### Annotation mode
 
-Sentinel supports defining resource with `@SentinelResource` annotation. See [annotation support](https://github.com/alibaba/Sentinel/blob/master/sentinel-extension/sentinel-annotation-aspectj/README.md) for guidelines.
+Sentinel supports defining resources with `@SentinelResource` annotation. See [annotation support](https://github.com/alibaba/Sentinel/blob/master/sentinel-extension/sentinel-annotation-aspectj/README.md) for guidelines.
 
 ### Check block exception
 
