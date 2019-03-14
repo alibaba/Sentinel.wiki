@@ -34,7 +34,6 @@ In 1.5.0 we added common occupy mechanism in `LeapArray` so that Sentinel can oc
 
 ## Bug fixes
 
-
 - Fix SimpleDateFormat concurrent issue in CspFormatter of sentinel-core ([#548](https://github.com/alibaba/Sentinel/pull/548))
 - Fix Dubbo-related dependencies in sentinel-dubbo-demo ([#534](https://github.com/alibaba/Sentinel/pull/534))
 
