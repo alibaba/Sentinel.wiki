@@ -25,13 +25,13 @@ Roadmap 时间点：
 | ⚡️Reactive 支持   | 高     | 高     | 1.5.0 |
 | ⚡️指标/监控 API 标准化  | 高     | 高     | 1.6.0（长期） |
 | 高版本 Java 适配（JDK 11）     | 低     | 高   | 流动进行 |
-| Service Mesh 支持  | 高   | 高  | 2.0.0（长期） |
-| 多语言支持（集群限流客户端） | 低     | 中  | 长期 |
-| 智能化、自适应限流 | 高     | 高  | 2.0.0（长期） |
+| ⚡️Service Mesh 支持  | 高   | 高  | 2.0.0（长期） |
+| ⚡️多语言支持（集群限流客户端） | 低     | 中  | 长期 |
+| ⚡️智能化、自适应限流 | 高     | 高  | 2.0.0（长期） |
 
 开源生态：
 
-![Sentinel 未来的开源生态](https://user-images.githubusercontent.com/9434884/46240214-9c72ff80-c3d6-11e8-937a-0cffa1e8dc58.png)
+![sentinel-opensource-cloud-native-landscape-201903-new](https://user-images.githubusercontent.com/9434884/54605461-4711d400-4a84-11e9-9a13-66b546517d2f.png)
 
 ## 异步调用支持
 
