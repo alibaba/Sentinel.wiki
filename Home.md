@@ -1,10 +1,10 @@
 <img src="https://user-images.githubusercontent.com/9434884/43697219-3cb4ef3a-9975-11e8-9a9c-73f4f537442d.png" alt="Sentinel Logo" height="40%" width="40%">
 
-# Sentinel: The Flow Sentinel of Your App
+# Sentinel: The Flow Sentinel of Your Services
 
 # What Is Sentinel?
 
-As distributed systems are becoming increasingly popular, the reliability between services is becoming more important than ever before. Sentinel is a library that takes "flow" as the breakthrough point, and covers multiple fields including flow control, concurrency, circuit breaking, and load protection to protect service stability.
+As distributed systems are becoming increasingly popular, the reliability between services is becoming more important than ever before. Sentinel is a powerful flow control component that takes "flow" as the breakthrough point and covers multiple fields including flow control, concurrency limiting, circuit breaking, and adaptive system protection to guarantee the reliability of microservices.
 
 ## History of Sentinel
 
@@ -16,32 +16,37 @@ As distributed systems are becoming increasingly popular, the reliability betwee
 
 ## Resource
 
-Resource is a key concept in Sentinel. It can be anything, such as a service, a method, or even a code snippet.
+**Resource** is a key concept in Sentinel. It can be anything, such as a service, a method, or even a code snippet.
 
-Once it is wrapped by Sentinel API, it is a defined as a resource and can apply for protections provided by Sentinel.
+Once it is wrapped by Sentinel API, it is defined as a resource and can apply for protections provided by Sentinel.
 
 ## Rules
+
 The way Sentinel protects resources is defined by rules, such as flow control, concurrency, and circuit breaking rules. Rules can be dynamically changed, and take effect in real time.
 
-# Features and Principles 
+# Features and Principles
+
 ## Flow Control
+
 Sentinel can enable applications to handle random incoming requests according to the appropriate shape as needed, as illustrated below:
 
 ![Flow Shaping Overview](https://user-images.githubusercontent.com/9434884/49591358-35ab2d00-f9a9-11e8-9305-7c42337d87ae.png)
 
 ## Principles of Flow Control
+
 Flow control is based on the following statistics:
-* Calling path between resources;
-* Runtime metrics such as QPS, thread pool, and system load;
-* Desired actions to take, such as reject or queue.
+
+* Invocation chain between resources;
+* Runtime metrics such as QPS, response time and system load;
+* Desired actions to take, such as reject immediately or queue.
 
 Sentinel allows applications to combine all these statistics in a flexible manner. 
 
 ## Circuit Breaking and Concurrency
 
-Circuit breaking is used to detect failures and encapsulates the logic of preventing a failure from constantly reoccurring during maintenance, temporary external system failure or unexpected system difficulties. 
+Circuit breaking is used to detect failures and encapsulates the logic of preventing failure from constantly reoccurring during maintenance, temporary external system failure or unexpected system difficulties. 
 
-To tackle this problem, [Netflix](https://github.com/Netflix/Hystrix/wiki#what-problem-does-hystrix-solve) chose to use threads and thread-pools to achieve isolation. The main benefit of thread pools is that the isolation is clean.
+To tackle this problem, [Hystrix](https://github.com/Netflix/Hystrix/wiki#what-problem-does-hystrix-solve) chose to use threads and thread-pools to achieve isolation. The main benefit of thread pools is that the isolation is clean.
 
 Sentinel uses the following principles to implement circuit breaking:
 
@@ -65,6 +70,10 @@ Sentinel can be used to protect your server in case the system load goes too hig
 * Defines rules in real time;
 * Provides real-time monitoring and extension rules configuration.
 
+# Ecosystem Landscape
+
+![sentinel-opensource-eco-landscape-en](https://user-images.githubusercontent.com/9434884/54653653-57fb2d80-4af6-11e9-8141-b5675f251587.png)
+
 # Index
 
 * [How to use](https://github.com/alibaba/Sentinel/wiki/How-to-Use)
@@ -77,5 +86,3 @@ Sentinel can be used to protect your server in case the system load goes too hig
 * [Dynamic Rule Configuration](https://github.com/alibaba/Sentinel/wiki/Dynamic-Rule-Configuration)
 * [Integrations with frameworks / libraries](https://github.com/alibaba/Sentinel/wiki/Adapters-to-Popular-Framework)
 * [Logs](https://github.com/alibaba/Sentinel/wiki/Logs)
-
-
