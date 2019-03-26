@@ -15,7 +15,7 @@
 
 ![flow-rule-v2](https://user-images.githubusercontent.com/9434884/49981148-77336d80-ff91-11e8-88af-343cd2fe3f8a.png)
 
-我们提供了 Nacos 的推送和拉取规则实现示例（位于 test 目录下）。若希望使用 Nacos 作为动态规则配置中心，用户可以提取出相关的类，然后只需在 `FlowControllerV2` 中指定对应的 bean 即可开启 Nacos 适配。
+我们提供了 Nacos 和 Apollo 的推送和拉取规则实现示例（位于 `test` 目录下）。以 Nacos 为例，若希望使用 Nacos 作为动态规则配置中心，用户可以提取出相关的类，然后只需在 `FlowControllerV2` 中指定对应的 bean 即可开启 Nacos 适配（前端页面需要手动切换，或者修改前端路由配置）。
 
 ```java
 @Autowired
@@ -31,7 +31,7 @@ private DynamicRulePublisher<List<FlowRuleEntity>> rulePublisher;
 - groupId: `SENTINEL_GROUP`
 - 流控规则 dataId: `{appName}-flow-rules`，比如应用名为 appA，则 dataId 为 `appA-flow-rules`
 
-用户可以在 NacosConfigUtil 修改对应的 groupId 和 dataId postfix。用户可以在 `NacosConfig` 配置对应的 `Converter`，默认已提供 `FlowRuleEntity` 的 decoder 和 encoder。
+用户可以在 `NacosConfigUtil` 修改对应的 groupId 和 dataId postfix。用户可以在 `NacosConfig` 配置对应的 `Converter`，默认已提供 `FlowRuleEntity` 的 decoder 和 encoder。
 
 **注意**：接入端也需要注册对应的动态规则源，参考 [集群流控规则配置文档](https://github.com/alibaba/Sentinel/wiki/%E9%9B%86%E7%BE%A4%E6%B5%81%E6%8E%A7#%E9%85%8D%E7%BD%AE%E6%96%B9%E5%BC%8F)。
 
