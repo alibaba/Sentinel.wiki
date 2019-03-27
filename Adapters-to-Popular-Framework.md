@@ -3,6 +3,8 @@
 - [Web Servlet](#web-servlet)
 - [Dubbo](#dubbo)
 - [Spring Boot / Spring Cloud](#spring-cloud)
+- [Spring WebFlux](#)
+- [Reactive support](#)
 - [gRPC](#grpc)
 - [Apache RocketMQ](#apache-rocketmq)
 
@@ -103,7 +105,7 @@ For more details of Dubbo filter, see [here](http://dubbo.apache.org/en-us/docs/
 
 Sentinel Spring Cloud Starter provides out-of-box integration with Sentinel for Spring Cloud applications and services.
 
-Please refer to [Spring Cloud Alibaba](https://github.com/spring-cloud-incubator/spring-cloud-alibabacloud).
+Please refer to [Spring Cloud Alibaba](https://github.com/spring-cloud-incubator/spring-cloud-alibaba).
 
 ## gRPC
 
