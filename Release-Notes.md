@@ -1,3 +1,23 @@
+# 1.5.1
+
+This version provides some bug fixes and enhancements.
+
+## Features / Enhancements
+
+- Add exceptionsToTrace configuration support in `@SentinelResource` annotation ([#543](https://github.com/alibaba/Sentinel/pull/543))
+- Enhancements for handling `Error` in InitExecutor and LogBase ([#613](https://github.com/alibaba/Sentinel/pull/613))
+- Improve ZookeeperDataSource to deal with bad connection when initializing ([#597](https://github.com/alibaba/Sentinel/pull/597))
+- Add compatible adapter module `sentinel-apache-dubbo-adapter` for Apache Dubbo 2.7.x and above ([#619](https://github.com/alibaba/Sentinel/pull/619))
+- Apply Alibaba p3c pmd plugin/rules and fix/ignore all violations of priority 1 ([#574](https://github.com/alibaba/Sentinel/pull/574))
+- Improve field naming in `ApolloDataSource` ([#593](https://github.com/alibaba/Sentinel/pull/593))
+
+## Bug fixes
+
+- Fix deadlock bug in `Env` static initialization ([#610](https://github.com/alibaba/Sentinel/pull/610))
+- Fix bug of exiting entry with parameters in `SentinelResourceAspect`
+
+Thanks for the contributors: [@blindpirate](https://github.com/blindpirate), [@beston123](https://github.com/beston123), [@cdfive](https://github.com/cdfive), [@lawrencewu](https://github.com/lawrencewu), [@zhousiliang163](https://github.com/zhousiliang163)
+
 # 1.5.0
 
 ## Breaking Changes
