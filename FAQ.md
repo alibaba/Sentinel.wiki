@@ -38,7 +38,7 @@ A: 1.3.0 版本开始支持配置日志文件的目录，可以参考 [启动项
 
 Q: Sentinel 可否用于生产环境？
 
-A: 当然可以！Sentinel 可用于生产环境，但若要在生产环境中使用 Sentinel 控制台则还需要进行一些改造。
+A: 当然可以！Sentinel 可用于生产环境，但若要在生产环境中使用 Sentinel 控制台则还需要进行一些改造，可以参考：[在生产环境中使用 Sentinel 控制台](https://github.com/alibaba/Sentinel/wiki/在生产环境中使用-Sentinel)。
 
 ---
 
@@ -48,13 +48,13 @@ A: 可以参考 [Guideline: 从 Hystrix 迁移到 Sentinel](https://github.com/a
 
 ---
 
-Q: 我的服务是基于 Spring Boot 和 Dubbo 编写的，Sentinel 有相应的适配吗？
+Q: 我的服务是基于 Spring Boot 和 Dubbo 编写的，可以直接用 Sentinel 吗？
 
 A: 当然啦，Sentinel 针对常用框架和库进行了适配，包括 Web Servlet、Dubbo、Spring Boot / Spring Cloud、gRPC 等，可以参见 [主流框架的适配](https://github.com/alibaba/Sentinel/wiki/%E4%B8%BB%E6%B5%81%E6%A1%86%E6%9E%B6%E7%9A%84%E9%80%82%E9%85%8D)。
 
 ---
 
-Q: Sentinel 的性能如何？只进行埋点不配置规则，仅统计指标信息会有多少性能损耗？
+Q: Sentinel 的性能如何？只进行资源定义不配置规则，仅统计指标信息会有多少性能损耗？
 
 A: 引入 Sentinel 带来的性能损耗非常小。只有在业务单机量级超过 25W QPS 的时候才会有一些显著的影响（10% 左右），单机 QPS 不太大的时候损耗几乎可以忽略不计。性能测试报告见 [Benchmark](https://github.com/alibaba/Sentinel/wiki/Benchmark)。
 
@@ -62,13 +62,18 @@ A: 引入 Sentinel 带来的性能损耗非常小。只有在业务单机量级�
 
 Q: 是否需要在初始化时手工调用 `InitExecutor.doInit()` 方法进行相应的初始化？
 
-A: 不需要，sentinel-core 的 Env 类通过 static 块调用了此方法进行初始化，在首次调用资源时即可触发。一些 demo 中手动调用此方法是为了不让进程退出。
+A: 不需要，sentinel-core 的 `Env` 类通过 static 块调用了此方法进行初始化，在首次调用资源时即可触发。一些 demo 中手动调用此方法是为了不让进程退出或提前进行初始化。
 
 ---
 
-Q: 降级规则生效后，除了抛异常之外还有没有其它的处理方式？
+#### Q: 规则生效后，除了抛异常之外还有没有其它的处理方式？
 
-A: 可以利用 [Sentinel 注解](https://github.com/alibaba/Sentinel/wiki/%E6%B3%A8%E8%A7%A3%E6%94%AF%E6%8C%81) 来配置 fallback 函数，在资源被降级时进行相应处理。另外，对于 Dubbo 服务，我们支持注册全局的 fallback 函数，可参考 [Dubbo 适配文档](https://github.com/alibaba/Sentinel/wiki/%E4%B8%BB%E6%B5%81%E6%A1%86%E6%9E%B6%E7%9A%84%E9%80%82%E9%85%8D#dubbo)。
+A: 有以下几种情况：
+
+- 默认资源被流控降级后会抛出 `BlockException` 异常的子类（比如限流会抛 `FlowException` 异常，降级会抛出降级异常 `DegradeException`）。您可以通过以下方法判断是否为流控降级异常：`BlockException.isBlockException(Throwable t)`。
+- 对于 [Sentinel 注解模式](https://github.com/alibaba/Sentinel/wiki/%E6%B3%A8%E8%A7%A3%E6%94%AF%E6%8C%81)，可以在 `@SentinelResource` 注解上配置 `blockHandler` 函数（注意对应函数的签名需要符合要求），在被限流降级的时候进行相应的处理。
+- 对于 Dubbo 服务，我们支持注册全局的 fallback 函数，可参考 [Dubbo 适配文档](https://github.com/alibaba/Sentinel/wiki/%E4%B8%BB%E6%B5%81%E6%A1%86%E6%9E%B6%E7%9A%84%E9%80%82%E9%85%8D#dubbo)。
+- Web Servlet Filter：默认情况下，当请求被限流时会返回默认的提示页面，提示信息为：`Blocked by Sentinel (flow limiting)`。您也可以通过 `WebServletConfig.setBlockPage(blockPage)` 方法设定自定义的跳转 URL，当请求被限流时会自动跳转至设定好的 URL。同样也可以实现 `UrlBlockHandler` 接口并编写定制化的限流处理逻辑，然后将其注册至 `WebCallbackManager` 中。详情可参考 [Web Servlet Filter 扩展文档](https://github.com/alibaba/Sentinel/wiki/主流框架的适配#web-servlet)。
 
 ---
 
