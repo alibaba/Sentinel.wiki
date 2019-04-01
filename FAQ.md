@@ -19,6 +19,7 @@
 - [怎么针对特定调用端限流？比如我想针对某个 IP 或者来源应用进行限流？规则里面 limitApp（流控应用）的作用？为何不生效？](#q-怎么针对特定调用端限流比如我想针对某个-ip-或者来源应用进行限流规则里面-limitapp流控应用的作用)
 - [规则生效后，除了抛异常之外还有没有其它的处理方式？](#q-规则生效后除了抛异常之外还有没有其它的处理方式)
 - [客户端成功接入控制台后，控制台配置规则准确无误，但是客户端收不到规则或者报错？比如配置的规则 resourceName 正确但却报 resourceName 为空的错误？](#q-控制台正确的规则推送后看不到)
+- [入口资源和出口资源是什么意思？EntryType.IN 有什么作用？](#q-入口资源和出口资源是什么意思entrytypein-有什么作用)
 - [集群限流配置后没有生效？](#q-集群限流没有生效)
 - [想要在生产环境中使用 Sentinel 控制台，还需要进行哪些改造？](#q-想要在生产环境中使用-sentinel-控制台还需要进行哪些改造)
 - [Sentinel 与 Hystrix 的对比](https://github.com/alibaba/Sentinel/wiki/Sentinel-%E4%B8%8E-Hystrix-%E7%9A%84%E5%AF%B9%E6%AF%94)
@@ -101,6 +102,14 @@ A: 实际上 Sentinel 是通过 `Tracer.trace(e)` 来统计业务异常的，因
 
 ---
 
+#### Q: 入口资源和出口资源是什么意思？EntryType.IN 有什么作用？
+
+A: 入口流量指的是进入应用的流量（`EntryType.IN`），通常作为 provider。比如 Web 服务或 Dubbo 服务端接收的请求，都属于入口流量。而出口流量指的是从本资源调其它资源的流量（`EntryType.OUT`），通常作为 consumer。
+
+部分规则的判断会区分流量类型，比如**系统规则只对入口流量生效**。
+
+---
+
 Q: 手动通过 `SphU.entry(xxx)` 进行埋点具有侵入性，有没有低侵入性的方案？
 
 A: 可以利用 [Sentinel 注解支持](https://github.com/alibaba/Sentinel/wiki/%E6%B3%A8%E8%A7%A3%E6%94%AF%E6%8C%81) 或者 [各种框架的适配](https://github.com/alibaba/Sentinel/wiki/%E4%B8%BB%E6%B5%81%E6%A1%86%E6%9E%B6%E7%9A%84%E9%80%82%E9%85%8D)。
@@ -116,6 +125,12 @@ A: Sentinel 的核心功能是流量控制和限流降级。分布式链路调�
 Q: Sentinel 支持集群限流吗？
 
 A: 1.4.0 版本开始已经支持，可以参考 [集群流控文档](https://github.com/alibaba/Sentinel/wiki/%E9%9B%86%E7%BE%A4%E6%B5%81%E6%8E%A7)。
+
+---
+
+Q: Sentinel 支持 reactive 应用吗（比如用了 Spring WebFlux 或者 Reactor 之类的）？
+
+A: Sentinel 1.5.0 开始提供 Reactor 的适配模块，可以参考 [Sentinel Reactor Adapter 文档](https://github.com/alibaba/Sentinel/wiki/主流框架的适配#reactor-适配)。
 
 ---
 
