@@ -313,7 +313,7 @@ A: 在控制台配置的规则是存在内存里面的，没有进行持久化�
 
 **Q: 我在客户端处配置了动态规则数据源（如基于 ZooKeeper / Nacos / Apollo 的数据源），然后在控制台处向客户端推送了规则，但是规则并没有写入到对应的数据源中？**
 
-A: push 模式的数据源（如配置中心）都是**只读**的。对于配置中心类型的数据源（如 ZooKeeper），我们推荐在推送规则时直接推送至配置中心，然后配置中心再自动推送至所有的客户端（即 `Dashboard -> Config Center -> Sentinel DataSource -> Sentinel`），**目前需要自行改造控制台**。可以参见：[在生产环境中使用 Sentinel 控制台](https://github.com/alibaba/Sentinel/wiki/%E5%9C%A8%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83%E4%B8%AD%E4%BD%BF%E7%94%A8-Sentinel-%E6%8E%A7%E5%88%B6%E5%8F%B0)。
+A: push 模式的数据源（如配置中心）都是**只读**的。对于配置中心类型的数据源（如 ZooKeeper），我们推荐在推送规则时直接推送至配置中心，然后配置中心再自动推送至所有的客户端（即 `Dashboard -> Config Center -> Sentinel DataSource -> Sentinel`），**目前需要自行改造控制台**。可以参见：[在生产环境中使用 Sentinel 控制台](https://github.com/alibaba/Sentinel/wiki/在生产环境中使用-Sentinel)。
 
 对于 pull 模式的数据源（如本地文件），则可以向 transport-common 模块的 `WritableDataSourceRegistry` 注册写入数据源，在推送规则时会一并推送至本地数据源中。
 
