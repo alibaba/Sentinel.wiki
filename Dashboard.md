@@ -3,10 +3,10 @@
 Sentinel provides a simple stand-alone dashboard, on which you can monitor your applications, and configure the rules in real time. It includes the following features:
 
 - Machine discovery
-- Resource monitoring for single machine or clusters with less than 500 nodes
+- Resource monitoring for a single machine or clusters with less than 500 nodes
 - Rule management
 
-![Dashboard](https://user-images.githubusercontent.com/9434884/47999307-208a7680-e13d-11e8-8431-f13fda939f91.png)
+![Dashboard](https://user-images.githubusercontent.com/9434884/55449295-84866d80-55fd-11e9-94e5-d3441f4a2b63.png)
 
 ## 2. Start the dashboard
 
@@ -34,6 +34,7 @@ java -Dserver.port=8080 -Dcsp.sentinel.dashboard.server=localhost:8080 -Dproject
 Perform the following 2 steps to connect your application to the dashboard. 
 
 ### 3.1 Download JAR
+
 If your project is a Maven project, add the following dependency in your `pom.xml`. Otherwise, please download it from Maven.
 
 ```xml
