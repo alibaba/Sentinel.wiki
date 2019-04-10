@@ -79,7 +79,7 @@ Roadmap 时间点：
 - 复杂度：高
 - 目标：
   - 集群限流多语言客户端：初期通过 gRPC service 等形式对接 Envoy、Istio 等抽象的接口；后期实现各个语言的原生 client（C++, Golang, Node.js, Rust 等，欢迎贡献）
-  - 核心库多语言版本
+  - 核心库多语言版本（WIP: [sentinel-cpp](https://github.com/alibaba/sentinel-cpp)）
 
 ## 更多适配（生态）
 
