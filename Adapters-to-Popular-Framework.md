@@ -3,8 +3,8 @@
 - [Web Servlet](#web-servlet)
 - [Dubbo](#dubbo)
 - [Spring Boot / Spring Cloud](#spring-cloud)
-- [Spring WebFlux](#)
-- [Reactive support](#)
+- [Spring WebFlux](#spring-webflux)
+- [Reactive support](#reactive-support)
 - [gRPC](#grpc)
 - [Apache RocketMQ](#apache-rocketmq)
 
@@ -67,7 +67,22 @@ from HTTP request. You can implement your own `RequestOriginParser` and register
 
 ## Dubbo
 
-[Sentinel Dubbo Adapter](https://github.com/dubbo/dubbo-sentinel-support) provides service consumer filter and provider filter for Dubbo services. Add the following dependency in `pom.xml` (if you are using Maven):
+[Sentinel Dubbo Adapter](https://github.com/dubbo/dubbo-sentinel-support) provides service consumer filter and provider filter for Dubbo services. Since Dubbo 2.7.x is not compatible with previous version, we provide two modules:
+
+- `sentinel-apache-dubbo-adapter` (compatible with Apache Dubbo 2.7.x and later version)
+- `sentinel-dubbo-adapter` (compatible with Dubbo 2.6.x and previous version)
+
+If you are using Apache Dubbo **2.7.x** and later version, you can add the following dependency:
+
+```xml
+<dependency>
+    <groupId>com.alibaba.csp</groupId>
+    <artifactId>sentinel-apache-dubbo-adapter</artifactId>
+    <version>x.y.z</version>
+</dependency>
+```
+
+If you are using Apache Dubbo **2.6.x** or previous version, you can add the following dependency:
 
 ```xml
 <dependency>
@@ -77,7 +92,7 @@ from HTTP request. You can implement your own `RequestOriginParser` and register
 </dependency>
 ```
 
-The two filters are enabled by default. Once you add the dependency, the Dubbo services and methods will become protected resources in Sentinel, which can leverage Sentinel's flow control and guard ability when rules are configured. 
+The adapter filters are enabled by default. Once you add the dependency, the Dubbo services and methods will become protected resources in Sentinel, which can leverage Sentinel's flow control and guard ability when rules are configured. 
 
 If you don't want to enable the filter, you can manually disable it. For example:
 
@@ -91,7 +106,7 @@ The guarded resource can be both service interface and service method:
 - Service interface：resourceName format is `interfaceName`，e.g. `com.alibaba.csp.sentinel.demo.dubbo.FooService`
 - Service method：resourceName format is `interfaceName:methodSignature`，e.g. `com.alibaba.csp.sentinel.demo.dubbo.FooService:sayHello(java.lang.String)`
 
-Since version 0.1.1, Sentinel Dubbo Adapter supports global fallback configuration.
+Sentinel Dubbo Adapter supports global fallback configuration.
 The global fallback will handle exceptions and give replacement result when blocked by
 flow control, degrade or system load protection. You can implement your own `DubboFallback` interface
 and then register to `DubboFallbackRegistry`. If no fallback is configured, Sentinel will wrap the `BlockException`
@@ -106,6 +121,12 @@ For more details of Dubbo filter, see [here](http://dubbo.apache.org/en-us/docs/
 Sentinel Spring Cloud Starter provides out-of-box integration with Sentinel for Spring Cloud applications and services.
 
 Please refer to [Spring Cloud Alibaba](https://github.com/spring-cloud-incubator/spring-cloud-alibaba).
+
+## Spring WebFlux
+
+> Note: Supported since Sentinel 1.5.0. This module requires JDK 8 or later version.
+
+See [the document of Sentinel Spring WebFlux Adapter module](https://github.com/alibaba/Sentinel/blob/master/sentinel-adapter/sentinel-spring-webflux-adapter/README.md).
 
 ## gRPC
 
@@ -147,7 +168,33 @@ Server server = ServerBuilder.forPort(port)
 ```
 
 > Note that currently the interceptor only supports unary methods in gRPC.
-  In some circumstances (e.g. asynchronous call), the RT metrics might not be accurate.
+  In some circumstances (e.g. asynchronous call), the response time might not be accurate.
+
+## Reactive support
+
+### Reactor
+
+> Note: Supported since Sentinel 1.5.0. This module requires JDK 8 or later version.
+
+Sentinel provides integration module for [Reactor](https://projectreactor.io/).
+
+Add the following dependency in `pom.xml` (if you are using Maven):
+
+```xml
+<dependency>
+    <groupId>com.alibaba.csp</groupId>
+    <artifactId>sentinel-reactor-adapter</artifactId>
+    <version>x.y.z</version>
+</dependency>
+```
+
+Example:
+
+```java
+someService.doSomething() // return type: Mono<T> or Flux<T>
+   .transform(new SentinelReactorTransformer<>(resourceName)) // transform here
+   .subscribe();
+```
 
 ## Apache RocketMQ
 
