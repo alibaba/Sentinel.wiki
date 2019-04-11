@@ -62,7 +62,7 @@ The `UrlCleaner` interface is designed for clean and unify the URL resource.
 For REST APIs, you have to clean the URL resource (e.g. `/foo/1` and `/foo/2` -> `/foo/:id`), or
 the amount of context and resources will exceed the threshold.
 
-`RequestOriginParser` interface is useful for extracting request origin (e.g. IP or appName from HTTP Header)
+The `RequestOriginParser` interface is useful for extracting request origin (e.g. IP or appName from HTTP Header)
 from HTTP request. You can implement your own `RequestOriginParser` and register to `WebCallbackManager`.
 
 ## Dubbo
@@ -82,7 +82,7 @@ If you are using Apache Dubbo **2.7.x** and later version, you can add the follo
 </dependency>
 ```
 
-If you are using Apache Dubbo **2.6.x** or previous version, you can add the following dependency:
+If you are using Dubbo **2.6.x** or previous version, you can add the following dependency:
 
 ```xml
 <dependency>
@@ -118,13 +118,13 @@ For more details of Dubbo filter, see [here](http://dubbo.apache.org/en-us/docs/
 
 ## Spring Cloud
 
-Sentinel Spring Cloud Starter provides out-of-box integration with Sentinel for Spring Cloud applications and services.
+Spring Cloud Alibaba Sentinel provides out-of-box integration with Sentinel for Spring Cloud applications and services.
 
 Please refer to [Spring Cloud Alibaba](https://github.com/spring-cloud-incubator/spring-cloud-alibaba).
 
 ## Spring WebFlux
 
-> Note: Supported since Sentinel 1.5.0. This module requires JDK 8 or later version.
+> Note: supported since Sentinel 1.5.0. This module requires JDK 8 or later version.
 
 See [the document of Sentinel Spring WebFlux Adapter module](https://github.com/alibaba/Sentinel/blob/master/sentinel-adapter/sentinel-spring-webflux-adapter/README.md).
 
@@ -174,7 +174,7 @@ Server server = ServerBuilder.forPort(port)
 
 ### Reactor
 
-> Note: Supported since Sentinel 1.5.0. This module requires JDK 8 or later version.
+> Note: supported since Sentinel 1.5.0. This module requires JDK 8 or later version.
 
 Sentinel provides integration module for [Reactor](https://projectreactor.io/).
 
