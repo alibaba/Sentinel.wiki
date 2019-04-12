@@ -69,8 +69,8 @@ from HTTP request. You can implement your own `RequestOriginParser` and register
 
 [Sentinel Dubbo Adapter](https://github.com/dubbo/dubbo-sentinel-support) provides service consumer filter and provider filter for Dubbo services. Since Dubbo 2.7.x is not compatible with previous version, we provide two modules:
 
-- `sentinel-apache-dubbo-adapter` (compatible with Apache Dubbo 2.7.x and later version)
-- `sentinel-dubbo-adapter` (compatible with Dubbo 2.6.x and previous version)
+- `sentinel-apache-dubbo-adapter` (compatible with Apache Dubbo **2.7.x** and later version, supported since Sentinel **1.5.1**)
+- `sentinel-dubbo-adapter` (compatible with Dubbo **2.6.x** and previous version)
 
 If you are using Apache Dubbo **2.7.x** and later version, you can add the following dependency:
 
