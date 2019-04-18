@@ -1,3 +1,12 @@
+# 1.5.2
+
+This minor version provides some bug fixes and enhancements (cherry-picked from 1.6.0).
+
+- Add @SpiOrder annotation and update `SpiLoader` to support loading SPI with the highest precedence
+- Make `CommandCenterProvider` and `HeartBeatSenderProvider` choose the instance with the highest precedence
+- Support passing parameters via `SentinelReactorTransformer` in `sentinel-reactor-adapter`
+- Fix the NPE bug when passing null args to SphU.entry() and paramIdx is negative ([#642](https://github.com/alibaba/Sentinel/pull/642))
+
 # 1.5.1
 
 This version provides some bug fixes and enhancements.
