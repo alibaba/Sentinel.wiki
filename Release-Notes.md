@@ -6,13 +6,14 @@ In 1.6.0, we refactored the statistic and flow control algorithm of parameter fl
 
 We've refactored and improved fallback support for `@SentinelResource` annotation to make it more understandable and common. See [the document](https://github.com/alibaba/Sentinel/blob/master/sentinel-extension/sentinel-annotation-aspectj/README.md) for more information.
 
-Since 1.6.0, all API gateway adapter will be based on the `sentinel-api-gateway-adapter-common` module. There are some changes for Sentinel Zuul Adapter. In previous versions, the adapter will mark all `serviceId` and API path as resources. Since 1.6.0, the adapter will regard all `proxyId` (aka. routeId) and customized APIs (defined in API gateway common module) as resources.
+Since 1.6.0, all API gateway adapter will be based on the `sentinel-api-gateway-adapter-common` module. There are some changes for Sentinel Zuul Adapter. In previous versions, the adapter will mark all `serviceId` and API path as resources. Since 1.6.0, the adapter will regard all route ID (aka. `proxy`) and customized API groups (defined in API gateway common module) as resources.
 
 ## Features / Enhancements
 
 - Refactor rule, statistic and flow checking implementation for parameter flow control and support throttling traffic shaping mode ([#677](https://github.com/alibaba/Sentinel/pull/677))
 - Add `sentinel-api-gateway-adapter-common` module for universal gateway rule and API definition management
 - Add Sentinel Spring Cloud Gateway adapter module and implementation ([#695](https://github.com/alibaba/Sentinel/pull/695))
+- Refactor and improve Sentinel Zuul Adapter ([#698](https://github.com/alibaba/Sentinel/pull/698))
 - Refactor and improve fallback support for `@SentinelResource` annotation ([#693](https://github.com/alibaba/Sentinel/pull/693))
 - Support passing acquireCount and parameters to entry via SentinelReactorSubscriber in Sentinel Reactor Adapter ([#630](https://github.com/alibaba/Sentinel/pull/630))
 - Support parsing HTTP POST request in `sentinel-transport-netty-http` and `sentinel-transport-simple-http` ([#620](https://github.com/alibaba/Sentinel/pull/620))
