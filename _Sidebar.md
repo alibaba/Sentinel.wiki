@@ -9,6 +9,7 @@
   - [工作原理](https://github.com/alibaba/Sentinel/wiki/Sentinel%E5%B7%A5%E4%BD%9C%E4%B8%BB%E6%B5%81%E7%A8%8B)
   - [流量控制](https://github.com/alibaba/Sentinel/wiki/%E6%B5%81%E9%87%8F%E6%8E%A7%E5%88%B6)
   - [集群流控](https://github.com/alibaba/Sentinel/wiki/集群流控)
+  - [网关流控](https://github.com/alibaba/Sentinel/wiki/网关限流)
   - [熔断降级](https://github.com/alibaba/Sentinel/wiki/%E7%86%94%E6%96%AD%E9%99%8D%E7%BA%A7)
   - [热点参数限流](https://github.com/alibaba/Sentinel/wiki/%E7%83%AD%E7%82%B9%E5%8F%82%E6%95%B0%E9%99%90%E6%B5%81)
   - [系统自适应限流](https://github.com/alibaba/Sentinel/wiki/系统自适应限流)
