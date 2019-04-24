@@ -18,7 +18,7 @@
 <dependency>
     <groupId>com.alibaba.csp</groupId>
     <artifactId>ahas-sentinel-client</artifactId>
-    <version>1.2.0</version>
+    <version>1.2.1</version>
 </dependency>
 ```
 
