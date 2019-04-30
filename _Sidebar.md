@@ -20,8 +20,9 @@
   - [启动配置项](https://github.com/alibaba/Sentinel/wiki/启动配置项)
   - [生产环境使用 Sentinel](https://github.com/alibaba/Sentinel/wiki/在生产环境中使用-Sentinel)
   - [注解支持](https://github.com/alibaba/Sentinel/wiki/%E6%B3%A8%E8%A7%A3%E6%94%AF%E6%8C%81)
-  - [主流框架适配](https://github.com/alibaba/Sentinel/wiki/%E4%B8%BB%E6%B5%81%E6%A1%86%E6%9E%B6%E7%9A%84%E9%80%82%E9%85%8D)
-  - [开源贡献指南](https://github.com/alibaba/Sentinel/wiki/%E5%BC%80%E6%BA%90%E8%B4%A1%E7%8C%AE%E6%8C%87%E5%8D%97)
+  - [主流框架适配](https://github.com/alibaba/Sentinel/wiki/主流框架的适配)
+  - [多语言生态](https://github.com/alibaba/Sentinel/wiki/多语言版本)
+  - [开源贡献指南](https://github.com/alibaba/Sentinel/wiki/开源贡献指南)
 
 - [相关 Blog](https://github.com/alibaba/Sentinel/wiki/%E7%9B%B8%E5%85%B3-Blog)
 - [Awesome Sentinel](https://github.com/sentinel-group/sentinel-awesome)
