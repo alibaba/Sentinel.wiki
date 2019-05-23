@@ -1,3 +1,28 @@
+# 1.6.1
+
+## Features / Enhancements
+
+- Refactor API gateway common module to separate converted rules from other rule managers ([#758](https://github.com/alibaba/Sentinel/pull/758))
+- Separate parameter metric storage from `ParamFlowSlot` and improve `ParamFlowRuleUtil`
+- Refactor FlowRuleChecker to improve code reuse
+- Add SPI extension for Sentinel internal statistics ([#730](https://github.com/alibaba/Sentinel/pull/730))
+- Add exceptionsToTrace and exceptionsToIgnore support in Tracer ([#766](https://github.com/alibaba/Sentinel/pull/766))
+- Make `SentinelConfig.loadProps()` thread-safe using `CopyOnWriteArraySet` ([#706](https://github.com/alibaba/Sentinel/pull/706))
+- Add CPU usage and system load to metric collecting command API ([#749](https://github.com/alibaba/Sentinel/pull/749))
+- Add `getCpuUsageThreshold()` method in SystemRuleManager ([#770](https://github.com/alibaba/Sentinel/pull/770))
+
+## Bug fixes
+
+- Fix the bug that parameters are not carried when exiting entries in `SentinelReactorSubscriber`
+- Fix the bug that Chinese characters are malformed in the response body of `ZuulBlockFallbackProvider` ([#737](https://github.com/alibaba/Sentinel/pull/737))
+
+## Dashboard
+
+- Add ZooKeeper flow rule dynamic publisher sample ([#714](https://github.com/alibaba/Sentinel/pull/714))
+
+
+Thanks for the contributors: [@haofangyuan](https://github.com/haofangyuan), [@jasonjoo2010](https://github.com/jasonjoo2010), [@kexianjun](https://github.com/kexianjun), [@threedr3am](https://github.com/threedr3am), [@yikangfeng](https://github.com/yikangfeng), [@yinjihuan](https://github.com/yinjihuan)
+
 # 1.6.0
 
 ## Breaking Changes
