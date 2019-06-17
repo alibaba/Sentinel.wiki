@@ -1,3 +1,22 @@
+# 1.6.2
+
+## Features / Enhancements
+
+- Add support for request item pattern matching in API gateway flow control ([#842](https://github.com/alibaba/Sentinel/pull/842))
+- Support parsing cookie as request items in API gateway flow control ([#814](https://github.com/alibaba/Sentinel/pull/814))
+
+## Bug fixes
+
+- Fix the parsing bug for command name that contains multiple slash in `sentinel-transport-netty-http` module ([#817](https://github.com/alibaba/Sentinel/pull/817))
+- Fix the bug that numeric overflow might occur when refilling tokens in `ParamFlowChecker` ([#838](https://github.com/alibaba/Sentinel/pull/838))
+
+## Dashboard
+
+- Improve the edit dialog for FlowRule and ParamFlowRule ([#845](https://github.com/alibaba/Sentinel/pull/845))
+
+
+Thanks for the contributors: [@cdfive](https://github.com/cdfive), [@code1986](https://github.com/code1986), [@finefuture](https://github.com/finefuture), [@hisenyuan](https://github.com/hisenyuan), [@kexianjun](https://github.com/kexianjun), [@jasonjoo2010](https://github.com/jasonjoo2010), [@linlinisme](https://github.com/linlinisme), [@LuanLouis](https://github.com/LuanLouis), [@wchswchs](https://github.com/wchswchs)
+
 # 1.6.1
 
 ## Features / Enhancements
