@@ -14,9 +14,6 @@
 
 - Improve the edit dialog for FlowRule and ParamFlowRule ([#845](https://github.com/alibaba/Sentinel/pull/845))
 
-
-Thanks for the contributors: [@cdfive](https://github.com/cdfive), [@code1986](https://github.com/code1986), [@finefuture](https://github.com/finefuture), [@hisenyuan](https://github.com/hisenyuan), [@kexianjun](https://github.com/kexianjun), [@jasonjoo2010](https://github.com/jasonjoo2010), [@linlinisme](https://github.com/linlinisme), [@LuanLouis](https://github.com/LuanLouis), [@wchswchs](https://github.com/wchswchs)
-
 # 1.6.1
 
 ## Features / Enhancements
