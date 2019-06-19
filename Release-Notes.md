@@ -4,6 +4,7 @@
 
 - Add support for request item pattern matching in API gateway flow control ([#842](https://github.com/alibaba/Sentinel/pull/842))
 - Support parsing cookie as request items in API gateway flow control ([#814](https://github.com/alibaba/Sentinel/pull/814))
+- Add support for logging into console for common logs ([#836](https://github.com/alibaba/Sentinel/pull/836))
 
 ## Bug fixes
 
@@ -35,6 +36,7 @@
 ## Dashboard
 
 - Add ZooKeeper flow rule dynamic publisher sample ([#714](https://github.com/alibaba/Sentinel/pull/714))
+- Update frontend dependencies in package.json to fix vulnerabilities 
 
 
 Thanks for the contributors: [@haofangyuan](https://github.com/haofangyuan), [@jasonjoo2010](https://github.com/jasonjoo2010), [@kexianjun](https://github.com/kexianjun), [@threedr3am](https://github.com/threedr3am), [@yikangfeng](https://github.com/yikangfeng), [@yinjihuan](https://github.com/yinjihuan)
