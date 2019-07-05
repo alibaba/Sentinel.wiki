@@ -20,6 +20,7 @@
 - [规则生效后，除了抛异常之外还有没有其它的处理方式？](#q-规则生效后除了抛异常之外还有没有其它的处理方式)
 - [客户端成功接入控制台后，控制台配置规则准确无误，但是客户端收不到规则或者报错？比如配置的规则 resourceName 正确但却报 resourceName 为空的错误？](#q-控制台正确的规则推送后看不到)
 - [入口资源和出口资源是什么意思？EntryType.IN 有什么作用？](#q-入口资源和出口资源是什么意思entrytypein-有什么作用)
+- [引了 Spring Cloud Alibaba 的相关依赖以后，再引高版本的 Sentinel 依赖会报错？](#q-引了-spring-cloud-alibaba-的相关依赖以后再引高版本的-sentinel-依赖会报错)
 - [集群限流配置后没有生效？](#q-集群限流没有生效)
 - [想要在生产环境中使用 Sentinel 控制台，还需要进行哪些改造？](#q-想要在生产环境中使用-sentinel-控制台还需要进行哪些改造)
 - [Sentinel 与 Hystrix 的对比](https://github.com/alibaba/Sentinel/wiki/Sentinel-%E4%B8%8E-Hystrix-%E7%9A%84%E5%AF%B9%E6%AF%94)
@@ -387,6 +388,8 @@ A: `spring-cloud-alibaba-dependencies` 里面会限定 Sentinel 的依赖版本�
     </dependencies>
 </dependencyManagement>
 ```
+
+---
 
 Q: 编译打包的时候 Maven 报错？
 
