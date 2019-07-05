@@ -351,6 +351,43 @@ A: push 模式的数据源（如配置中心）都是**只读**的。对于配�
 
 ## 其它
 
+#### Q: 引了 Spring Cloud Alibaba 的相关依赖以后，再引高版本的 Sentinel 依赖会报错？
+
+A: `spring-cloud-alibaba-dependencies` 里面会限定 Sentinel 的依赖版本，导致不同 Sentinel 模块之间的版本不一致，可能会有兼容问题。可以去掉 `dependencyManagement` 里面的 `spring-cloud-alibaba-dependencies`，或者在自己项目的 pom 文件中强制统一相关依赖的版本：
+
+```xml
+<dependencyManagement>
+    <dependencies>
+        <!-- 保持着几个依赖版本统一 -->
+        <dependency>
+            <groupId>com.alibaba.csp</groupId>
+            <artifactId>sentinel-core</artifactId>
+            <version>1.6.2</version>
+        </dependency>
+        <dependency>
+            <groupId>com.alibaba.csp</groupId>
+            <artifactId>sentinel-transport-common</artifactId>
+            <version>1.6.2</version>
+        </dependency>
+        <dependency>
+            <groupId>com.alibaba.csp</groupId>
+            <artifactId>sentinel-datasource-extension</artifactId>
+            <version>1.6.2</version>
+        </dependency>
+        <dependency>
+            <groupId>com.alibaba.csp</groupId>
+            <artifactId>sentinel-parameter-flow-control</artifactId>
+            <version>1.6.2</version>
+        </dependency>
+        <dependency>
+            <groupId>com.alibaba.csp</groupId>
+            <artifactId>sentinel-api-gateway-adapter-common</artifactId>
+            <version>1.6.2</version>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+```
+
 Q: 编译打包的时候 Maven 报错？
 
 A: 请参考以下解决方案：
