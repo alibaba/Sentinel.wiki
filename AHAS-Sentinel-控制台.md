@@ -50,7 +50,7 @@
 
 接下来我们就可以在本地启动应用了，启动应用时需要加上拿到的启动参数。当应用开始运行后，我们刷新一下控制台页面，就可以在控制台上看到我们的应用了：
 
-![app-overview-ahas-sentinel](https://aliware-images.oss-cn-hangzhou.aliyuncs.com/ahas/pg_safeguarding.png)
+![app-overview-ahas-sentinel](https://user-images.githubusercontent.com/9434884/60946743-8b6dfc00-a321-11e9-9801-02255b516408.png)
 
 若没有在控制台上找到应用，请排查：
 
