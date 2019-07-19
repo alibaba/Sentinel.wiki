@@ -24,7 +24,8 @@
   - [多语言生态](https://github.com/alibaba/Sentinel/wiki/多语言版本)
   - [开源贡献指南](https://github.com/alibaba/Sentinel/wiki/开源贡献指南)
 
-- [相关 Blog](https://github.com/alibaba/Sentinel/wiki/%E7%9B%B8%E5%85%B3-Blog)
+- [Release Notes](https://github.com/alibaba/Sentinel/wiki/Release-Notes)
+- [Related Blog](https://github.com/alibaba/Sentinel/wiki/相关-Blog)
 - [Awesome Sentinel](https://github.com/sentinel-group/sentinel-awesome)
 
 - Documents
