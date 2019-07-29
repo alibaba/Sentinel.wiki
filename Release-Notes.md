@@ -1,3 +1,23 @@
+# 1.6.3
+
+(2019/07/29)
+
+This version provides entire support for managing API gateway flow rules and customized API groups in Sentinel dashboard.
+
+## Features / Enhancements
+
+- Add support for managing gateway flow rules and customized API group in Sentinel dashboard ([#869](https://github.com/alibaba/Sentinel/pull/869))
+- Add support for excluding some URLs in Web Servlet CommonFilter ([#914](https://github.com/alibaba/Sentinel/pull/914))
+- Add `Ordered` interface support for Spring Cloud Gateway filter ([#937](https://github.com/alibaba/Sentinel/pull/937))
+- Support displaying SystemRule of CPU usage strategy in the dashboard ([#927](https://github.com/alibaba/Sentinel/pull/927))
+- Use the unified context name in Web Servlet filter ([#944](https://github.com/alibaba/Sentinel/pull/944))
+
+## Bug fixes
+
+- Fix the empty value matching problem in `GatewayParamParser` ([#937](https://github.com/alibaba/Sentinel/pull/937))
+
+Thanks for the contributors: [@cdfive](https://github.com/cdfive), [@Crazy10552](https://github.com/Crazy10552), [@jasonjoo2010](https://github.com/jasonjoo2010), [@linlinisme](https://github.com/linlinisme), [@lym-ifae](https://github.com/lym-ifae)
+
 # 1.6.2
 
 ## Features / Enhancements
