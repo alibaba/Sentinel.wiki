@@ -41,11 +41,6 @@ Roadmap 时间点：
 - Motivation：未来各种 RPC 框架、Web 框架都朝着异步化的目标发展（Dubbo 3.0, gRPC, Spring WebFlux, Vert.x, 异步 Servlet, Netty 服务等），整个 Java 的发展方向也在朝着异步、响应式演进（无论是 CompletableFuture, Reactive Streams 还是后面的 Project Loom 协程），因此支持异步调用非常重要。
 - 目标：支持异步调用链路的指标统计
 
-## 热点参数限流
-
-- Milestone: 0.2.0
-- Motivation：将内部的热点参数限流功能加入到开源版本，同时进行优化，可以解决热点访问的问题。
-
 ## 集群限流与 Service Mesh
 
 - Milestone: 1.4.0
