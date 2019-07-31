@@ -12,7 +12,7 @@ Sentinel provides a simple stand-alone dashboard, on which you can monitor your 
 
 ### 2.1 Download the dashboard
 
-You can download the latest Sentinel Dashboard jar from [the release page](https://github.com/alibaba/Sentinel/releases).
+You can download the latest Sentinel Dashboard jar from [the release page](https://github.com/alibaba/Sentinel/releases). For the English version, you could refer to https://github.com/alibaba/Sentinel/releases/tag/1.3.0.
 
 You can also build from code:
 
