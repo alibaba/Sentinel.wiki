@@ -8,10 +8,10 @@ Roadmap 时间点：
 | ✅1.4.0     | **2018.12** | 集群限流（基础版） |
 | ✅1.5.0     | **2019.3** | Reactive 支持（RxJava / Reactor） |
 | ✅1.6.0     | **2019.4** | 丰富 API Gateway 生态的支持（Spring Cloud Gateway）  |
-| 1.7.0     | **2019.6** | Sentinel C++ 版本 / Service Mesh 初步支持 |
-| 1.8.0     | **2019.7** | 指标/监控 API 标准化，适配 Prometheus 等  |
-| 2.0.0     | **2019.9** | 云原生生态支持，更丰富的自适应限流策略 |
-| ?   | **?** | PHP版本  |
+| ✅Sentinel C++ V1 | **2019.6** | Sentinel C++ 基础功能（统计、流控、监控）|
+| 1.7.0     | **2019.8** | Service Mesh 初步支持 |
+| 1.8.0     | **2019.9** | Cloud Native 生态、Sentinel Golang 版本  |
+| 2.0.0     | **2019.10** | 丰富的自适应限流策略 |
 
 详细 Roadmap:
 
@@ -79,7 +79,9 @@ Roadmap 时间点：
 - 复杂度：高
 - 目标：
   - 集群限流多语言客户端：初期通过 gRPC service 等形式对接 Envoy、Istio 等抽象的接口；后期实现各个语言的原生 client（C++, Golang, Node.js, Rust 等，欢迎贡献）
-  - 核心库多语言版本（WIP: [sentinel-cpp](https://github.com/alibaba/sentinel-cpp)）
+  - 核心库多语言版本
+    - [Sentinel C++](https://github.com/alibaba/sentinel-cpp)
+    - [Sentinel Golang](https://github.com/sentinel-group/sentinel-golang)
 
 ## 更多适配（生态）
 
@@ -87,8 +89,8 @@ Roadmap 时间点：
 - 复杂度：低
 - Motivation：与更多的主流框架适配，与更多的动态配置/存储适配，可以吸引更多的用户。
 - 目标：
-  - 框架适配：如更完善的 gRPC 适配、Spring Cloud Gateway 整合、RxJava 2.x 整合等
-  - DataSource 适配：如 etcd, MongoDB, MySQL, Git 等
+  - 框架适配：如更完善的 gRPC 适配、Vert.x、RxJava 2.x 整合等
+  - DataSource 适配：如 etcd, MongoDB, MySQL, Consul 等
 - Note：欢迎大家来贡献
 
 ## 高版本 Java 适配
