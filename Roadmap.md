@@ -7,7 +7,7 @@ Roadmap 时间点：
 | ✅0.2.0     | **2018.9** | 异步调用支持、热点参数限流、黑白名单功能 |
 | ✅1.4.0     | **2018.12** | 集群限流（基础版） |
 | ✅1.5.0     | **2019.3** | Reactive 支持（RxJava / Reactor） |
-| ✅1.6.0     | **2019.4** | 丰富 API Gateway 生态的支持（Spring Cloud Gateway）  |
+| ✅1.6.0     | **2019.4** | API Gateway 流控 |
 | ✅Sentinel C++ V1 | **2019.6** | Sentinel C++ 基础功能（统计、流控、监控）|
 | 1.7.0     | **2019.8** | Service Mesh 初步支持 |
 | 1.8.0     | **2019.9** | Cloud Native 生态、Sentinel Golang 版本  |
