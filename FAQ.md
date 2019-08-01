@@ -97,9 +97,9 @@ WebCallbackManager.setRequestOriginParser(ServletRequest::getRemoteAddr);
 
 ---
 
-Q: 很多开发通过错误码来处理流程，而非通过异常。这种写法，导致 Sentinel 不能拦截到异常，无法触发降级。对于这种情况，有没有什么好的处理方法？
+Q: 很多开发通过错误码或者 HTTP 响应状态码来处理流程，而非通过异常。这种写法导致 Sentinel 不能记录为异常请求，无法触发熔断降级。对于这种情况，有没有什么好的处理方法？
 
-A: 实际上 Sentinel 是通过 `Tracer.trace(e)` 来统计业务异常的，因此可以收到错误码就调用此函数来统计业务异常。
+A: 实际上 Sentinel 是通过 `Tracer.traceEntry(ex, entry)` 方法来统计业务异常的，因此可以收到错误码就调用此函数来自行记录为业务异常。
 
 ---
 
