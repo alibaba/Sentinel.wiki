@@ -1,7 +1,5 @@
 此处会列出关于 Sentinel 的常见问题以及相应的注意事项和解决方案。
 
-感谢以下热心贡献者参与整理：**宸明，谢佶含**
-
 ## 目录
 
 - [常见问题](#常见问题)
@@ -299,7 +297,7 @@ A: Sentinel 对监控数据的做法是定时落盘在客户端，然后 Sentine
 
 **Q: Sentinel 控制台有登录或者细粒度的权限控制功能吗？**
 
-A: 目前 Sentinel 控制台提供权限控制接口（AuthService），但具体的权限控制实现需要自己去定制。
+A: 目前 Sentinel 支持简单的登录功能。Sentinel 控制台提供权限控制接口（AuthService），但具体的权限控制实现需要自己去定制。
 
 ---
 
@@ -317,13 +315,19 @@ A: 若应用已退出，过 1 分钟没有收到心跳，控制台就会标记�
 
 Q: 为什么说 Sentinel 控制台集群资源汇总仅支持 500 台以下的应用集群？
 
-A: 因为 Sentinel 控制台仅作为示范，其监控聚合能力非常有限，但是应用端是没有限制的。若希望支持更多的机器，可以使用动态规则数据源并改造控制台；同时改造实现监控数据持久化。
+A: 因为 Sentinel 控制台仅作为示范，其监控聚合能力非常有限，但是应用端是没有限制的。若希望支持更多的机器，可以使用动态规则数据源并改造控制台，同时改造实现监控数据持久化，部署控制台集群。
 
 ---
 
 **Q: Sentinel 控制台规则配置里面“流控应用”是什么？**
 
 A: 对应规则中的 `limitApp`，即请求来源，通过入口处 `ContextUtil.enter(contextName, origin)` 中的 `origin` 传入。参见上面的“按调用方进行限流”。
+
+---
+
+Q: 控制台推送规则失败，报 com.alibaba.csp.sentinel.dashboard.client.CommandFailedException: invalid type 错误？
+
+A: 可能是 Sentinel 相关依赖版本不一致导致的。可以参考：https://github.com/alibaba/Sentinel/issues/924
 
 ## 规则存储与动态规则数据源（DataSource）
 
@@ -359,31 +363,31 @@ A: `spring-cloud-alibaba-dependencies` 里面会限定 Sentinel 的依赖版本�
 ```xml
 <dependencyManagement>
     <dependencies>
-        <!-- 保持着几个依赖版本统一 -->
+        <!-- 保持几个依赖版本统一 -->
         <dependency>
             <groupId>com.alibaba.csp</groupId>
             <artifactId>sentinel-core</artifactId>
-            <version>1.6.2</version>
+            <version>1.6.3</version>
         </dependency>
         <dependency>
             <groupId>com.alibaba.csp</groupId>
             <artifactId>sentinel-transport-common</artifactId>
-            <version>1.6.2</version>
+            <version>1.6.3</version>
         </dependency>
         <dependency>
             <groupId>com.alibaba.csp</groupId>
             <artifactId>sentinel-datasource-extension</artifactId>
-            <version>1.6.2</version>
+            <version>1.6.3</version>
         </dependency>
         <dependency>
             <groupId>com.alibaba.csp</groupId>
             <artifactId>sentinel-parameter-flow-control</artifactId>
-            <version>1.6.2</version>
+            <version>1.6.3</version>
         </dependency>
         <dependency>
             <groupId>com.alibaba.csp</groupId>
             <artifactId>sentinel-api-gateway-adapter-common</artifactId>
-            <version>1.6.2</version>
+            <version>1.6.3</version>
         </dependency>
     </dependencies>
 </dependencyManagement>
@@ -402,3 +406,7 @@ A: 请参考以下解决方案：
 Q: 编译时或者 CI 跑测试用例会出现偶尔无法通过的情况？
 
 A：有少数的基于 sleep 的测试用例可能会有不稳定的情况，这时候只需要重试几次即可成功。
+
+## 致谢
+
+感谢以下热心贡献者参与整理（排名不分先后）：**宸明，谢佶含**
