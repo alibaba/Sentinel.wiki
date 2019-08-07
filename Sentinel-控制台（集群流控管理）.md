@@ -15,7 +15,7 @@
 
 ![flow-rule-v2](https://user-images.githubusercontent.com/9434884/49981148-77336d80-ff91-11e8-88af-343cd2fe3f8a.png)
 
-我们提供了 Nacos 和 Apollo 的推送和拉取规则实现示例（位于 `test` 目录下）。以 Nacos 为例，若希望使用 Nacos 作为动态规则配置中心，用户可以提取出相关的类，然后只需在 `FlowControllerV2` 中指定对应的 bean 即可开启 Nacos 适配（前端页面需要手动切换，或者修改前端路由配置）。
+我们提供了 Nacos、ZooKeeper 和 Apollo 的推送和拉取规则实现示例（位于 `test` 目录下）。以 Nacos 为例，若希望使用 Nacos 作为动态规则配置中心，用户可以提取出相关的类，然后只需在 `FlowControllerV2` 中指定对应的 bean 即可开启 Nacos 适配。前端页面需要手动切换，或者修改前端路由配置（`sidebar.html` 流控规则路由从 `dashboard.flowV1` 改成 `dashboard.flow` 即可，注意簇点链路页面对话框需要自行改造）。
 
 ```java
 @Autowired
