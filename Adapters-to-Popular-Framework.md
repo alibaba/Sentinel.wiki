@@ -5,6 +5,7 @@
 - [Spring Boot / Spring Cloud](#spring-cloud)
 - [Spring WebFlux](#spring-webflux)
 - [Reactive support](#reactive-support)
+- [API Gateway support](#)
 - [gRPC](#grpc)
 - [Apache RocketMQ](#apache-rocketmq)
 
@@ -118,9 +119,9 @@ For more details of Dubbo filter, see [here](http://dubbo.apache.org/en-us/docs/
 
 ## Spring Cloud
 
-Spring Cloud Alibaba Sentinel provides out-of-box integration with Sentinel for Spring Cloud applications and services.
+Spring Cloud Alibaba Sentinel provides out-of-box integration with Sentinel for Spring Cloud applications and services (Spring Web, Spring WebFlux, RestTemplate, OpenFeign).
 
-Please refer to [Spring Cloud Alibaba](https://github.com/spring-cloud-incubator/spring-cloud-alibaba).
+Please refer to [Spring Cloud Alibaba](https://github.com/spring-cloud-incubator/spring-cloud-alibaba) for more information. Demo: [sentinel-guide-spring-cloud](https://github.com/sentinel-group/sentinel-guides/tree/master/sentinel-guide-spring-cloud)
 
 ## Spring WebFlux
 
