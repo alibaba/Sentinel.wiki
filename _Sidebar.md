@@ -34,6 +34,7 @@
   - [How to Use](https://github.com/alibaba/Sentinel/wiki/How-to-Use)
   - [How it Works](https://github.com/alibaba/Sentinel/wiki/How-it-works)
   - [Flow Control](https://github.com/alibaba/Sentinel/wiki/Flow-Control)
+  - [API Gateway Flow Control](https://github.com/alibaba/Sentinel/wiki/API-Gateway-Flow-Control)
   - [Circuit Breaking](https://github.com/alibaba/Sentinel/wiki/Circuit-Breaking)
   - [Adaptive System Protection](https://github.com/alibaba/Sentinel/wiki/Adaptive-System-Protection)
   - [Metrics](https://github.com/alibaba/Sentinel/wiki/Metrics)
