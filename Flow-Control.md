@@ -10,7 +10,7 @@ Based on the runtime statistics collected in previous slots, FlowSlot will use p
 
 `SphU.entry(resourceName)` will throw `FlowException` if any rule is triggered. You can customize your own logic by catching this exception. 
 
-One resource can have multiple flow control rules. FlowSlot traverses these rules until one of them is triggered or all rules have been passed.
+One resource can have multiple flow control rules. The `FlowSlot` will traverse these rules until one of them is triggered or all rules have been passed.
 
 A flow control rule consists of the following elements, and you can use a combination of different elements to cater for different flow control needs.
 
@@ -87,11 +87,11 @@ This strategy is an implement of [leaky bucket](https://en.wikipedia.org/wiki/Le
 
 # Flow Control by Call Path
 
-We use the NodeSelectorSlot to establish the paths of resources, and the ClusterNodeBuilderSlot to collect the caller's runtime data.
+We use the `NodeSelectorSlot` to establish the invocation chain of resources, and the `ClusterBuilderSlot` to collect the caller's runtime statistic data.
 
 ### By caller
 
-When calling `ContextUtil.enter(resourceName, origin)`, the parameter `origin` indicates the identity of the caller. `ClusetNodeBuilderSlot` will collect this info, and uses it to perform flow control.
+When calling `ContextUtil.enter(resourceName, origin)`, the parameter `origin` indicates the identity of the caller (e.g. service name of peer side). The `ClusterBuilderSlot` will collect this info, and use it to perform flow control.
 
 This information can be displayed by the following command: 
 
