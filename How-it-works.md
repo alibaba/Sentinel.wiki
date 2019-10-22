@@ -1,4 +1,4 @@
-When an entry is created, a series of slots are created as well. These slots have different responsibilities, some for tracing, some for collecting and calculating run-time information, some for controlling flow, some for authorization, and so on. You can customize your own logic by adding slots based on the following 3 fundamental slots.
+When an entry is created, a series of slots are created as well. These slots have different responsibilities, some for tracing, some for collecting and calculating run-time information, some for flow control, some for circuit breaking, and so on. You can customize your own logic by adding slots based on the following 3 fundamental slots.
 
 <img src="https://github.com/alibaba/Sentinel/blob/master/doc/image/slots.gif" width="600" />
 
@@ -64,10 +64,10 @@ t:threadNum  pq:passQps  bq:blockedQps  tq:totalQps  rt:averageRt  prq: passRequ
 ``` 
 
 ##  ClusterNodeBuilderSlot: Build cluster node named by resource
-This slot maintains resource runtime statistics (response time, QPS, thread, count, exception), and a list of origin callers' statistics. The origin caller's name is marked by {@code Context.enter(entryname, origin)}.  
 
+This slot maintains resource runtime statistics (response time, QPS, thread, count, exception), and a list of origin callers' statistics. The origin caller's name is marked by `origin` in `ContextUtil.enter(contextName, origin)`.  
 
-The information can be displayed by calling the following URL:  `curl http://localhost:8719/origin?id=xxxx` 
+The information can be displayed by calling the following HTTP API:  `http://localhost:8719/origin?id=xxxx` 
 
 ``` 
 id: nodeA
