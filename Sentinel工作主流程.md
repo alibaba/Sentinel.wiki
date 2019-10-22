@@ -147,3 +147,7 @@ Sentinel 底层采用高性能的滑动窗口数据结构 `LeapArray` 来统计�
 ``` 
 
 - 只在 Unix-like 的操作系统上生效
+
+## 更多
+
+- [Sentinel 核心类解析](https://github.com/alibaba/Sentinel/wiki/Sentinel-核心类解析)
