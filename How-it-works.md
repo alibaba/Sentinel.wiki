@@ -3,15 +3,18 @@ When an entry is created, a series of slots are created as well. These slots hav
 <img src="https://github.com/alibaba/Sentinel/blob/master/doc/image/slots.gif" width="600" />
 
 ##  NodeSelectorSlot: Trace nodes and form a calling tree in the memory
+
 ```java
- ContextUtil.enter("entrance1", "appA", null, EntryType.IN);
- Entry nodeA = SphU.entry("nodeA");
- if (nodeA != null) {
+ContextUtil.enter("entrance1", "appA");
+Entry nodeA = SphU.entry("nodeA");
+if (nodeA != null) {
     nodeA.exit();
- }
- ContextUtil.exit();
+}
+ContextUtil.exit();
 ``` 
+
 The code above will generate the following structure in memory:
+
 ```
  	     machine-root
                  /     
@@ -21,15 +24,17 @@ The code above will generate the following structure in memory:
              /   
       DefaultNode(nodeA)
 ```
-Each DefaultNode is identified by both the resource id and entery name. In other words, one resource id may have multiple default nodes distinguished by the entery names declared in ContextUtil.enter(name)
+
+Each `DefaultNode` is identified by both the context and resource name. In other words, one resource id may have multiple `DefaultNode` distinguished by the entry names declared in `ContextUtil.enter(contextName)`.
+
 ```java
-  ContextUtil.enter("entrance1", "appA", null, EntryType.IN);
+  ContextUtil.enter("entrance1", "appA");
   Entry nodeA = SphU.entry("nodeA");
   if (nodeA != null) {
     nodeA.exit();
   }
   ContextUtil.exit();
-  ContextUtil.enter("entrance2", "appA", null, EntryType.IN);
+  ContextUtil.enter("entrance2", "appA");
   nodeA = SphU.entry("nodeA");
   if (nodeA != null) {
     nodeA.exit();
@@ -62,8 +67,8 @@ t:threadNum  pq:passQps  bq:blockedQps  tq:totalQps  rt:averageRt  prq: passRequ
 This slot maintains resource runtime statistics (response time, QPS, thread, count, exception), and a list of origin callers' statistics. The origin caller's name is marked by {@code Context.enter(entryname, origin)}.  
 
 
-The information can be displayed by calling the following URL: 
-`curl http://localhost:8719/origin?id=xxxx` 
+The information can be displayed by calling the following URL:  `curl http://localhost:8719/origin?id=xxxx` 
+
 ``` 
 id: nodeA
 idx origin  threadNum passedQps blockedQps totalQps aRt   1m-passed 1m-blocked 1m-total 
@@ -72,7 +77,12 @@ idx origin  threadNum passedQps blockedQps totalQps aRt   1m-passed 1m-blocked 1
 ```                        
 
 ## StatisticSlot: Collect runtime statistics 
- - Cluster node: Total statistics of a cluster node of the resource ID;  
- - Origin node: Statistics of a cluster node from different callers;   
- - Default node: The entry of the node, marked by context entry name and resource ID;
- - The total sum statistics of incoming entrances.
+
+- ClusterNode (ResourceNode): Total statistics of a resource;  
+- Origin node: Statistics of a ClusterNode from different callers;   
+- DefaultNode: The entry of the node, marked by context entry name and resource ID;
+- The total sum statistics of incoming entrances.
+
+The StatisticNode is backed by sliding window data structure (LeapArray):
+
+![sliding-window](https://user-images.githubusercontent.com/9434884/51955215-0af7c500-247e-11e9-8895-9fc0e4c10c8c.png)
