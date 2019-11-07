@@ -9,7 +9,7 @@ Roadmap 时间点：
 | ✅1.5.0     | **2019.3** | Reactive 支持（RxJava / Reactor） |
 | ✅1.6.0     | **2019.4** | API Gateway 流控 |
 | ✅Sentinel C++ V1 | **2019.6** | Sentinel C++ 基础功能（统计、流控、监控）|
-| 1.7.0     | **2019.11** | Service Mesh 初步支持 |
+| ✅1.7.0     | **2019.11** | Service Mesh 初步支持 |
 | 1.8.0     | **2019.12** | Cloud Native 生态、Sentinel Golang 版本  |
 | 2.0.0     | **2020.03** | 丰富的自适应限流策略 |
 
@@ -48,7 +48,7 @@ Roadmap 时间点：
 - Tasks：
   - ✅Sentinel 集群限流客户端、服务端接口抽象设计，通信协议设计
   - ✅Sentinel 集群限流默认实现
-  - 与 Envoy Rate Limiting Service 适配
+  - ✅与 Envoy Rate Limiting Service 适配
   - 与 Istio 适配（Quota Management in Istio Mixer）
   - 集群限流客户端多语言支持（C++ / Golang 等）
 
