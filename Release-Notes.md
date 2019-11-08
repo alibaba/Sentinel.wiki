@@ -1,6 +1,6 @@
 # 1.7.0
 
-(2019/11/12)
+(staging, estimated release date: 2019/11/12)
 
 In this version, Sentinel provides an Envoy Global RLS implementation using Sentinel token server, so that Envoy service mesh could leverage the distributed flow control capability of Sentinel. See [here](https://github.com/alibaba/Sentinel/tree/master/sentinel-cluster/sentinel-cluster-server-envoy-rls) for details.
 
