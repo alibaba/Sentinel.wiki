@@ -1,3 +1,44 @@
+# 1.7.0
+
+(2019/11/12)
+
+In this version, Sentinel provides an Envoy Global RLS implementation using Sentinel token server, so that Envoy service mesh could leverage the distributed flow control capability of Sentinel. See [here](https://github.com/alibaba/Sentinel/tree/master/sentinel-cluster/sentinel-cluster-server-envoy-rls) for details.
+
+Since 1.7.0, Sentinel supports configuration via arbitrary properties files. We could set the path of the properties file with the `-Dcsp.sentinel.config.file` property item. See [here](https://github.com/alibaba/Sentinel/wiki/Common-Configuration) for more details.
+
+## Features / Enhancements
+
+- Add Sentinel Envoy RLS token server implementation ([#1139](https://github.com/alibaba/Sentinel/pull/1139))
+- Support arbitrary configuration properties file path for Sentinel ([#804](https://github.com/alibaba/Sentinel/pull/804))
+- Improve the SPI ClassLoader mechanism to handle more complex scenarios ([#1088](https://github.com/alibaba/Sentinel/pull/1088))
+- Add support for resource classification and polish adapters ([#1142](https://github.com/alibaba/Sentinel/pull/1142))
+- Support customized block page HTTP status in sentinel-web-servlet-adapter ([#1112](https://github.com/alibaba/Sentinel/pull/1112))
+- Make maxParamByteSize configurable in ParamFlowRequestDataWriter of cluster client module and fix bugs ([#823](https://github.com/alibaba/Sentinel/pull/823))
+- Improve Node and Metric interface to support conditional metric retrieval ([#1115](https://github.com/alibaba/Sentinel/pull/1115))
+- Support adding prefix to Dubbo service resource name in Sentinel Dubbo Adapter ([#859](https://github.com/alibaba/Sentinel/pull/859))
+- Improve annotation aspect to support throwing original exception in fallback and blockHandler ([#986](https://github.com/alibaba/Sentinel/pull/986))
+- Add Etcd DataSource extension ([#1018](https://github.com/alibaba/Sentinel/pull/1018))
+- Add Consul DataSource integration module ([#979](https://github.com/alibaba/Sentinel/pull/979))
+- Add Spring Cloud Config data source extension ([#899](https://github.com/alibaba/Sentinel/pull/899))
+- Improve the checking logic of SystemRule and enhance SystemRuleManager ([#1050](https://github.com/alibaba/Sentinel/pull/1050))
+- Support registering writable data-source for GatewayFlowRule and customized ApiDefinition ([#1057](https://github.com/alibaba/Sentinel/pull/1057))
+- Support URL exclusion using UrlCleaner in Spring WebFlux adapter ([#1049](https://github.com/alibaba/Sentinel/pull/1049))
+- Reuse connections of the same address in ZooKeeper data-source ([#788](https://github.com/alibaba/Sentinel/pull/788))
+- Dependency update: fastjson to 1.2.62, nacos-client to 1.1.4, apollo-cliet to 1.5.0
+
+## Bug fixes
+
+- Fix the bug that resource name displayed in ClusterNode-related command APIs for `SphU.entry(method)` is incorrect ([#1078](https://github.com/alibaba/Sentinel/pull/1078))
+- Fix hookOnCancel handing logic in SentinelReactorSubscriber ([#1089](https://github.com/alibaba/Sentinel/pull/1089))
+- Fix the bug of getting the wrong current flow QPS in ClusterFlowChecker ([#972](https://github.com/alibaba/Sentinel/pull/972))
+- Fix the numeric overflow bug of ping response data in the cluster module ([#844](https://github.com/alibaba/Sentinel/pull/844))
+- Fix the bug of wrong RT and exception tracing in sentinel-grpc-adapter ([#291](https://github.com/alibaba/Sentinel/pull/291) and [#995](https://github.com/alibaba/Sentinel/pull/995))
+
+## Dashboard
+
+- Add version info in the left top of dashboard ([#1015](https://github.com/alibaba/Sentinel/pull/1015))
+- Support configuration for disabling login ([#1004](https://github.com/alibaba/Sentinel/pull/1004))
+
 # 1.6.3
 
 (2019/07/29)
