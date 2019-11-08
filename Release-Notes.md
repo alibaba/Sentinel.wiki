@@ -24,7 +24,7 @@ Since 1.7.0, Sentinel supports configuration via arbitrary properties files. We 
 - Support registering writable data-source for GatewayFlowRule and customized ApiDefinition ([#1057](https://github.com/alibaba/Sentinel/pull/1057))
 - Support URL exclusion using UrlCleaner in Spring WebFlux adapter ([#1049](https://github.com/alibaba/Sentinel/pull/1049))
 - Reuse connections of the same address in ZooKeeper data-source ([#788](https://github.com/alibaba/Sentinel/pull/788))
-- Dependency update: fastjson to 1.2.62, nacos-client to 1.1.4, apollo-cliet to 1.5.0
+- Dependency update: fastjson to 1.2.62, nacos-client to 1.1.4, apollo-client to 1.5.0
 
 ## Bug fixes
 
@@ -33,6 +33,7 @@ Since 1.7.0, Sentinel supports configuration via arbitrary properties files. We 
 - Fix the bug of getting the wrong current flow QPS in ClusterFlowChecker ([#972](https://github.com/alibaba/Sentinel/pull/972))
 - Fix the numeric overflow bug of ping response data in the cluster module ([#844](https://github.com/alibaba/Sentinel/pull/844))
 - Fix the bug of wrong RT and exception tracing in sentinel-grpc-adapter ([#291](https://github.com/alibaba/Sentinel/pull/291) and [#995](https://github.com/alibaba/Sentinel/pull/995))
+- Fix the bug that the Zuul adapter does not exit the entry with parameters ([#1148](https://github.com/alibaba/Sentinel/pull/1148))
 
 ## Dashboard
 
