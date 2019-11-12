@@ -22,6 +22,7 @@ Since 1.7.0, Sentinel supports configuration via arbitrary properties files. We 
 - Add Consul DataSource integration module ([#979](https://github.com/alibaba/Sentinel/pull/979))
 - Add Spring Cloud Config data source extension ([#899](https://github.com/alibaba/Sentinel/pull/899))
 - Improve the checking logic of SystemRule and enhance SystemRuleManager ([#1050](https://github.com/alibaba/Sentinel/pull/1050))
+- Add init parameter to support unifying web context name in Sentinel Web CommonFilter ([#1111](https://github.com/alibaba/Sentinel/pull/1111))
 - Support registering writable data-source for GatewayFlowRule and customized ApiDefinition ([#1057](https://github.com/alibaba/Sentinel/pull/1057))
 - Support URL exclusion using UrlCleaner in Spring WebFlux adapter ([#1049](https://github.com/alibaba/Sentinel/pull/1049))
 - Reuse connections of the same address in ZooKeeper data-source ([#788](https://github.com/alibaba/Sentinel/pull/788))
