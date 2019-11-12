@@ -13,7 +13,7 @@ Since 1.7.0, Sentinel supports configuration via arbitrary properties files. We 
 - Improve the SPI ClassLoader mechanism to handle more complex scenarios ([#1088](https://github.com/alibaba/Sentinel/pull/1088))
 - Add support for resource classification and polish adapters ([#1142](https://github.com/alibaba/Sentinel/pull/1142))
 - Support customized block page HTTP status in sentinel-web-servlet-adapter ([#1112](https://github.com/alibaba/Sentinel/pull/1112))
-- Make rtSlowRequestAmount and minRequestAmount in DegradeRule configurable (#789)([#789](https://github.com/alibaba/Sentinel/pull/789))
+- Make rtSlowRequestAmount and minRequestAmount in DegradeRule configurable ([#789](https://github.com/alibaba/Sentinel/pull/789))
 - Make maxParamByteSize configurable in ParamFlowRequestDataWriter of cluster client module and fix bugs ([#823](https://github.com/alibaba/Sentinel/pull/823))
 - Improve Node and Metric interface to support conditional metric retrieval ([#1115](https://github.com/alibaba/Sentinel/pull/1115))
 - Support adding prefix to Dubbo service resource name in Sentinel Dubbo Adapter ([#859](https://github.com/alibaba/Sentinel/pull/859))
