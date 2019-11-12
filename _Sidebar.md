@@ -21,6 +21,7 @@
   - [生产环境使用 Sentinel](https://github.com/alibaba/Sentinel/wiki/在生产环境中使用-Sentinel)
   - [注解支持](https://github.com/alibaba/Sentinel/wiki/%E6%B3%A8%E8%A7%A3%E6%94%AF%E6%8C%81)
   - [主流框架适配](https://github.com/alibaba/Sentinel/wiki/主流框架的适配)
+  - [Envoy 集群流量控制](https://github.com/alibaba/Sentinel/wiki/Envoy-RLS-Token-Server)
   - [多语言生态](https://github.com/alibaba/Sentinel/wiki/多语言版本)
   - [开源贡献指南](https://github.com/alibaba/Sentinel/wiki/开源贡献指南)
 
