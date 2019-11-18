@@ -11,8 +11,8 @@ private ClusterFlowConfig clusterConfig; // items about the cluster flow control
 
 In `ClusterFlowConfig`:
 
-``java
-// required and unique. Ususally assigned by the dashboard
+```java
+// Required and unique. Usually assigned by the dashboard
 private Long flowId;
 
 // Threshold type. 0 for average threshold (per instance), 1 for global threshold.
