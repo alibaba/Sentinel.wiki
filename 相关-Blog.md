@@ -10,3 +10,4 @@
 - [Sentinel 1.5.0 版本发布，引入 Reactive 支持](https://sentinelguard.io/zh-cn/blog/sentinel-1-5-0-release.html)
 - [Sentinel 1.5.1 版本发布](https://sentinelguard.io/zh-cn/blog/sentinel-1-5-1-release.html)
 - [Sentinel 1.6.3 版本发布，引入网关流控控制台支持](https://sentinelguard.io/zh-cn/blog/sentinel-1-6-3-release.html)
+- [Sentinel 1.7.0 发布，支持 Envoy 集群流量控制](https://sentinelguard.io/zh-cn/blog/sentinel-1-7-0-release.html)
