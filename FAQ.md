@@ -325,9 +325,9 @@ A: 对应规则中的 `limitApp`，即请求来源，通过入口处 `ContextUti
 
 ---
 
-Q: 控制台推送规则失败，报 com.alibaba.csp.sentinel.dashboard.client.CommandFailedException: invalid type 错误？
+**Q: 控制台推送规则失败，报 com.alibaba.csp.sentinel.dashboard.client.CommandFailedException: invalid type 或者 empty data 错误？**
 
-A: 可能是 Sentinel 相关依赖版本不一致导致的。可以参考：https://github.com/alibaba/Sentinel/issues/924
+A: 可能是 Sentinel 相关依赖版本不一致导致的（尤其是 sentinel-core >= 1.6.0 而 sentinel-transport-common < 1.6.0 的情况）。可以参考：https://github.com/alibaba/Sentinel/issues/924
 
 ## 规则存储与动态规则数据源（DataSource）
 
