@@ -1,15 +1,21 @@
 ## Contents
 
-- [Web Servlet](#web-servlet)
-- [Dubbo](#dubbo)
-- [Spring Boot / Spring Cloud](#spring-cloud)
-- [Spring WebFlux](#spring-webflux)
+- Web frameworks
+  - [Web Servlet](#web-servlet)
+  - [Spring Boot/Spring Cloud](#spring-cloud)
+  - [Spring WebFlux](#spring-webflux)
+- RPC frameworks
+  - [Dubbo](#dubbo)
+  - [gRPC](#grpc)
 - [Reactive support](#reactive-support)
-- [API Gateway support](#)
-- [gRPC](#grpc)
+- [API Gateway support](#api-gateway-support)
+  - [Spring Cloud Gateway](#spring-cloud-gateway)
+  - [Zuul 1.x](#zuul-1x)
 - [Apache RocketMQ](#apache-rocketmq)
 
-## Web Servlet
+## Web frameworks
+
+### Web Servlet
 
 Sentinel provides Web Servlet filter integration to enable flow control for web requests. Add the following dependency in `pom.xml` (if you are using Maven):
 
@@ -59,16 +65,30 @@ If customized block page is set (via `WebServletConfig.setBlockPage(blockPage)` 
 the filter will redirect the request to provided URL. You can also implement your own
 block handler (the `UrlBlockHandler` interface) and register to `WebCallbackManager`.
 
-The `UrlCleaner` interface is designed for clean and unify the URL resource.
+The `UrlCleaner` interface is designed to clean and unify the URL resource.
 For REST APIs, you have to clean the URL resource (e.g. `/foo/1` and `/foo/2` -> `/foo/:id`), or
 the amount of context and resources will exceed the threshold.
 
 The `RequestOriginParser` interface is useful for extracting request origin (e.g. IP or appName from HTTP Header)
-from HTTP request. You can implement your own `RequestOriginParser` and register to `WebCallbackManager`.
+from the HTTP request. You can implement your own `RequestOriginParser` and register to `WebCallbackManager`.
 
-## Dubbo
+### Spring Cloud
 
-[Sentinel Dubbo Adapter](https://github.com/dubbo/dubbo-sentinel-support) provides service consumer filter and provider filter for Dubbo services. Since Dubbo 2.7.x is not compatible with previous version, we provide two modules:
+Spring Cloud Alibaba Sentinel provides out-of-box integration with Sentinel for Spring Cloud applications and services (Spring Web, Spring WebFlux, RestTemplate, Feign, Spring Cloud Gateway).
+
+Please refer to [Spring Cloud Alibaba](https://github.com/spring-cloud-incubator/spring-cloud-alibaba) for more information. Demo: [sentinel-guide-spring-cloud](https://github.com/sentinel-group/sentinel-guides/tree/master/sentinel-guide-spring-cloud)
+
+### Spring WebFlux
+
+> Note: supported since Sentinel 1.5.0. This module requires JDK 8 or later versions.
+
+See [the document of Sentinel Spring WebFlux Adapter module](https://github.com/alibaba/Sentinel/blob/master/sentinel-adapter/sentinel-spring-webflux-adapter/README.md).
+
+## RPC frameworks
+
+### Dubbo
+
+[Sentinel Dubbo Adapter](https://github.com/dubbo/dubbo-sentinel-support) provides service consumer filter and provider filter for Dubbo services. Since Dubbo 2.7.x is not compatible with the previous version, we provide two modules:
 
 - `sentinel-apache-dubbo-adapter` (compatible with Apache Dubbo **2.7.x** and later version, supported since Sentinel **1.5.1**)
 - `sentinel-dubbo-adapter` (compatible with Dubbo **2.6.x** and previous version)
@@ -108,28 +128,16 @@ The guarded resource can be both service interface and service method:
 - Service method：resourceName format is `interfaceName:methodSignature`，e.g. `com.alibaba.csp.sentinel.demo.dubbo.FooService:sayHello(java.lang.String)`
 
 Sentinel Dubbo Adapter supports global fallback configuration.
-The global fallback will handle exceptions and give replacement result when blocked by
+The global fallback will handle exceptions and give the replacement result when blocked by
 flow control, degrade or system load protection. You can implement your own `DubboFallback` interface
 and then register to `DubboFallbackRegistry`. If no fallback is configured, Sentinel will wrap the `BlockException`
-then directly throw it out. Besides, we can also leverage [Dubbo mock mechanism](http://dubbo.apache.org/en-us/docs/user/demos/local-mock.html) to provide fallback implementation of degraded Dubbo services.
+then directly throw it out. Besides, we can also leverage [Dubbo mock mechanism](http://dubbo.apache.org/en-us/docs/user/demos/local-mock.html) to provide the fallback implementation of degraded Dubbo services.
 
 For Sentinel's best practice in Dubbo, please refer to [Sentinel: the flow sentinel of Dubbo](http://dubbo.apache.org/en-us/blog/sentinel-introduction-for-dubbo.html).
 
 For more details of Dubbo filter, see [here](http://dubbo.apache.org/en-us/docs/dev/impls/filter.html).
 
-## Spring Cloud
-
-Spring Cloud Alibaba Sentinel provides out-of-box integration with Sentinel for Spring Cloud applications and services (Spring Web, Spring WebFlux, RestTemplate, OpenFeign).
-
-Please refer to [Spring Cloud Alibaba](https://github.com/spring-cloud-incubator/spring-cloud-alibaba) for more information. Demo: [sentinel-guide-spring-cloud](https://github.com/sentinel-group/sentinel-guides/tree/master/sentinel-guide-spring-cloud)
-
-## Spring WebFlux
-
-> Note: supported since Sentinel 1.5.0. This module requires JDK 8 or later version.
-
-See [the document of Sentinel Spring WebFlux Adapter module](https://github.com/alibaba/Sentinel/blob/master/sentinel-adapter/sentinel-spring-webflux-adapter/README.md).
-
-## gRPC
+### gRPC
 
 Sentinel provides integration with [gRPC Java](https://github.com/grpc/grpc-java). Sentinel gRPC Adapter provides client and server interceptor for gRPC services. Add the following dependency in `pom.xml` (if you are using Maven):
 
@@ -169,13 +177,12 @@ Server server = ServerBuilder.forPort(port)
 ```
 
 > Note that currently the interceptor only supports unary methods in gRPC.
-  In some circumstances (e.g. asynchronous call), the response time might not be accurate.
 
 ## Reactive support
 
 ### Reactor
 
-> Note: supported since Sentinel 1.5.0. This module requires JDK 8 or later version.
+> Note: supported since Sentinel 1.5.0. This module requires JDK 8 or later versions.
 
 Sentinel provides integration module for [Reactor](https://projectreactor.io/).
 
@@ -196,6 +203,67 @@ someService.doSomething() // return type: Mono<T> or Flux<T>
    .transform(new SentinelReactorTransformer<>(resourceName)) // transform here
    .subscribe();
 ```
+
+## API Gateway support
+
+### Spring Cloud Gateway
+
+> Note: this module requires Java 8 or later version.
+
+Sentinel provides an integration module with Spring Cloud Gateway, which supports flow control for routes and customized API groups. The integration module is based on the Sentinel Reactor Adapter.
+
+Add the following dependency in `pom.xml` (if you are using Maven):
+
+```xml
+<dependency>
+    <groupId>com.alibaba.csp</groupId>
+    <artifactId>sentinel-spring-cloud-gateway-adapter</artifactId>
+    <version>x.y.z</version>
+</dependency>
+```
+
+Then you only need to inject the corresponding `SentinelGatewayFilter` and `SentinelGatewayBlockExceptionHandler` instance
+in Spring configuration. For example:
+
+```java
+@Configuration
+public class GatewayConfiguration {
+
+    private final List<ViewResolver> viewResolvers;
+    private final ServerCodecConfigurer serverCodecConfigurer;
+
+    public GatewayConfiguration(ObjectProvider<List<ViewResolver>> viewResolversProvider,
+                                ServerCodecConfigurer serverCodecConfigurer) {
+        this.viewResolvers = viewResolversProvider.getIfAvailable(Collections::emptyList);
+        this.serverCodecConfigurer = serverCodecConfigurer;
+    }
+
+    @Bean
+    @Order(-1)
+    public SentinelGatewayBlockExceptionHandler sentinelGatewayBlockExceptionHandler() {
+        // Register the block exception handler for Spring Cloud Gateway.
+        return new SentinelGatewayBlockExceptionHandler(viewResolvers, serverCodecConfigurer);
+    }
+
+    @Bean
+    @Order(-1)
+    public GlobalFilter sentinelGatewayFilter() {
+        return new SentinelGatewayFilter();
+    }
+}
+```
+
+The gateway adapter will regard all `routeId` (defined in Spring properties) and all customized API definitions
+(defined in `GatewayApiDefinitionManager` of `sentinel-api-gateway-adapter-common` module) as resources.
+
+You can register various customized callback in `GatewayCallbackManager`:
+
+- `setBlockHandler`: register a customized `BlockRequestHandler` to handle the blocked request. The default implementation is `DefaultBlockRequestHandler`, which returns default message like `Blocked by Sentinel: FlowException`.
+
+### Zuul 1.x
+
+Sentinel Zuul Adapter provides **route level** and **customized API level**
+flow control for Zuul 1.x. Please refer to [the document here](https://github.com/alibaba/Sentinel/tree/master/sentinel-adapter/sentinel-zuul-adapter).
 
 ## Apache RocketMQ
 
