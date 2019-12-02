@@ -68,10 +68,7 @@ Sentinel can be used to protect your server in case the system load or CPU usage
 
 # How Sentinel works
 
-* Provides APIs and adaptations to popular frameworks to define resources;
-* Collects runtime information and traces the call path of resources;
-* Defines rules in real-time;
-* Provides real-time monitoring and extension rules configuration.
+![image](https://user-images.githubusercontent.com/9434884/69955207-1e5d3c00-1538-11ea-9ab2-297efff32809.png)
 
 # Ecosystem Landscape
 
