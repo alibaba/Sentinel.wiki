@@ -20,7 +20,7 @@ The default port of the HTTP API server is **8719**, but you could modify this v
 
 API: `GET /clusterNode`
 
-```json
+```js
 [
  {"avgRt":0.0, //avg response time per second
  "blockRequest":0, //block count per minute
