@@ -1,4 +1,4 @@
-Sentinel supports flow control for API gateways like Spring Cloud Gateway and Zuul 1.x.
+Sentinel supports flow control for API gateways including Spring Cloud Gateway and Zuul 1.x.
 
 ## Spring Cloud Gateway
 
