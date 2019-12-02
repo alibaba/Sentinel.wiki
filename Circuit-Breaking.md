@@ -2,9 +2,9 @@
 
 Circuit breaking is used to cut down a resource when it is in an unstable state. There are several ways to determine whether a resource is in an unstable state:
 
-- Average Response Time (`DEGRADE_RT`): When the average response time exceeds the threshold (`count` in `DegradeRule`, in ms), the resource enters a quasi-degraded state. If the RT of next coming five requests (i.e. QPS >= 5) still exceeds this threshold, this resource will be degraded, which means that in the next time window (defined in `timeWindow`, in second) all the access to this resource will be blocked.
-- Exception Ratio: `exception ratio = exception count per second / success QPS`. When the ratio exceeds the threshold, access to the resource will be blocked in the specified time window.
-- Exception Count: circuit breaking by exception count per minute.
+- **Average Response Time** (`DEGRADE_RT`): When the average response time exceeds the threshold (`count` in `DegradeRule`, in ms), the resource enters a quasi-degraded state. If the RT of next coming five requests (i.e. QPS >= 5) still exceeds this threshold, this resource will be degraded, which means that in the next time window (defined in `timeWindow`, in second) all the access to this resource will be blocked.
+- **Exception Ratio**: `exception ratio = exception count per second / success QPS`. When the ratio exceeds the threshold, access to the resource will be blocked in the specified time window.
+- **Exception Count**: circuit breaking by exception count per minute.
 
 For circuit breaking rules, you can refer to [here](https://github.com/alibaba/Sentinel/wiki/How-to-Use#circuit-breaking-rules-degraderule).
 
