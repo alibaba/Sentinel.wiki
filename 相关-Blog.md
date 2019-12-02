@@ -1,6 +1,6 @@
 ## 目录
 
-- [Sentinel 为 Dubbo 保驾护航](http://dubbo.incubator.apache.org/zh-cn/blog/sentinel-introduction-for-dubbo.html)
+- [Sentinel 为 Dubbo 保驾护航](https://dubbo.apache.org/zh-cn/blog/sentinel-introduction-for-dubbo.html)
 - [Sentinel 为 RocketMQ 保驾护航](https://github.com/alibaba/Sentinel/wiki/Sentinel-%E4%B8%BA-RocketMQ-%E4%BF%9D%E9%A9%BE%E6%8A%A4%E8%88%AA)
 - [Sentinel 与 Hystrix 的对比](https://github.com/alibaba/Sentinel/wiki/Sentinel-%E4%B8%8E-Hystrix-%E7%9A%84%E5%AF%B9%E6%AF%94)
 - [Guideline: 从 Hystrix 迁移到 Sentinel](https://github.com/alibaba/Sentinel/wiki/Guideline:-%E4%BB%8E-Hystrix-%E8%BF%81%E7%A7%BB%E5%88%B0-Sentinel)
@@ -11,3 +11,10 @@
 - [Sentinel 1.5.1 版本发布](https://sentinelguard.io/zh-cn/blog/sentinel-1-5-1-release.html)
 - [Sentinel 1.6.3 版本发布，引入网关流控控制台支持](https://sentinelguard.io/zh-cn/blog/sentinel-1-6-3-release.html)
 - [Sentinel 1.7.0 发布，支持 Envoy 集群流量控制](https://sentinelguard.io/zh-cn/blog/sentinel-1-7-0-release.html)
+
+---
+
+## English blog posts
+
+- [Sentinel: The flow sentinel of Apache Dubbo services](https://dubbo.apache.org/en-us/blog/sentinel-introduction-for-dubbo.html)
+- [Guideline: Migration from Hystrix to Sentinel](https://sentinelguard.io/en-us/blog/guideline-migrate-from-hystrix-to-sentinel.html)
