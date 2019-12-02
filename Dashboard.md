@@ -49,7 +49,7 @@ If your project is a Maven project, add the following dependency in your `pom.xm
 
 Add dashboard IP address when starting the application: `-Dcsp.sentinel.dashboard.server=consoleIp:port`.
 
-In addition to JVM parameters, you can also do this by configuring property files. For more details, see [Configuration](https://github.com/alibaba/Sentinel/wiki/%E5%90%AF%E5%8A%A8%E9%85%8D%E7%BD%AE%E9%A1%B9).
+In addition to JVM parameters, you can also do this by configuring property files. For more details, see [General Configuration](https://github.com/alibaba/Sentinel/wiki/Common-Configuration).
 
 ## 4. Invocation Resource
 
