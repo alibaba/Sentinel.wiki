@@ -1,12 +1,26 @@
 Sentinel provides real-time metrics, including resource count, response time, concurrency, etc. You can view these metrics on [Sentinel-Dashboard](https://github.com/alibaba/Sentinel/blob/master/sentinel-dashboard/README.md), but you can also use the metrics API to retrieve data.
 
-### Metrics for Resources
+To activate the transport API server, add the following dependency to your `pom.xml`:
 
-1.After an application starts, you can run the following command to fetch the resource list in JSON format.
+```xml
+<dependency>
+    <groupId>com.alibaba.csp</groupId>
+    <artifactId>sentinel-transport-simple-http</artifactId>
+    <version>x.y.z</version>
+</dependency>
+```
 
-  `curl http://localhost:8719/clusterNode`
+The default port of the HTTP API server is **8719**, but you could modify this via the `csp.sentinel.api.port` property item.
 
-  ```javascript
+## Metrics of Resources
+
+### Get real-time metrics of all resources
+
+> Note: the metric is single-instance level.
+
+API: `GET /clusterNode`
+
+```json
 [
  {"avgRt":0.0, //avg response time per second
  "blockRequest":0, //block count per minute
@@ -20,29 +34,30 @@ Sentinel provides real-time metrics, including resource count, response time, co
  "totalRequest":193}, 
   ....
 ]
-
 ```
 
-2.Display resource information by resource name
+### Get real-time metric by resource name
 
-  Run command `curl http://localhost:8719/cnode?id=xxxx` to query a specified resource name. The parameter id corresponds to the resource name. Fuzzy query is supported.
+> Note: the metric is single-instance level.
 
-  `$curl http://11.138.222.145:8719/cnode?id=machine`
-  ``` 
+Run command `curl http://localhost:8719/cnode?id=xxxx` to query a specified resource name. The parameter id corresponds to the resource name. Fuzzy query is supported.
+
+Sample result:
+
+``` 
 idx id                                thread    pass      blocked   success    total    aRt   1m-pass   1m-block   1m-all   exeption   
 6   /app/aliswitch2/machines.json     0         0         0         0          0        0     0         0          0        0          
 7   /app/sentinel-admin/machines.json 0         1         0         1          1        6     0         0          0        0          
 8   /identity/machine.json            0         0         0         0          0        0     0         0          0        0          
 9   /registry/machine                 0         2         0         2          2        1     192       0          192      0          
 10  /app/views/machine.html           0         1         0         1          1        2     0         0          0        0   
-
 ```        
 
-3.Display resources' origin info
+### Display origin metrics of the resource
 
-  `curl http://localhost:8719/origin?id=xxxx`
+Command: `curl http://localhost:8719/origin?id=xxxx`
 
-  ``` 
+``` 
 id: nodeA
 idx origin  threadNum passedQps blockedQps totalQps aRt   1m-passed 1m-blocked 1m-total 
 1   caller1 0         0         0          0        0     0         0          0        
@@ -53,14 +68,10 @@ idx origin  threadNum passedQps blockedQps totalQps aRt   1m-passed 1m-blocked 1
 Context.enter(resourceName，origin) 
 ```
 
-### Resource Path 
+## Invocation Chain
 
-Any resource which calls the following code explicitly will be regarded as an entranceNode, which is the child of root `machine-root`: 
+API: `GET /tree`
 
-```java
-Context.enter(resourceName，origin) 
-```
-Run command `curl http://localhost:8719/tree` to display the calling path in a tree form:
 ``` 
 EntranceNode: machine-root(t:0 pq:1 bq:0 tq:1 rt:0 prq:1 1mp:0 1mb:0 1mt:0)
 -EntranceNode1: Entrance1(t:0 pq:1 bq:0 tq:1 rt:0 prq:1 1mp:0 1mb:0 1mt:0)
@@ -71,9 +82,9 @@ EntranceNode: machine-root(t:0 pq:1 bq:0 tq:1 rt:0 prq:1 1mp:0 1mb:0 1mt:0)
 t:threadNum  pq:passQps  bq:blockedQps  tq:totalQps  rt:averageRt  prq: passRequestQps 1mp:1m-passed 1mb:1m-blocked 1mt:1m-total
 ```
 
-### History Resource Metrics
+## History Resource Metrics
 
-1.Resources metrics log
+### Metric log
 
 Resource metrics log is generated in the directory: `${home}\logs\csp\${appName}-${pid}-metrics.log.${date}.xx`. For example, log file name would be: `app-3518-metrics.log.2018-06-22.1`
 
@@ -93,7 +104,7 @@ Resource metrics log is generated in the directory: `${home}\logs\csp\${appName}
 |8| `2`|the avg response time|
 
 
-2.Block log
+### Block log
 
 Also, the block log will be generated in the dir `${home}\logs\csp\sentinel-block.log`. If no block happens, the log will not be generated.
 
@@ -105,19 +116,21 @@ Also, the block log will be generated in the dir `${home}\logs\csp\sentinel-bloc
 | :--- | :----: | :---- |
 |1|`2014-06-20 16:35:10`|timestamp|
 |2|`1`|the resource index|
-|3| `sayHello(java.lang.String,long)|resource name|
+|3| `sayHello(java.lang.String,long)` |resource name|
 |4| `XXXException`| `FlowException` is blocked by flow rules, `DegradeException` is blocked by degradation rules，`SystemException`is blocked by system rules|
 |5| `default`|the limit app defined in effective rule|
 |6| `origin`|the origin of the blocked resource. could be empty|
 |7| `61,0`|61 the blocked count this second. and 0 can be ignored|
 
-3.Real-time query
+### Metric log fetching API
+
 ```shell
 curl http://localhost:8719/metric?startTime=XXXX&endTime=XXXX
 ```
-  [History Resource Metrics](https://github.com/alibaba/Sentinel/wiki/Metrics#history-resource-metrics)
 
-  ```
+[History Resource Metrics](https://github.com/alibaba/Sentinel/wiki/Metrics#history-resource-metrics)
+
+```
 1529998904000|2018-06-26 15:41:44|abc|100|0|0|0|0
 1529998905000|2018-06-26 15:41:45|abc|4|5579|104|0|728
 1529998906000|2018-06-26 15:41:46|abc|0|15698|0|0|0
