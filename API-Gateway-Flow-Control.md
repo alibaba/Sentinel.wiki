@@ -2,8 +2,10 @@ Sentinel supports flow control for API gateways like Spring Cloud Gateway and Zu
 
 ## Spring Cloud Gateway
 
-Sentinel provides the integration module with Spring Cloud Gateway.
-The integration module is based on [the Sentinel Reactor Adapter](https://github.com/alibaba/Sentinel/tree/master/sentinel-adapter/sentinel-reactor-adapter).
+Sentinel provides the integration module with Spring Cloud Gateway, providing two levels of flow control:
+
+- Route level: flow control for defined routes in Spring properties file.
+- Customized API group level: flow control for customized API groups defined in `GatewayApiDefinitionManager` of Sentinel.
 
 Add the following dependency in `pom.xml` (if you are using Maven):
 
@@ -55,6 +57,13 @@ You can register various kinds of customized callback in `GatewayCallbackManager
 
 ## Zuul 1.x
 
+Sentinel provides the integration module with Zuul 1.x, providing two levels of flow control:
+
+- Route level: flow control for defined routes in Zuul properties file.
+- Customized API group level: flow control for customized API groups defined in `GatewayApiDefinitionManager` of Sentinel.
+
+To introduce Sentinel to your Zuul gateway, add the following dependency in `pom.xml` (if you are using Maven):
+
 ```xml
 <dependency>
     <groupId>com.alibaba.csp</groupId>
@@ -62,5 +71,27 @@ You can register various kinds of customized callback in `GatewayCallbackManager
     <version>x.y.z</version>
 </dependency>
 ```
+
+Then for Spring Cloud Zuul users, we only need to inject the three filters in Spring configuration class like this:
+
+@Configuration
+public class ZuulConfig {
+
+    @Bean
+    public ZuulFilter sentinelZuulPreFilter() {
+        // We can provider the filter order here.
+        return new SentinelZuulPreFilter(10000);
+    }
+
+    @Bean
+    public ZuulFilter sentinelZuulPostFilter() {
+        return new SentinelZuulPostFilter(1000);
+    }
+
+    @Bean
+    public ZuulFilter sentinelZuulErrorFilter() {
+        return new SentinelZuulErrorFilter(-1);
+    }
+}
 
 ## The dashboard of gateway flow control
