@@ -8,7 +8,7 @@ Cluster flow control is useful in plenty of scenarios. For example:
 - There are 50 instances in the service cluster, and you're going to limit the frequency of one invocation to 10 per second in total.
 - The traffic towards each instance might be uneven, so if we set local flow rules, requests might be blocked when specific instances are targeted with large traffic, while the total QPS has not reached the threshold sum.
 
-<img src="https://user-images.githubusercontent.com/9434884/65305357-8f39bc80-dbb5-11e9-96d6-d1111fc365a9.png" alt="clustr-token-server-overview" height="60%" width="60%">
+<img src="https://user-images.githubusercontent.com/9434884/65305357-8f39bc80-dbb5-11e9-96d6-d1111fc365a9.png" alt="clustr-token-server-overview" height="75%" width="75%">
 
 ## Cluster Flow Rule
 
