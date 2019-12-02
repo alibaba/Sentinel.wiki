@@ -1,6 +1,6 @@
-When an entry is created, a series of slots are created as well. These slots have different responsibilities, some for tracing, some for collecting and calculating run-time information, some for flow control, some for circuit breaking, and so on. You can customize your own logic by adding slots based on the following 3 fundamental slots.
+When an entry is created, a series of slots are created as well. These slots have different responsibilities, some for tracing, some for collecting and calculating run-time information, some for flow control, some for circuit breaking, and so on. You can customize your own logic by adding slots based on the following fundamental slots.
 
-<img src="https://github.com/alibaba/Sentinel/blob/master/doc/image/slots.gif" width="600" />
+![image](https://user-images.githubusercontent.com/9434884/69955207-1e5d3c00-1538-11ea-9ab2-297efff32809.png)
 
 ##  NodeSelectorSlot: Trace nodes and form a calling tree in the memory
 
