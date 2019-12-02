@@ -48,7 +48,7 @@ Roadmap 时间点：
 - Tasks：
   - ✅Sentinel 集群限流客户端、服务端接口抽象设计，通信协议设计
   - ✅Sentinel 集群限流默认实现
-  - ✅与 Envoy Rate Limiting Service 适配
+  - ✅与 Envoy global rate limiting service 适配
   - 与 Istio 适配（Quota Management in Istio Mixer）
   - 集群限流客户端多语言支持（C++ / Golang 等）
 
