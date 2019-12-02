@@ -74,6 +74,7 @@ To introduce Sentinel to your Zuul gateway, add the following dependency in `pom
 
 Then for Spring Cloud Zuul users, we only need to inject the three filters in Spring configuration class like this:
 
+```java
 @Configuration
 public class ZuulConfig {
 
@@ -93,5 +94,4 @@ public class ZuulConfig {
         return new SentinelZuulErrorFilter(-1);
     }
 }
-
-## The dashboard of gateway flow control
+```
