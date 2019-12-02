@@ -2,7 +2,7 @@
 
 Adaptive system protection maintains high system throughput under the premise of reliability of the system.
 
-The idea of [TCP BBR](https://en.wikipedia.org/wiki/TCP_congestion_control#TCP_BBR) gives us inspiration. We should balance the requests that the system can handle and the requests that are allowed to pass, rather than relying on a single metric (system load). Our ultimate goal is to increase the throughput of the system within appropriate system load, rather than the load must be restricted below a threshold.
+The idea of [TCP BBR](https://en.wikipedia.org/wiki/TCP_congestion_control#TCP_BBR) gives us inspiration. We should balance the requests that the system can handle and the requests that are allowed to pass, rather than relying on a single metric (system load). Our ultimate goal is to increase the throughput of the system within the appropriate system load, rather than the load must be restricted below a threshold.
 
 Sentinel's approach to system load protection is to use `load1` as the metric to initiate traffic control, and the traffic allowed to pass is determined by the ability to process the request, including the response time and current QPS.
 
@@ -12,10 +12,11 @@ We've provided a demo for system adaptive protection: [SystemGuardDemo](https://
 
 There are several kinds of global protection item:
 
-- System load
+- System load (load1)
+- System CPU usage
 - Global inbound QPS
 - Global average response time
-- Global max thread count
+- Global max concurrency (of inbound traffic)
 
 Note that the system rules will take effect only for **inbound traffic** (`EntryType.IN`).
 
@@ -30,7 +31,7 @@ Note that the system rules will take effect only for **inbound traffic** (`Entry
 The request will be blocked under the condition:
 
 - Current system load (`load1`) exceeds the threshold (`highestSystemLoad`);
-- Current concurrent requests exceeds the estimated capacity (`thread count > minRt * maxQps`)
+- Current concurrent requests exceed the estimated capacity (`thread count > minRt * maxQps`)
 
 ### Global Metrics Protection
 
