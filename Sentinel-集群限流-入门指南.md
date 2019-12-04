@@ -77,12 +77,12 @@ Sentinel 提供 API 来对 client / server 进行配置以及指定模式，但�
 <dependency>
     <groupId>com.alibaba.csp</groupId>
     <artifactId>sentinel-cluster-client-default</artifactId>
-    <version>1.4.2</version>
+    <version>1.7.0</version>
 </dependency>
 <dependency>
     <groupId>com.alibaba.csp</groupId>
     <artifactId>sentinel-cluster-server-default</artifactId>
-    <version>1.4.2</version>
+    <version>1.7.0</version>
 </dependency>
 ```
 
