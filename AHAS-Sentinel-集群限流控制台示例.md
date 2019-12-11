@@ -10,15 +10,13 @@
 <dependency>
   <groupId>com.alibaba.csp</groupId>
   <artifactId>ahas-sentinel-client</artifactId>
-  <version>1.4.0</version>
+  <version>1.5.0</version>
 </dependency>
 ```
 
 `ahas-sentinel-client` 中会包含 `sentinel-core` 以及集群限流等必要依赖，以及连接 AHAS Sentinel 控制台所需模块（鉴权、通信、动态数据源等）。
 
-> **注意**：ahas-sentinel-client 1.3.x 仅兼容 Sentinel 1.6.0 及以上版本；ahas-sentinel-client 1.2.x 仅兼容 Sentinel 1.5.0 及以上版本。
-
-若之前接入了开源 Sentinel 控制台，则需要将相关的通信依赖（如 `sentinel-transport-simple-http` 或 `sentinel-transport-netty-http`）替换成此依赖。若希望从 AHAS Sentinel 控制台切换到开源 Sentinel 控制台，只需要将依赖替换回来，修改一下启动参数即可。
+若之前接入了开源 Sentinel 控制台，则需要将所有开源依赖去掉，替换成此依赖。若希望从 AHAS Sentinel 控制台切换到开源 Sentinel 控制台，只需要将依赖替换回来，修改一下启动参数即可。
 
 ## 2. 开通 AHAS，获取启动参数
 
