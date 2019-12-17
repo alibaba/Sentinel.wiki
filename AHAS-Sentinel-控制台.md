@@ -1,9 +1,9 @@
 [AHAS Sentinel 控制台](https://ahas.console.aliyun.com/) 是 Sentinel 控制台的阿里云上版本，提供企业级的控制台服务，包括：
 
-- 可靠的实时监控和历史秒级监控数据查询
+- 可靠的实时监控和历史秒级监控数据查询，包含 QPS、RT、load、CPU 使用率等指标，支持按照调用类型分类，支持同比/环比展示
 - 热力图概览，可以快速定位不稳定的机器
 - 动态规则管理/推送，无需自行配置外部数据源
-- 实时请求链路查看
+- 告警中心（触发流控、CPU 利用率高等事件）
 
 若您已是 Sentinel 用户并接入了 [开源 Sentinel 控制台](https://github.com/alibaba/Sentinel/wiki/%E6%8E%A7%E5%88%B6%E5%8F%B0)，您只需替换一下依赖即可快速接入到 AHAS Sentinel 控制台。同样您也可以快速从云上控制台切换到开源控制台。
 
@@ -23,7 +23,7 @@
 </dependency>
 ```
 
-`ahas-sentinel-client` 中会包含 `sentinel-core` 等必要依赖，以及连接 AHAS Sentinel 控制台所需模块。
+`ahas-sentinel-client` 中会包含 `sentinel-core` 等必要依赖，以及连接 AHAS Sentinel 控制台所需通信模块。
 
 若您之前接入了开源 Sentinel 控制台，则需要将相关的依赖去除后替换成此依赖，否则将无法正确连接 AHAS Sentinel 控制台。若希望从 AHAS Sentinel 控制台切换到开源 Sentinel 控制台，只需要将依赖替换回来，修改一下启动参数即可。
 
@@ -70,11 +70,21 @@
 
 ### 4.1 实时监控
 
-**监控详情页面**展现当前应用中的所有资源的实时监控数据，同时针对每个资源可以查看 30 分钟之内的历史数据。
+#### 4.1.1 应用概览
 
-![AHAS Sentinel Dashboard](https://user-images.githubusercontent.com/9434884/50573511-4d42cd80-0e10-11e9-9f4a-496bfe4b8fcf.png)
+应用概览页面展示了应用的限流指标详情、QPS 热力图、集群的平均 CPU 和负载，以及 TOP 形式的请求、流控、响应时间、异常等信息。
 
-操作指南可以参考 [监控详情文档](https://help.aliyun.com/document_detail/97578.html#h2-u76D1u63A7u8BE6u60C52)。
+![AHAS Sentinel Dashboard](http://static-aliyun-doc.oss-cn-hangzhou.aliyuncs.com/assets/img/92301/156713487657663_zh-CN.png)
+
+详情可以参考 [应用概览文档](https://help.aliyun.com/document_detail/97578.html)。
+
+#### 4.1.2 监控详情
+
+**监控详情页面** 展现当前应用中的所有资源的实时监控数据，同时针对机器和资源维度查看历史数据。
+
+![AHAS Sentinel Dashboard](https://user-images.githubusercontent.com/9434884/70971125-2f32b380-20db-11ea-89a8-45c6aaa2ded2.png)
+
+操作指南可以参考 [监控详情文档](https://help.aliyun.com/document_detail/132043.html)。
 
 ### 4.2 请求链路
 
@@ -93,13 +103,13 @@
 
 **机器列表页面**会展示您的某个应用接入 AHAS Sentinel 控制台的所有实例。当一段时间没有向 AHAS Sentinel 控制台发送心跳时，此实例会自动被标记为失联状态。
 
-![image](https://aliware-images.oss-cn-hangzhou.aliyuncs.com/ahas/page_instance_list.png)
+![image](https://user-images.githubusercontent.com/9434884/70971365-c39d1600-20db-11ea-9ddc-ec19ae9be40e.png)
 
 ### 4.4 规则管理
 
 AHAS Sentinel 控制台同时提供完善的动态规则管理以及推送的功能。您无需再配置动态规则源，只需引入 `ahas-sentinel-client` 依赖即可自动接入云上的配置中心，无需自己配置。
 
-规则管理包括几种规则的页面：[流控规则](https://help.aliyun.com/document_detail/101077.html)、[降级规则](https://help.aliyun.com/document_detail/101078.html)、[系统保护规则](https://help.aliyun.com/document_detail/101079.html)。您可以在页面查看、管理规则：
+规则管理包括几种规则的页面：[流控规则](https://help.aliyun.com/document_detail/101077.html)、[熔断降级规则](https://help.aliyun.com/document_detail/101078.html)、[系统保护规则](https://help.aliyun.com/document_detail/101079.html)、热点规则。您可以在页面查看、管理规则：
 
 ![image](https://user-images.githubusercontent.com/9434884/50578330-b871bb80-0e73-11e9-9557-829499bbcd40.png)
 
