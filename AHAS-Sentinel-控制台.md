@@ -19,15 +19,15 @@
 <dependency>
     <groupId>com.alibaba.csp</groupId>
     <artifactId>ahas-sentinel-client</artifactId>
-    <version>1.4.0</version>
+    <version>1.5.0</version>
 </dependency>
 ```
 
 `ahas-sentinel-client` 中会包含 `sentinel-core` 等必要依赖，以及连接 AHAS Sentinel 控制台所需模块。
 
-若您之前接入了开源 Sentinel 控制台，则需要将相关的通信依赖（如 `sentinel-transport-simple-http` 或 `sentinel-transport-netty-http`）替换成此依赖，否则将无法正确连接 AHAS Sentinel 控制台。若希望从 AHAS Sentinel 控制台切换到开源 Sentinel 控制台，只需要将依赖替换回来，修改一下启动参数即可。
+若您之前接入了开源 Sentinel 控制台，则需要将相关的依赖去除后替换成此依赖，否则将无法正确连接 AHAS Sentinel 控制台。若希望从 AHAS Sentinel 控制台切换到开源 Sentinel 控制台，只需要将依赖替换回来，修改一下启动参数即可。
 
-> **注意**：ahas-sentinel-client 1.3.x 仅兼容 Sentinel 1.6.0 及以上版本；ahas-sentinel-client 1.2.x 仅兼容 Sentinel 1.5.x 版本。
+> **注意**：从 AHAS Sentinel Client 1.4.1 开始，AHAS SDK 依赖和开源 Sentinel 依赖不再支持同时引用。AHAS Sentinel Client 1.4.0 版本兼容 Sentinel 1.6.3 版本。
 
 如果您未使用依赖管理工具，请到 [Maven Center Repository](https://mvnrepository.com/artifact/com.alibaba.csp/ahas-sentinel-client) 直接下载 JAR 包，然后将其添加到 classpath 下即可。
 
