@@ -247,6 +247,12 @@ A: 请确保对应的依赖和参数配置正确。接入控制台需要上报�
 
 ---
 
+Q: 控制台如何开启/关闭某一条规则？
+
+A: 规则本身没有开启/关闭状态，但推送的规则 JSON 里面可以有自定义字段，注册动态规则源的时候实现自定义的 `Converter` 来解析，把非开启状态的规则过滤掉即可。可以参考该 issue：[#798](https://github.com/alibaba/Sentinel/issues/798)
+
+---
+
 #### Q: Sentinel 控制台没有显示我的应用，或者没有监控展示，如何排查？
 
 A: Sentinel Dashboard 是一个单独启动的控制台，应用若想上报监控信息给 Sentinel 控制台，需要引入 Sentinel 上报信息的 transport 模块。它们各自有自己的通信端口，其中控制台的端口可通过启动参数 `-Dserver.port=xxxx` 进行配置，而 Sentinel transport 模块的端口可以通过启动参数 `-Dcsp.sentinel.api.port` 进行配置（默认是 **8719**）。两者都启动之后，Sentinel 客户端在**首次访问资源时**会初始化并给控制台发送心跳，之后控制台会通过接入端提供的端口对 Sentinel 进行访问来拉取相关信息。基于此，接入控制台需要的步骤如下：
