@@ -10,8 +10,8 @@ Roadmap 时间点：
 | ✅1.6.0     | **2019.4** | API Gateway 流控 |
 | ✅Sentinel C++ V1 | **2019.6** | Sentinel C++ 基础功能（统计、流控、监控）|
 | ✅1.7.0     | **2019.11** | Service Mesh 初步支持 |
-| 1.8.0     | **2019.12** | Cloud Native 生态、Sentinel Golang 版本  |
-| 2.0.0     | **2020.03** | 丰富的自适应限流策略 |
+| Sentinel Golang V1  | **2020.01** | Sentinel Golang 版本，Cloud Native 生态 |
+| 2.0.0     | **2020.03** | 自适应限流策略完善 |
 
 详细 Roadmap:
 
@@ -20,16 +20,17 @@ Roadmap 时间点：
 | 注解支持     | 高     | 高     | 0.1.1 |
 | ⚡️异步调用支持     | 高     | 高     | 0.2.0 |
 | ⚡️热点参数限流   | 高     | 中     | 0.2.0 |
-| 黑白名单功能     | 中     | 中     | 0.2.0 |
+| 来源访问控制（黑白名单）     | 中     | 中     | 0.2.0 |
 | ⚡️集群限流（基础版）  | 高   | 高  | 1.4.0 |
 | 与更多主流框架适配   | 中     | 高     | 流动进行 |
 | 与更多的数据源适配   | 中     | 高     | 流动进行 |
 | ⚡️Reactive 支持   | 高     | 高     | 1.5.0 |
-| ⚡️指标/监控 API 标准化  | 高     | 高     | 1.8.0（长期） |
-| 高版本 Java 适配（JDK 11）     | 低     | 高   | 流动进行 |
-| ⚡️Service Mesh 支持  | 高   | 高  | 2.0.0（长期） |
-| ⚡️多语言支持（集群限流客户端） | 低     | 中  | 长期 |
-| ⚡️智能化、自适应限流 | 高     | 高  | 2.0.0（长期） |
+| ⚡️API Gateway 流量控制   | 高     | 高     | 1.6.0 |
+| ⚡️Envoy 全局流量控制支持   | 高     | 高     | 1.7.0 |
+| 指标/监控 API 标准化  | 中     | 高     | 长期 |
+| ⚡️完善的 Service Mesh 支持  | 高   | 高  | 2.0.0（长期） |
+| ⚡️多语言支持（C++/Go 原生版本） | 中  | 高  | 长期 |
+| ⚡️智能化、自适应限流 | 中   | 高  | 2.0.0（长期） |
 
 开源生态：
 
@@ -67,6 +68,9 @@ Roadmap 时间点：
   - 指标统计标准化、完善，可以对外提供完善的 metrics 的功能
   - 监控 API 标准化，同时可以适配常用的开源方案（如 Prometheus）
   - 监控信息的可视化与开源方案适配（如 Grafana）
+- 目前的设计
+  - 控制台监控存储接口：[`MetricsRepository`](https://github.com/alibaba/Sentinel/blob/master/sentinel-dashboard/src/main/java/com/alibaba/csp/sentinel/dashboard/repository/metric/MetricsRepository.java)
+  - 指标统计 SPI：[`MetricExtension`](https://github.com/alibaba/Sentinel/blob/master/sentinel-core/src/main/java/com/alibaba/csp/sentinel/metric/extension/MetricExtension.java) (since 1.6.1)
 
 ## Sentinel 多语言
 
@@ -85,7 +89,7 @@ Roadmap 时间点：
 - Motivation：与更多的主流框架适配，与更多的动态配置/存储适配，可以吸引更多的用户。
 - 目标：
   - 框架适配：如更完善的 gRPC 适配、Vert.x、RxJava 2.x 整合等
-  - DataSource 适配：如 etcd, MongoDB, MySQL, Consul 等
+  - DataSource 适配：如 etcd, MongoDB, MySQL, Eureka 等
 - Note：欢迎大家来贡献
 
 ## 高版本 Java 适配
