@@ -1,8 +1,32 @@
+# 1.7.1
+
+(staging, estimated release date: 2019/12/25)
+
+## Features / Enhancements
+
+- Add Sentinel Spring Web MVC adapter module ([#1104](https://github.com/alibaba/Sentinel/pull/1104))
+- Improve async invocation support for Dubbo 2.7.2+ in `sentinel-apache-dubbo-adapter` ([#1124](https://github.com/alibaba/Sentinel/pull/1124))
+- Support configuration for the heartbeat API path in transport module ([#515](https://github.com/alibaba/Sentinel/pull/515))
+- Refactor: Get the max allowed RT directly from `SentinelConfig.statisticMaxRt()` to avoid implicit dependency chain ([#1173](https://github.com/alibaba/Sentinel/pull/1173))
+- Support setting config file path via system environment and improve error handling in SentinelConfigLoader
+
+## Bug fixes
+
+- Fix the incorrect logic of handling the end separator of the log directory in LogBase ([#1172](https://github.com/alibaba/Sentinel/pull/1172))
+- Fix Content-Type matching bug in `sentinel-transport-simple-http` module ([#1207](https://github.com/alibaba/Sentinel/pull/1207))
+- Fix the incorrect logic of getting maxSuccessQps in StatisticNode ([#1196](https://github.com/alibaba/Sentinel/pull/1196))
+
+## Dashboard
+
+- Improve the ACL checking mechanism and add `@AuthAction` annotation support ([#1042](https://github.com/alibaba/Sentinel/pull/1042))
+- Change the charset of UrlEncodedFormEntity to UTF-8 in `SentinelApiClient` to support non-ASCII characters ([#1207](https://github.com/alibaba/Sentinel/pull/1207))
+- Improve error handling in FlowController
+
 # 1.7.0
 
 (2019/11/12)
 
-In this version, Sentinel provides an Envoy Global RLS implementation using Sentinel token server, so that Envoy service mesh could leverage the distributed flow control capability of Sentinel. See [here](https://github.com/alibaba/Sentinel/tree/master/sentinel-cluster/sentinel-cluster-server-envoy-rls) for details.
+In this version, Sentinel provides an Envoy global rate limiting service implementation using Sentinel token server, so that Envoy service mesh could leverage the distributed flow control capability of Sentinel. See [here](https://github.com/alibaba/Sentinel/tree/master/sentinel-cluster/sentinel-cluster-server-envoy-rls) for details.
 
 Since 1.7.0, Sentinel supports configuration via arbitrary properties files. We could set the path of the properties file with the `-Dcsp.sentinel.config.file` property item. See [here](https://github.com/alibaba/Sentinel/wiki/Common-Configuration) for more details.
 
