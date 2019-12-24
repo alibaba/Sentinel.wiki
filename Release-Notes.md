@@ -20,7 +20,6 @@
 
 - Improve the ACL checking mechanism and add `@AuthAction` annotation support ([#1042](https://github.com/alibaba/Sentinel/pull/1042))
 - Change the charset of UrlEncodedFormEntity to UTF-8 in `SentinelApiClient` to support non-ASCII characters ([#1207](https://github.com/alibaba/Sentinel/pull/1207))
-- Improve error handling in FlowController
 
 # 1.7.0
 
