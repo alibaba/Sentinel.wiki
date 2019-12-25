@@ -1,6 +1,6 @@
 # 1.7.1
 
-(staging, estimated release date: 2019/12/25)
+(2019/12/25)
 
 ## Features / Enhancements
 
