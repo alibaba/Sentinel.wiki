@@ -341,6 +341,8 @@ A: 对应规则中的 `limitApp`，即请求来源，通过入口处 `ContextUti
 
 A: 可能是 Sentinel 相关依赖版本不一致导致的（尤其是 sentinel-core >= 1.6.0 而 sentinel-transport-common < 1.6.0 的情况）。可以参考：https://github.com/alibaba/Sentinel/issues/924
 
+特别地，若控制台版本 >= 1.7.1，请将接入端的相关依赖也升级至 1.7.1 及以上版本。
+
 ## 规则存储与动态规则数据源（DataSource）
 
 Q: 动态规则数据源分为哪几种？各自的使用场景？
