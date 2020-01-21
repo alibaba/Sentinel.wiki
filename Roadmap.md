@@ -10,7 +10,7 @@ Roadmap 时间点：
 | ✅1.6.0     | **2019.4** | API Gateway 流控 |
 | ✅Sentinel C++ V1 | **2019.6** | Sentinel C++ 基础功能（统计、流控、监控）|
 | ✅1.7.0     | **2019.11** | Service Mesh 初步支持 |
-| Sentinel Golang V1  | **2020.01** | Sentinel Golang 版本，Cloud Native 生态 |
+| Sentinel Golang V1  | **2020.02** | Sentinel Golang 版本，Cloud Native 生态 |
 | 2.0.0     | **2020.03** | 自适应限流策略完善 |
 
 详细 Roadmap:
@@ -50,8 +50,8 @@ Roadmap 时间点：
   - ✅Sentinel 集群限流客户端、服务端接口抽象设计，通信协议设计
   - ✅Sentinel 集群限流默认实现
   - ✅与 Envoy global rate limiting service 适配
-  - 与 Istio 适配（Quota Management in Istio Mixer）
-  - 集群限流客户端多语言支持（C++ / Golang 等）
+  - 与 Istio 适配（Istio Mixer Quota Management）
+  - 集群限流客户端多语言支持（Golang / C++ 等）
 
 ## Reactive 支持
 
