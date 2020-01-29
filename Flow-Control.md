@@ -1,65 +1,39 @@
-# Index
-
 - [Introduction](#Introduction)
 - [Flow Control by Thread Count / QPS](#flow-control-by-threadqps)
 - [Flow Control by invocation chain](#flow-control-by-call-path)
 
-# Introduction
+## Introduction
 
-Based on the runtime statistics collected in previous slots, FlowSlot will use pre-set rules to decide whether the incoming requests should be controlled.
-
-`SphU.entry(resourceName)` will throw `FlowException` if any rule is triggered. You can customize your own logic by catching this exception. 
+Based on the real-time statistics collected in Sentinel, FlowSlot will use pre-set rules to decide whether the incoming requests should be controlled.
 
 One resource can have multiple flow control rules. The `FlowSlot` will traverse these rules until one of them is triggered or all rules have been passed.
 
-A flow control rule consists of the following elements, and you can use a combination of different elements to cater for different flow control needs.
+A flow control rule mainly consists of the following items, and you can use a combination of different items to satisfy different flow control needs.
 
-- resource：resource name
-- count: thresholds of flow control
-- grade: threshold type, can be QPS or thread number
-- strategy: select flow control strategy based on calling trace (invocation chain)
-- controlBehavior: effect of traffic shaping
+- `resource`：resource name
+- `count`: the threshold
+- `grade`: metric type (QPS or concurrency)
+- `strategy`: select flow control strategy based on invocation relation (invocation chain)
+- `controlBehavior`: effect of traffic shaping
 
 # Flow Control by Thread/QPS
 
 ## Metric Type
 
-You can control either by *thread count* or *QPS*. It is defined by the `grade` field in `FlowRule`. Both concurrent thread count and request count are collected at runtime, and you can run the following command to view the statistics:
+You can control either by *QPS* *thread count (concurrency)*. It is defined by the `grade` field in `FlowRule`. Both concurrent thread count and request count are collected at runtime.
 
-```shell
-curl http//localhost:8719/tree?type=root
-```
+### Concurrency
 
-The output is as follows:
+This mode is usually used to prevent thread pools from being occupied. If an invocation takes a long time to finish, threads blocked on the invocation will be congested. The longer the response takes, the more threads might be occupied.
 
-```
- idx id    thread pass  blocked   success total aRt   1m-pass   1m-block   1m-all   exception   
-2   abc647 0      460    46          46   1    27      630       276        897      0
-``` 
+Besides concurrency (aka. semaphore isolation), there are other ways to achieve this: thread pool isolation.
 
-- thread: the number of threads which are currently processing the resource; 
-- pass: the count of incoming requests within one second; 
-- blocked: the count of requests blocked within one second; 
-- success: the count of the requests successfully processed within one second; 
-- RT: the average response time of the requests within a second; 
-- total: the sum of incoming requests and blocked requests within one second; 
-- 1m-pass: the count of incoming requests within one minute; 
-- 1m-block: the count of requests blocked within one minute; 
-- 1m-all: the total of incoming and blocked requests within 1 minute; 
-- exception: the count of exceptions in one second.
+- Thread pool isolation: Allocate managed thread pools to handle different invocations. When there are no more idle threads in the pool, the request is rejected without affecting other resources. When an invocation exceeds the timeout, the invocation will be cut down.
+- Semaphore isolation: Limit the concurrency count of the invocation.
 
-### Concurrent Thread count
+The benefit of using thread pools is that you can isolate business logic completely by pre-allocating thread pools. But it also brings us extra costs of context switch and additional threads. If the incoming request is already handled in a separate thread, for instance, a servlet request, it will almost double the thread overhead if using the thread pool mode.
 
-This mode is usually used to protect threads from being occupied. If a resource takes a long time to finish, threads blocked in this resource will begin to be occupied. The longer the response takes, the more threads might be occupied. 
-
-Besides thread count, there are 2 other ways to achieve this, thread pool or semaphore.
-
-- Thread pool: Allocate a thread pool to handle these resources. When there is no more idle thread in the pool, the request is rejected without affecting other resources.
-- Semaphore: Use semaphore to control the concurrent count of the threads.
-
-The benefit of using thread pools is that you can isolate business logic completely by pre-allocating thread pools. But it also brings us extra costs of context switch and additional threads. If the incoming request is already handled in a separated thread, for instance, a servlet request, it will almost double the thread count if using the thread pool mode.
-
-So we recommend to use concurrent thread count flow control, which represents lightweight semaphore isolation.
+So we recommend using concurrent thread count flow control, which represents lightweight semaphore isolation.
 
 ### QPS
 
@@ -83,7 +57,7 @@ This strategy strictly controls the interval between requests. In other words, i
 
 ![Uniform rate](https://github.com/alibaba/Sentinel/wiki/image/uniform-speed-queue.png)
 
-This strategy is an implement of [leaky bucket](https://en.wikipedia.org/wiki/Leaky_bucket). It is used to handle requests at a stable rate and is often used to process burst requests instead of rejecting them. For instance, a sudden inflow of messages. When a large number of requests arrive at the same time, the system can handle all these incoming requests at a fixed rate.
+This strategy is an implementation of [leaky bucket](https://en.wikipedia.org/wiki/Leaky_bucket). It is used to handle requests at a stable rate and is often used to process burst requests instead of rejecting them. For instance, a sudden inflow of messages. When a large number of requests arrive at the same time, the system can handle all these incoming requests at a fixed rate.
 
 # Flow Control by Call Path
 
