@@ -255,6 +255,6 @@ curl http://localhost:8719/setRules?type=<XXXX>&data=<DATA>
 
 ## Integrate with rule repositories
 
-[DataSource](https://github.com/alibaba/Sentinel/blob/master/sentinel-extension/src/main/java/com/alibaba/csp/sentinel/datasource/AbstractDataSource.java) is designed to integrate rules to customized repositories and make rules persistent. 
+[DataSource](https://github.com/alibaba/Sentinel/blob/master/sentinel-extension/sentinel-datasource-extension/src/main/java/com/alibaba/csp/sentinel/datasource/AbstractDataSource.java) is designed to integrate rules to customized repositories and make rules persistent. 
 
 For more details, you can refer to [Dynamic Rule Configuration](https://github.com/alibaba/Sentinel/wiki/Dynamic-Rule-Configuration).
