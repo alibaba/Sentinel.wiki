@@ -48,8 +48,7 @@ try {
 
     // Your business logic here.
 } catch (BlockException ex) {
-    // Resource is rejected.
-
+    // The invocation is rejected.
     // Here to handle the block exception
 } finally {
     // DO NOT forget to exit the entry!
