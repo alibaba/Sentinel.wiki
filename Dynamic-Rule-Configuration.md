@@ -1,3 +1,5 @@
+> For Chinese version, see [动态规则扩展](https://github.com/alibaba/Sentinel/wiki/动态规则扩展).
+
 ## Rules
 
 Sentinel's philosophy is that developers only need to pay attention to the definition of resources. Various rules can be dynamically added and updated as soon as the resource is defined. Sentinel provides two ways to modify the rules:
