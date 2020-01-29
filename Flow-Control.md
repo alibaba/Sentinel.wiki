@@ -20,7 +20,7 @@ A flow control rule mainly consists of the following items, and you can use a co
 
 ## Metric Type
 
-You can control either by *QPS* *thread count (concurrency)*. It is defined by the `grade` field in `FlowRule`. Both concurrent thread count and request count are collected at runtime.
+You can control either by *QPS* and *concurrency*. It is defined by the `grade` field in `FlowRule`. Both concurrent thread count and request count are collected at runtime.
 
 ### Concurrency
 
