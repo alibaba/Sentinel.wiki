@@ -10,8 +10,9 @@ Roadmap 时间点：
 | ✅1.6.0     | **2019.4** | API Gateway 流控 |
 | ✅Sentinel C++ V1 | **2019.6** | Sentinel C++ 基础功能（统计、流控、监控）|
 | ✅1.7.0     | **2019.11** | Service Mesh 初步支持 |
-| ✅Sentinel Go V1  | **2020.02** | Sentinel Golang 版本，Cloud Native 生态 |
-| 2.0.0     | **2020.05** | 自适应限流策略完善 |
+| ✅Sentinel Go 0.1.0  | **2020.02** | 首个 Golang 版本 |
+| ✅Sentinel Go 1.0  | **2020.05** | Cloud Native 生态 |
+| 2.0.0     | **2020.08** | 自适应限流策略完善，云原生演进 |
 
 详细 Roadmap:
 
