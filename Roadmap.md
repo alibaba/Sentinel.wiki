@@ -10,8 +10,8 @@ Roadmap 时间点：
 | ✅1.6.0     | **2019.4** | API Gateway 流控 |
 | ✅Sentinel C++ V1 | **2019.6** | Sentinel C++ 基础功能（统计、流控、监控）|
 | ✅1.7.0     | **2019.11** | Service Mesh 初步支持 |
-| Sentinel Golang V1  | **2020.02** | Sentinel Golang 版本，Cloud Native 生态 |
-| 2.0.0     | **2020.03** | 自适应限流策略完善 |
+| ✅Sentinel Go V1  | **2020.02** | Sentinel Golang 版本，Cloud Native 生态 |
+| 2.0.0     | **2020.05** | 自适应限流策略完善 |
 
 详细 Roadmap:
 
@@ -77,10 +77,10 @@ Roadmap 时间点：
 - Milestone: 流动进行
 - 复杂度：高
 - 目标：
-  - 集群限流多语言客户端：初期通过 gRPC service 等形式对接 Envoy、Istio 等抽象的接口；后期实现各个语言的原生 client（C++, Golang, Node.js, Rust 等，欢迎贡献）
+  - 集群限流多语言客户端：初期通过 gRPC service 等形式对接 Envoy、Istio 等抽象的接口；后期实现各个语言的原生 client（C++, Go, Node.js, Rust, PHP 等，欢迎贡献）
   - 核心库多语言版本
     - [Sentinel C++](https://github.com/alibaba/sentinel-cpp)
-    - [Sentinel Golang](https://github.com/sentinel-group/sentinel-golang)
+    - [Sentinel Go](https://github.com/alibaba/sentinel-golang)
 
 ## 更多适配（生态）
 
