@@ -1,3 +1,5 @@
+> **Note:** Sentinel Dashboard requires JDK 1.8 or later.
+
 ## 1. Introduction
 
 Sentinel provides a simple stand-alone dashboard, on which you can monitor your applications, and configure the rules in real time. It includes the following features:
