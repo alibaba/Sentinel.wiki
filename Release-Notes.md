@@ -1,3 +1,33 @@
+# 1.7.2
+
+(staging)
+
+## Features / Enhancements
+
+- Add SOFARPC adapter module ([#1307](https://github.com/alibaba/Sentinel/pull/1307))
+- Add Zuul 2.x gateway adapter module ([#1138](https://github.com/alibaba/Sentinel/pull/1138))
+- Refactor: Make `ProcessorSlot` itself as SPI and deprecate legacy slot chain builder ([#411](https://github.com/alibaba/Sentinel/pull/411))
+- Add new Logger SPI  to support flexible logging extension mechanism and add general JUL adapter for Logger SPI ([#1307](https://github.com/alibaba/Sentinel/pull/1307), [#1338](https://github.com/alibaba/Sentinel/pull/1338))
+- Polish placeholders in logging content to slf4j convention ([#1342](https://github.com/alibaba/Sentinel/pull/1342))
+- Add slf4j logging extension ([#1344](https://github.com/alibaba/Sentinel/pull/1344))
+- Add "web-context-unify" config in Spring WebMVC adapter to support "chain" relation flow strategy ([#1328](https://github.com/alibaba/Sentinel/pull/1328))
+- Improve Dubbo 2.7.5 compatibility problem in sentinel-apache-dubbo-adapter ([#1296](https://github.com/alibaba/Sentinel/pull/1296))
+- Improve the logs when the heartbeat response indicates failure ([#1303](https://github.com/alibaba/Sentinel/pull/1303))
+
+## Bug fixes
+
+- Fix NPE bug in Tracer when context size exceeds the limit ([#1293](https://github.com/alibaba/Sentinel/pull/1293))
+- Fix the parsing issue in large post request for `sentinel-transport-simple-http` ([#1255](https://github.com/alibaba/Sentinel/pull/1255))
+- Fix the bug that context was not released when blocked in Spring Web adapter ([#1353](https://github.com/alibaba/Sentinel/pull/1353))
+- Fix timezone problem of sentinel-block.log
+
+## Dashboard
+
+- Improve the compatibility on the Content-Type header of POST request ([#1260](https://github.com/alibaba/Sentinel/pull/1260))
+- Enhance reliability and performance of InMemoryMetricsRepository ([#1319](https://github.com/alibaba/Sentinel/pull/1319))
+- Support setting value pattern for client IP and host in gateway flow rule dialog ([#1325](https://github.com/alibaba/Sentinel/pull/1325))
+- Fix NoNodeException problem of FlowRuleZookeeperProvider sample ([#1352](https://github.com/alibaba/Sentinel/pull/1352))
+
 # 1.7.1
 
 (2019/12/25)
