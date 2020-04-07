@@ -11,6 +11,9 @@
 - [Sentinel 1.5.1 版本发布](https://sentinelguard.io/zh-cn/blog/sentinel-1-5-1-release.html)
 - [Sentinel 1.6.3 版本发布，引入网关流控控制台支持](https://sentinelguard.io/zh-cn/blog/sentinel-1-6-3-release.html)
 - [Sentinel 1.7.0 发布，支持 Envoy 集群流量控制](https://sentinelguard.io/zh-cn/blog/sentinel-1-7-0-release.html)
+- [Sentinel 1.7.1 发布，多项特性与改进](https://sentinelguard.io/zh-cn/blog/sentinel-1-7-1-release.html)
+- [迈向云原生，Sentinel Golang 首个版本发布](https://sentinelguard.io/zh-cn/blog/sentinel-golang-v1-go-go-go.html)
+- [Sentinel Go 0.2.0 发布，完善易用性与开源生态](https://sentinelguard.io/zh-cn/blog/sentinel-golang-0-2-0-release.html)
 
 ---
 
