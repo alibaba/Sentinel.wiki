@@ -73,7 +73,7 @@ Sentinel can be used to protect your server in case the system load or CPU usage
 
 # Ecosystem Landscape
 
-![sentinel-opensource-eco-landscape-en](https://user-images.githubusercontent.com/9434884/54653653-57fb2d80-4af6-11e9-8141-b5675f251587.png)
+![sentinel-opensource-eco-landscape-en](https://user-images.githubusercontent.com/9434884/78636450-ef3a4b00-78da-11ea-89ce-c7a2b58c2deb.png)
 
 # Index
 
