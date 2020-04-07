@@ -2,16 +2,22 @@
 
 (staging)
 
+In this version, we've brought breaking changes about the slot SPI mechanism. The slot chain builder SPI has been deprecated (legacy classes were reserved for compatibility). Now Sentinel will take `ProcessorSlot` itself as SPI. Note that the slot might be stateful, so Sentinel will still build different new slot chains for each resource.
+
+Furthermore, a new Logger SPI mechanism is introduced for flexible logging extension. The default RecordLog implementation is still based on `java.util.logging`, and developers could introduce dependencies of logging integration module to adapt to existing logging libraries (e.g. slf4j). See [here](https://github.com/alibaba/Sentinel/wiki/Logs#record-log) for more details.
+
 ## Features / Enhancements
 
 - Add SOFARPC adapter module ([#1307](https://github.com/alibaba/Sentinel/pull/1307))
 - Add Zuul 2.x gateway adapter module ([#1138](https://github.com/alibaba/Sentinel/pull/1138))
 - Refactor: Make `ProcessorSlot` itself as SPI and deprecate legacy slot chain builder ([#411](https://github.com/alibaba/Sentinel/pull/411))
-- Add new Logger SPI  to support flexible logging extension mechanism and add general JUL adapter for Logger SPI ([#1307](https://github.com/alibaba/Sentinel/pull/1307), [#1338](https://github.com/alibaba/Sentinel/pull/1338))
+- Add new Logger SPI to support flexible logging extension mechanism and add general JUL adapter for Logger SPI ([#1307](https://github.com/alibaba/Sentinel/pull/1307), [#1338](https://github.com/alibaba/Sentinel/pull/1338))
 - Polish placeholders in logging content to slf4j convention ([#1342](https://github.com/alibaba/Sentinel/pull/1342))
 - Add slf4j logging extension ([#1344](https://github.com/alibaba/Sentinel/pull/1344))
 - Add "web-context-unify" config in Spring WebMVC adapter to support "chain" relation flow strategy ([#1328](https://github.com/alibaba/Sentinel/pull/1328))
 - Improve Dubbo 2.7.5 compatibility problem in sentinel-apache-dubbo-adapter ([#1296](https://github.com/alibaba/Sentinel/pull/1296))
+- Force modifyRule command handler to fail if an incompatible old fastjson found ([#1377](https://github.com/alibaba/Sentinel/pull/1377))
+- Calculate both process and system CPU usage to support single process running in container environment ([#1204](https://github.com/alibaba/Sentinel/pull/1204))
 - Improve the logs when the heartbeat response indicates failure ([#1303](https://github.com/alibaba/Sentinel/pull/1303))
 
 ## Bug fixes
@@ -26,6 +32,7 @@
 - Improve the compatibility on the Content-Type header of POST request ([#1260](https://github.com/alibaba/Sentinel/pull/1260))
 - Enhance reliability and performance of InMemoryMetricsRepository ([#1319](https://github.com/alibaba/Sentinel/pull/1319))
 - Support setting value pattern for client IP and host in gateway flow rule dialog ([#1325](https://github.com/alibaba/Sentinel/pull/1325))
+- Hide advanced options in flow rule dialog when cluster mode is selected ([#1367](https://github.com/alibaba/Sentinel/pull/1367))
 - Fix NoNodeException problem of FlowRuleZookeeperProvider sample ([#1352](https://github.com/alibaba/Sentinel/pull/1352))
 
 # 1.7.1
