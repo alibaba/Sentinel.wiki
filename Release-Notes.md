@@ -1,6 +1,6 @@
 # 1.7.2
 
-(staging)
+(2020/04/08)
 
 In this version, we've brought breaking changes about the slot SPI mechanism. The slot chain builder SPI has been deprecated (legacy classes were reserved for compatibility). Now Sentinel will take `ProcessorSlot` itself as SPI. Note that the slot might be stateful, so Sentinel will still build different new slot chains for each resource.
 
