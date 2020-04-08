@@ -31,7 +31,7 @@
 
 如果您未使用依赖管理工具，请到 [Maven Center Repository](https://mvnrepository.com/artifact/com.alibaba.csp/ahas-sentinel-client) 直接下载 JAR 包，然后将其添加到 classpath 下即可。
 
-## 2. 开通 AHAS 限流降级
+## 2. 开通 AHAS 流量防护
 
 引入依赖后，您需要到[阿里云控制台](https://ahas.console.aliyun.com/)开通 AHAS 功能。可以根据 [开通 AHAS 文档](https://help.aliyun.com/document_detail/90323.html) 和 [流控降级 Demo 快速入门](https://help.aliyun.com/document_detail/101410.html) 里面的指引进行开通。
 
@@ -39,13 +39,13 @@
 
 ## 3. 获取启动参数
 
-开通后您可以点击左侧侧边栏的 **流控降级**，进入 Sentinel 控制台应用总览页面。在页面右上角，单击添加应用，选择 SDK 接入页签，到 **配置启动参数** 页签拿到需要的启动参数（详情请参考 [SDK 接入文档](https://help.aliyun.com/document_detail/101088.html)），类似于：
+开通后您可以点击左侧侧边栏的 **应用防护**，进入 Sentinel 控制台应用总览页面。在页面右上角，单击“新应用接入”按钮，选择 Java SDK 接入页签，到 **配置启动参数** 页签拿到需要的启动参数（详情请参考 [SDK 接入文档](https://help.aliyun.com/document_detail/101088.html)），类似于：
 
 ```bash
 -Dproject.name=AppName -Dahas.license=<License>
 ```
 
-其中 `project.name` 代表应用名（会显示在控制台），`ahas.license` 代表自己的授权 license。
+其中 `project.name` 代表应用名（会显示在控制台），`ahas.license` 代表自己的授权 license（阿里云 region 环境不需要）。
 
 ## 4. 启动应用
 
