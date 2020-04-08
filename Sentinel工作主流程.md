@@ -24,9 +24,9 @@
 
 <img src="https://github.com/alibaba/Sentinel/blob/master/doc/image/slots.gif" width="600" height="450" />
 
-Sentinel 将 `SlotChainBuilder` 作为 SPI 接口进行扩展，使得 Slot Chain 具备了扩展的能力。您可以自行加入自定义的 slot 并编排 slot 间的顺序，从而可以给 Sentinel 添加自定义的功能。
+Sentinel 将 `ProcessorSlot` 作为 SPI 接口进行扩展（1.7.2 版本以前 `SlotChainBuilder` 作为 SPI），使得 Slot Chain 具备了扩展的能力。您可以自行加入自定义的 slot 并编排 slot 间的顺序，从而可以给 Sentinel 添加自定义的功能。
 
-![Slot Chain SPI](https://user-images.githubusercontent.com/9434884/46783631-93324d00-cd5d-11e8-8ad1-a802bcc8f9c9.png)
+![Slot SPI](https://user-images.githubusercontent.com/9434884/46783631-93324d00-cd5d-11e8-8ad1-a802bcc8f9c9.png)
 
 下面介绍一下各个 slot 的功能。
 
@@ -114,9 +114,9 @@ idx origin  threadNum passedQps blockedQps totalQps aRt   1m-passed 1m-blocked 1
 
 `StatisticSlot` 是 Sentinel 的核心功能插槽之一，用于统计实时的调用数据。
 
-- `clusterNode`：资源唯一标识的 ClusterNode 的 runtime 统计
+- `clusterNode`：资源唯一标识的 ClusterNode 的实时统计
 - `origin`：根据来自不同调用者的统计信息
-- `defaultnode`: 根据上下文条目名称和资源 ID 的 runtime 统计
+- `defaultnode`: 根据入口上下文区分的资源 ID 的 runtime 统计
 - 入口流量的统计
 
 Sentinel 底层采用高性能的滑动窗口数据结构 `LeapArray` 来统计实时的秒级指标数据，可以很好地支撑写多于读的高并发场景。
@@ -137,16 +137,9 @@ Sentinel 底层采用高性能的滑动窗口数据结构 `LeapArray` 来统计�
 
 ## SystemSlot
 
-这个 slot 会根据对于当前系统的整体情况，对入口的资源进行调配。其原理是让入口的流量和当前系统的 load 达到一个动态平衡。
+这个 slot 会根据对于当前系统的整体情况，对入口资源的调用进行动态调配。其原理是让入口的流量和当前系统的预计容量达到一个动态平衡。
 
-注意这个功能的两个限制:
-
-- 只对入口流量起作用（调用类型为`EntryType.IN`），对出口流量无效。可通过 `SphU.entry()` 指定调用类型，如果不指定，默认是`EntryType.OUT`。
-``` java
- Entry entry = SphU.entry("resourceName"，EntryType.IN);
-``` 
-
-- 只在 Unix-like 的操作系统上生效
+注意系统规则只对入口流量起作用（调用类型为 `EntryType.IN`），对出口流量无效。可通过 `SphU.entry(res, entryType)` 指定调用类型，如果不指定，默认是`EntryType.OUT`。
 
 ## 更多
 
