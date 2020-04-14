@@ -12,12 +12,12 @@ All block logs will be recorded in `${user_home}/logs/csp/sentinel-block.log`:
 3. `sayHello(java.lang.String,long)`: the resource name
 4. `XXXException`，type of rules to take effect. `FlowException` for flow control, `DegradeException` for circuit breaking, `SystemException` for system adaptive protection, `ParamFlowException` for parameter flow control
 5. `default` for the `limitApp` defined in rules
-6. `origin`，for the real origin of the request
+6. `origin`，for the real origin of the request (or the parameter)
 7. `61,0`，61 for block times; 0 has no meaning, which can be ignored
 
 ## Metric log 
 
-Metrics of resources are recorded in `{user_home}/logs/csp/{app_name}_{pid}_metrics.log`:
+Metrics of resources are recorded in `${user_home}/logs/csp/{app_name}-metrics.log`:
 
 ```
 1529573107000|2018-06-21 17:25:07|sayHello(java.lang.String,long)|10|3601|10|0|2
