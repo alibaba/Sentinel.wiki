@@ -1,4 +1,4 @@
-Sentinel supports flow control for API gateways including Spring Cloud Gateway and Zuul 1.x.
+Sentinel supports flow control for API gateways including Spring Cloud Gateway and Zuul 1.x/2.x.
 
 ![image](https://user-images.githubusercontent.com/9434884/70883552-4ce61700-200e-11ea-8324-e803d0753a20.png)
 
@@ -101,4 +101,21 @@ public class ZuulConfig {
         return new SentinelZuulErrorFilter(-1);
     }
 }
+```
+
+## Zuul 2.x
+
+Sentinel provides the integration module with Zuul 2.x, providing two levels of flow control:
+
+- Route level: flow control for defined routes (`routeVIP` in `SessionContext`)
+- Customized API group level: flow control for customized API groups defined in `GatewayApiDefinitionManager` of Sentinel.
+
+To introduce Sentinel to your Zuul 2.x API gateway, add the following dependency in `pom.xml` (if you are using Maven):
+
+```xml
+<dependency>
+    <groupId>com.alibaba.csp</groupId>
+    <artifactId>sentinel-zuul2-adapter</artifactId>
+    <version>x.y.z</version>
+</dependency>
 ```
