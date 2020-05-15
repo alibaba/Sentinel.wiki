@@ -4,7 +4,8 @@
 - 热力图概览，可以快速定位不稳定的机器
 - 动态规则管理/推送，无需自行配置外部数据源
 - 告警中心（触发流控、CPU 利用率高等事件）
-- 全自动托管、高可用的集群集群流量控制
+- 全自动托管、高可用的集群流量控制
+- 针对 Istio/Envoy 集群的 Mesh 高可用防护
 
 若您已是 Sentinel 用户并接入了 [开源 Sentinel 控制台](https://github.com/alibaba/Sentinel/wiki/%E6%8E%A7%E5%88%B6%E5%8F%B0)，您只需替换一下依赖即可快速接入到 AHAS Sentinel 控制台。同样您也可以快速从云上控制台切换到开源控制台。
 
@@ -20,7 +21,7 @@
 <dependency>
     <groupId>com.alibaba.csp</groupId>
     <artifactId>ahas-sentinel-client</artifactId>
-    <version>1.6.0</version>
+    <version>1.6.1</version>
 </dependency>
 ```
 
@@ -32,7 +33,7 @@
 
 如果您未使用依赖管理工具，请到 [Maven Center Repository](https://mvnrepository.com/artifact/com.alibaba.csp/ahas-sentinel-client) 直接下载 JAR 包，然后将其添加到 classpath 下即可。
 
-## 2. 开通 AHAS 流量防护
+## 2. 开通 AHAS 高可用防护
 
 引入依赖后，您需要到 [阿里云控制台](https://ahas.console.aliyun.com/) 开通 AHAS 功能。可以根据 [开通 AHAS 文档](https://help.aliyun.com/document_detail/90323.html) 和 [流控降级 Demo 快速入门](https://help.aliyun.com/document_detail/101410.html) 里面的指引进行开通。
 
