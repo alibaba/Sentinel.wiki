@@ -4,7 +4,7 @@ Feel free to discuss your favorite idea in the corresponding issue, or open a ne
 
 ### Adaptive flow control
 
-自适应流控策略探索，借助统计学、排队论、控制论、机器学习的思想，结合 Sentinel 实时和历史的指标数据，来设计并实现自适应的流控策略并在各种应用场景进行验证。
+自适应流控策略探索，借助统计学、排队论、控制论、机器学习的思想，结合 Sentinel 实时和历史的指标数据，来设计并实现自适应的流控和熔断降级策略并在各种应用场景进行验证。
 
 It would be perfect if we can introduce intelligent mechanisms that do adaptive flow control automatically based on real-time metrics. Thus the services can react to burst traffic timely and become more resilient. Users might not need to configure rules anymore.
 
