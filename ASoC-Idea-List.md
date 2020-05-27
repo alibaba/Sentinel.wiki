@@ -52,7 +52,7 @@ Bring nouveau features to existing Sentinel polyglot implementations (C++/Go), o
 
 ### Circuit breaking and fail-over for unhealthy clusters
 
-通过适配模块、字节码增强等方式在服务发现和负载均衡模块中集成 Sentinel 高可用防护的能力，为 Spring Cloud/Dubbo 等提供节点/集群维度的熔断和 failover 的能力，扩展 Sentinel 在服务治理中的场景。
+通过适配模块、字节码增强等方式在服务发现和负载均衡模块中集成 Sentinel 高可用防护的能力，为 Spring Cloud/Dubbo 等提供节点/集群维度的熔断和 failover 的能力，扩展 Sentinel 在服务治理中的场景。比如实现一套 Spring Cloud 服务发现和负载均衡的插件，可以自动剔除不稳定的机器，或改变对应的流量比例。
 
 **Knowledge prerequisite:** Java, Spring Cloud; some notion of distributed system and service mesh is better
 
