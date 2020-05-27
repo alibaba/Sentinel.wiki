@@ -14,6 +14,7 @@
 - [Sentinel 1.7.1 发布，多项特性与改进](https://sentinelguard.io/zh-cn/blog/sentinel-1-7-1-release.html)
 - [迈向云原生，Sentinel Golang 首个版本发布](https://sentinelguard.io/zh-cn/blog/sentinel-golang-v1-go-go-go.html)
 - [Sentinel Go 0.2.0 发布，完善易用性与开源生态](https://sentinelguard.io/zh-cn/blog/sentinel-golang-0-2-0-release.html)
+- [Sentinel Go 0.3.0 发布，支持熔断降级能力](https://sentinelguard.io/zh-cn/blog/sentinel-golang-0-3-0-release.html)
 
 ---
 
