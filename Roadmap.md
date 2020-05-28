@@ -37,7 +37,7 @@ Roadmap 时间点：
 
 开源生态：
 
-![sentinel-opensource-cloud-native-landscape-201903-new](https://user-images.githubusercontent.com/9434884/54605461-4711d400-4a84-11e9-9a13-66b546517d2f.png)
+![sentinel-opensource-cloud-native-landscape-202003-new](https://user-images.githubusercontent.com/9434884/76141341-203a1c80-609e-11ea-9d21-a0d528f496fc.png)
 
 ## 异步调用支持
 
