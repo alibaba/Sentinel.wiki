@@ -8,11 +8,13 @@ Roadmap 时间点：
 | ✅1.4.0     | **2018.12** | 集群限流（基础版） |
 | ✅1.5.0     | **2019.3** | Reactive 支持（RxJava / Reactor） |
 | ✅1.6.0     | **2019.4** | API Gateway 流控 |
-| ✅Sentinel C++ V1 | **2019.6** | Sentinel C++ 基础功能（统计、流控、监控）|
+| ✅C++ V1 | **2019.6** | Sentinel C++ 基础功能（统计、流控、监控）|
 | ✅1.7.0     | **2019.11** | Service Mesh 初步支持 |
-| ✅Sentinel Go 0.1.0  | **2020.02** | 首个 Golang 版本 |
-| Sentinel Go 1.0  | **2020.05** | Cloud Native 生态 |
-| 2.0.0     | **2020.08** | 自适应限流策略完善，云原生演进 |
+| ✅Go 0.1.0  | **2020.02** | 首个 Go 版本 |
+| ✅Go 0.3.0  | **2020.05** | Go 版本支持熔断降级特性 |
+| 1.8.0     | **2020.6** | 更加灵活的熔断降级能力 |
+| Go 1.0 GA  | **2020.07** | Cloud Native 生态 |
+| 2.0.0     | **2020.10** | 自适应限流策略完善，云原生演进 |
 
 详细 Roadmap:
 
@@ -50,9 +52,9 @@ Roadmap 时间点：
 - Tasks：
   - ✅Sentinel 集群限流客户端、服务端接口抽象设计，通信协议设计
   - ✅Sentinel 集群限流默认实现
-  - ✅与 Envoy global rate limiting service 适配
-  - 与 Istio 适配（Istio Mixer Quota Management）
-  - 集群限流客户端多语言支持（Golang / C++ 等）
+  - ✅Envoy 集群流量控制支持（Envoy global rate limiting service）
+  - Istio 原生支持
+  - 集群限流客户端多语言支持（Go/C++ 等）
 
 ## Reactive 支持
 
