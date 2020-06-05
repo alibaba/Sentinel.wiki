@@ -167,8 +167,8 @@ Key fields:
 | :----: | :----| :----|
 | resource| resource name ||
 | count | threshold ||
-| grade| circuit breaking mode, by response time or exception ratio |response time|
-| timeWindow| degrade time window (in second)||
+| grade | circuit breaking mode, by response time or exception ratio |response time|
+| timeWindow | circuit breaker recovery timeout (in second) ||
 
 Multiple rules can be applied to the same resource.
 
@@ -214,7 +214,8 @@ private void initSystemProtectionRule() {
   SystemRuleManager.loadRules(rules);
 }
 ```
-For more details, please refer to [System Protection](https://github.com/alibaba/Sentinel/wiki/System-Protection).
+
+For more details, please refer to [Adaptive System Protection](https://github.com/alibaba/Sentinel/wiki/Adaptive-System-Protection).
 
 ### HTTP commands for rules
 
