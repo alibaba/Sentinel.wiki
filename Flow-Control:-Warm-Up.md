@@ -1,29 +1,32 @@
-## 1 Introduction
+## Introduction
 
-Requests arriving at pulse may drag down long idle systems even though it can handle much more requests in stable period. This situation usually happens in scenarios that require extra time to initialize, for example, db establishes a connection; connects to a remote service, and so on.
+Requests arriving at pulse may drag down long idle systems even though it can handle many more requests in stable period. This situation usually happens in scenarios that require extra time to initialize, for example, DB establishes a connection; connects to a remote service, and so on. That’s why we need “warm-up”.
 
-That’s why we need “warm up”.
+Sentinel's "warm-up" implementation is based on the [Guava](https://github.com/google/guava/blob/master/guava/src/com/google/common/util/concurrent/SmoothRateLimiter.java)'s algorithm. However, Guava’s implementation focus on adjusting the request interval, in other words, a "Leaky bucket". Sentinel pays more attention to controlling the count of incoming requests per second without calculating its interval. It's more like a “Token bucket.”
 
-Sentinel's "warm-up" implementation is based on the [Guava](https://github.com/google/guava/blob/master/guava/src/com/google/common/util/concurrent/SmoothRateLimiter.java)'s  algorithm. However, Guava’s implementation focus on adjusting the request interval, in other words, a "Leaky bucket". Sentinel pays more attention to controlling the count of incoming requests per second without calculating its interval, it is more like a “Token bucket.”
+The count of remaining tokens in the bucket is used to measure the system utility. Suppose a system can handle b requests per second, then every second b tokens will be added into the bucket until the bucket is full. When the system processes a request, it takes a token out from the bucket. The more tokens left in the bucket, the lower the utilization of the system; when the token in the token bucket is above a certain threshold, we call it in a "saturation" state.
 
-The count of remaining tokens in the bucket is used to measure the system utility. Suppose a system can handle b requests per second, then every second b tokens will be added into the bucket until the bucket is full. When system processes a request, it takes a token out from the bucket. The more tokens left in the bucket, the lower the utilization of the system; when the token in the token bucket is above a certain threshold, we call it in a "saturation" state.
+Base on Guava’s theory, there is a linear equation we can write this in the form `y = m * x + b` where y (a.k.a y(x)), or qps(q)), is our expected QPS given a saturated period (e.g. 3 minutes in), m is the rate of change from our cold (minimum) rate to our stable (maximum) rate, x (or q) is the occupied token.
 
-Base on Guava’s theory, there is a linear equation we can write this in the form y = m * x + b where y (a.k.a y(x)), or qps(q)), is our expected QPS given a saturated period (e.g. 3 minutes in), m is the rate of change from our cold (minimum) rate to our stable (maximum) rate, x (or q) is the occupied token.
+![warm-up](https://user-images.githubusercontent.com/9434884/68292392-b5b0aa00-00c6-11ea-86e1-ecacff8aab51.png)
 
-## 2 Demo
-[Demo](https://github.com/alibaba/Sentinel/blob/master/demo/src/main/java/com/alibaba/csp/sentinel/demo/flow/WarmUpFlowDemo.java) is a demo of "warm up".
+## Demo
 
-1. `warmupFlowRule()` sets up a warm up rule
+[WarmUpFlowDemo](https://github.com/alibaba/Sentinel/blob/master/sentinel-demo/sentinel-demo-basic/src/main/java/com/alibaba/csp/sentinel/demo/flow/WarmUpFlowDemo.java) is a demo of "warm-up".
+
+1. `warmupFlowRule()` sets up a warm-up flow rule:
+
 ```
-    rule1.setControlBehavior(RuleConstant.CONTROL_BEHAVIOR_WARM_UP);
-    rule1.setWarmUpPeriodSec(10); //times the system needs to warm up 
+rule.setControlBehavior(RuleConstant.CONTROL_BEHAVIOR_WARM_UP);
+rule.setWarmUpPeriodSec(10);
 ```
 
-2. 'coldSystem()'  simulates the cold system by setting 'qpsInColdPeriod'。
+2. `coldSystem()` simulates the cold system by setting 'qpsInColdPeriod'。
 
-3. 'simulateTraffic()' simulates a large amount of requests
+3. `simulateTraffic()` simulates a large number of requests.
 
-4. the out put will be like:
+4. the output will be like:
+
 ```
 Large amount of traffic is coming
 88 send qps is: 2061
@@ -50,6 +53,4 @@ Large amount of traffic is coming
 1528883317820,total:3534, pass:20, block:3514
 ```
 
-to the 10th second, the system becomes stable, and allow 20 requests to pass per second
-
-
+Since the 10th second, the system becomes stable, and allow 20 requests to pass per second.
