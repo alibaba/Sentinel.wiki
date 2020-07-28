@@ -10,7 +10,7 @@ Sentinel 核心库目前已可用于生产环境，目前除了阿里巴巴以�
 
 由于开发者有各自不一样的环境和需求，我们会对“规则管理和推送”，“监控”这两个方面给出建议以及[最佳实践](#最佳实践)；对于权限控制，由于每个开发者的环境都不一样，我们在最佳实践中仅仅使用了简单的认证。开发者可以依循自己的需求，结合实际生产环境，选择最适合自己的方式。
 
-同时我们也在云上提供[企业级的 Sentinel 控制台](https://github.com/alibaba/Sentinel/wiki/AHAS-Sentinel-%E6%8E%A7%E5%88%B6%E5%8F%B0)，欢迎大家体验。
+同时我们也在云上提供 [企业级的 Sentinel 控制台 (AHAS Sentinel)](https://github.com/alibaba/Sentinel/wiki/AHAS-Sentinel-%E6%8E%A7%E5%88%B6%E5%8F%B0)，欢迎大家体验。
 
 ## 规则管理及推送
 
@@ -105,6 +105,7 @@ Sentinel 会记录资源访问的秒级数据（若没有访问则不进行记�
 - 可靠的实时监控和历史监控数据查询：该控制台将会示范 Sentinel 的监控能做成什么样子，包括实时监控、集群热力图等，请参考“监控”以及“簇点链路”模块。
 - 动态规则管理/推送：该控制台将会示范如何做一个合理的 push 结构的实现，请参考“规则”模块。
 - 机器列表：如何利用 Sentinel 上报的机器信息进行管理，请参考“机器列表”模块。
+- 全自动托管的集群流控与 Service Mesh 流控能力
 
 详情请参考 [AHAS Sentinel 控制台文档](https://github.com/alibaba/Sentinel/wiki/AHAS-Sentinel-%E6%8E%A7%E5%88%B6%E5%8F%B0)来参考如何在生产环境中使用控制台。
 
