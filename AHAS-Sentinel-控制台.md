@@ -21,7 +21,7 @@
 <dependency>
     <groupId>com.alibaba.csp</groupId>
     <artifactId>ahas-sentinel-client</artifactId>
-    <version>1.6.1</version>
+    <version>1.6.4</version>
 </dependency>
 ```
 
@@ -117,4 +117,4 @@ AHAS 控制台同时提供完善的动态规则管理以及推送的功能。您
 
 同时您也可以新建/编辑规则，变更后的规则会自动推送到应用端：
 
-![image](https://user-images.githubusercontent.com/9434884/50578332-bc054280-0e73-11e9-8439-bd73c8f07b48.png)
+![image](https://user-images.githubusercontent.com/9434884/88635602-6e51ca00-d0ea-11ea-870b-f2b5e153b1a1.png)
