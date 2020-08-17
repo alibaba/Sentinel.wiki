@@ -21,7 +21,7 @@
 <dependency>
     <groupId>com.alibaba.csp</groupId>
     <artifactId>ahas-sentinel-client</artifactId>
-    <version>1.6.4</version>
+    <version>1.6.5</version>
 </dependency>
 ```
 
@@ -53,7 +53,7 @@
 
 接下来我们就可以在本地启动应用了，启动应用时需要加上拿到的启动参数。当应用开始运行后，我们刷新一下控制台页面，就可以在控制台上看到我们的应用了：
 
-![app-overview-ahas-sentinel](https://user-images.githubusercontent.com/9434884/60946743-8b6dfc00-a321-11e9-9801-02255b516408.png)
+![app-overview-ahas-sentinel](https://user-images.githubusercontent.com/9434884/90383206-674b2580-e0b2-11ea-83ca-d3e4934a8c6d.png)
 
 若没有在控制台上找到应用，请排查：
 
@@ -76,7 +76,7 @@
 
 应用概览页面展示了应用的限流指标详情、QPS 热力图、集群的平均 CPU 和负载，以及 TOP 形式的请求、流控、响应时间、异常等信息。
 
-![AHAS Sentinel Dashboard](http://static-aliyun-doc.oss-cn-hangzhou.aliyuncs.com/assets/img/92301/156713487657663_zh-CN.png)
+![AHAS Sentinel Dashboard](https://user-images.githubusercontent.com/9434884/90383393-aa0cfd80-e0b2-11ea-9daf-bab20bbd7d77.png)
 
 详情可以参考 [应用概览文档](https://help.aliyun.com/document_detail/97578.html)。
 
