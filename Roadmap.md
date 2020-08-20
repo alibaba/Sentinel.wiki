@@ -13,7 +13,8 @@ Roadmap 时间点：
 | ✅Go 0.1.0  | **2020.2** | 首个 Go 版本 |
 | ✅Go 0.3.0  | **2020.5** | Go 版本支持熔断降级特性 |
 | ✅Go 0.4.0  | **2020.6** | Go 版本支持热点流控 |
-| ✅1.8.0     | **2020.9** | 更强大灵活的熔断降级能力 |
+| ✅1.8.0     | **2020.8** | 更强大灵活的熔断降级能力 |
+| Node.js 0.1.0 | 2020.9 | 首个 Node.js 版本 |
 | Go 1.0 GA  | **2020.9** | Cloud Native 生态 |
 | 2.0.0     | **2021.6** | 自适应限流策略完善，云原生演进 |
 
@@ -85,6 +86,7 @@ Roadmap 时间点：
   - 核心库多语言版本
     - [Sentinel C++](https://github.com/alibaba/sentinel-cpp)
     - [Sentinel Go](https://github.com/alibaba/sentinel-golang)
+    - Sentinel Node.js
 
 ## 更多适配（生态）
 
