@@ -2,6 +2,8 @@
 
 (staging)
 
+This nouveau release ships with countless features and improvements, specifically for circuit breaking. We've made progress on refactoring and improving circuit breaking feature, including arbitrary statistic duration support, half-open recovery, enhanced slow request ratio strategy, state change observer and more. We've also brought various versatile integrations including Java EE (JAX-RS and CDI), Quarkus and HTTP client (Apache HttpClient and OkHttp), which could cover more developers.
+
 ## Features / Enhancements
 
 - **Refactor degrade hierarchy with new circuit breaker mechanism and improve strategy** (support arbitrary statistic duration, support half-open recovery, add slow request ratio strategy) ([#1490](https://github.com/alibaba/Sentinel/pull/1490), [#1645](https://github.com/alibaba/Sentinel/pull/1645))
@@ -19,13 +21,14 @@
 - Support customized origin parser in Dubbo 2.6.x/2.7.x adapter and polish config mechanism ([#1555](https://github.com/alibaba/Sentinel/pull/1555), [#1572](https://github.com/alibaba/Sentinel/pull/1572), [#1617](https://github.com/alibaba/Sentinel/pull/1617))
 - Add support for extracting parameter value from complex object ([#1491](https://github.com/alibaba/Sentinel/pull/1491))
 - Add extended interface for metric extension hook to support distinguishing traffic type ([#1665](https://github.com/alibaba/Sentinel/pull/1665))
+- Improve default fallback for Apache Dubbo 2.7.x adapter ([#1680](https://github.com/alibaba/Sentinel/pull/1680))
 - Add per-Entry exit handler (`whenTerminate`) support ([#1645](https://github.com/alibaba/Sentinel/pull/1645))
 - Optimize the order of slots in ProcessorSlot SPI config ([#1649](https://github.com/alibaba/Sentinel/pull/1649))
 
 ## Bug fixes
 
 - Fix sentinel-apache-dubbo-adapter full GC bug ([#1431](https://github.com/alibaba/Sentinel/pull/1431))
-- Fix the bug that may cause ErrorEntryFreeException when forwarding requests in sentinel-spring-webmvc-adapter ([#1533](https://github.com/alibaba/Sentinel/pull/1533))
+- Fix the bug that may cause ErrorEntryFreeException when forwarding requests in sentinel-spring-webmvc-adapter ([#1533](https://github.com/alibaba/Sentinel/pull/1533), [#1681](https://github.com/alibaba/Sentinel/pull/1681))
 - Fix the bug of extracting request cookie in Spring Cloud Gateway adapter ([#1400](https://github.com/alibaba/Sentinel/pull/1400))
 - Fix the bug of misplaced locks in ContextUtil and ClusterNode ([#1429](https://github.com/alibaba/Sentinel/pull/1429))
 
