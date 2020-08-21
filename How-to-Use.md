@@ -163,12 +163,15 @@ For more details please refer to [Flow Control](https://github.com/alibaba/Senti
 
 Key fields:
 
-| Field| Description|Default value
-| :----: | :----| :----|
+| Field| Description | Default value |
+| ---- | ----| ----|
 | resource| resource name ||
 | count | threshold ||
-| grade | circuit breaking mode, by response time or exception ratio |response time|
+| grade | circuit breaking strategy (slow request ratio/error ratio/error count) | slow request ratio |
 | timeWindow | circuit breaker recovery timeout (in second) ||
+| minRequestAmount | the minimum number of calls that are required (per sliding window period) before the circuit breaker can calculate the ratio or total amount (since 1.7.0) | 5 |
+| statIntervalMs | sliding window period (since 1.8.0) | 1000 |
+| slowRatioThreshold | threshold of the slow ratio, only available for slow ratio strategy (since 1.8.0) | |
 
 Multiple rules can be applied to the same resource.
 
