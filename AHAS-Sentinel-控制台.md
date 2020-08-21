@@ -1,4 +1,4 @@
-[AHAS Sentinel 控制台](https://ahas.console.aliyun.com/) 是 Sentinel 控制台的阿里云上版本，提供企业级的控制台服务，包括：
+[AHAS Sentinel](https://ahas.console.aliyun.com/) 是 Sentinel 的阿里云上版本，提供企业级的高可用防护服务，包括：
 
 - 可靠的实时监控和历史秒级监控数据查询，包含 QPS、RT、load、CPU 使用率等指标，支持按照调用类型分类，支持同比/环比展示
 - 热力图概览，可以快速定位不稳定的机器
@@ -6,6 +6,7 @@
 - 告警中心（触发流控、CPU 利用率高等事件）
 - 全自动托管、高可用的集群流量控制
 - 针对 Istio/Envoy 集群的 Mesh 高可用防护
+- Nginx 网关流控
 
 若您已是 Sentinel 用户并接入了 [开源 Sentinel 控制台](https://github.com/alibaba/Sentinel/wiki/%E6%8E%A7%E5%88%B6%E5%8F%B0)，您只需替换一下依赖即可快速接入到 AHAS Sentinel 控制台。同样您也可以快速从云上控制台切换到开源控制台。
 
