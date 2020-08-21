@@ -16,7 +16,7 @@
   - [黑白名单控制](https://github.com/alibaba/Sentinel/wiki/%E9%BB%91%E7%99%BD%E5%90%8D%E5%8D%95%E6%8E%A7%E5%88%B6)
   - [实时监控数据](https://github.com/alibaba/Sentinel/wiki/%E5%AE%9E%E6%97%B6%E7%9B%91%E6%8E%A7)
   - [动态规则](https://github.com/alibaba/Sentinel/wiki/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%99%E6%89%A9%E5%B1%95)
-  - [控制台](https://github.com/alibaba/Sentinel/wiki/%E6%8E%A7%E5%88%B6%E5%8F%B0)
+  - [控制台](https://github.com/alibaba/Sentinel/wiki/控制台)
   - [启动配置项](https://github.com/alibaba/Sentinel/wiki/启动配置项)
   - [生产环境使用 Sentinel](https://github.com/alibaba/Sentinel/wiki/在生产环境中使用-Sentinel)
   - [注解支持](https://github.com/alibaba/Sentinel/wiki/%E6%B3%A8%E8%A7%A3%E6%94%AF%E6%8C%81)
@@ -28,6 +28,7 @@
 - [Release Notes](https://github.com/alibaba/Sentinel/wiki/Release-Notes)
 - [Related Blog](https://github.com/alibaba/Sentinel/wiki/相关-Blog)
 - [Awesome Sentinel](https://github.com/sentinel-group/sentinel-awesome)
+- [阿里云 AHAS Sentinel](https://github.com/alibaba/Sentinel/wiki/AHAS-Sentinel-控制台)
 
 - Documents
   - [Read Me](https://github.com/alibaba/Sentinel)
