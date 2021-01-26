@@ -100,7 +100,7 @@
 
 > 注： 只有当应用中的资源有访问量时，才会显示在请求链路页面。
 
-![image](https://aliware-images.oss-cn-hangzhou.aliyuncs.com/ahas/sc_request_links.png)
+![image](https://user-images.githubusercontent.com/9434884/105811243-4aaf0400-5fe7-11eb-8327-e39886ecc0f9.png)
 
 ### 4.3 机器列表
 
@@ -114,7 +114,7 @@ AHAS 控制台同时提供完善的动态规则管理以及推送的功能。您
 
 规则管理包括几种规则的页面：[流控规则](https://help.aliyun.com/document_detail/101077.html)、[熔断规则](https://help.aliyun.com/document_detail/101078.html)、[系统自适应保护规则](https://help.aliyun.com/document_detail/101079.html)、[热点防护规则](https://help.aliyun.com/document_detail/147896.html)、[自动重试规则](https://help.aliyun.com/document_detail/194976.html)。您可以在页面查看、管理规则：
 
-![image](https://user-images.githubusercontent.com/9434884/50578330-b871bb80-0e73-11e9-9557-829499bbcd40.png)
+![image](https://user-images.githubusercontent.com/9434884/105811089-0b80b300-5fe7-11eb-810c-6faafd78fd24.png)
 
 同时您也可以新建/编辑规则，变更后的规则会自动推送到应用端：
 
