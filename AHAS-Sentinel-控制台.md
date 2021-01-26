@@ -4,9 +4,9 @@
 - 热力图概览，可以快速定位不稳定的机器
 - 动态规则管理/推送，无需自行配置外部数据源
 - 告警中心（触发流控、CPU 利用率高等事件）
-- 全自动托管、高可用的集群流量控制
+- [全自动托管、高可用的集群流量控制](https://help.aliyun.com/document_detail/174871.html)
 - 针对 Istio/Envoy 集群的 Mesh 高可用防护
-- Nginx 网关流控
+- [Nginx/Ingress 高可用防护](https://help.aliyun.com/document_detail/178827.html)
 
 若您已是 Sentinel 用户并接入了 [开源 Sentinel 控制台](https://github.com/alibaba/Sentinel/wiki/%E6%8E%A7%E5%88%B6%E5%8F%B0)，您只需替换一下依赖即可快速接入到 AHAS Sentinel 控制台。同样您也可以快速从云上控制台切换到开源控制台。
 
@@ -22,7 +22,7 @@
 <dependency>
     <groupId>com.alibaba.csp</groupId>
     <artifactId>ahas-sentinel-client</artifactId>
-    <version>1.8.0</version>
+    <version>1.8.4</version>
 </dependency>
 ```
 
@@ -112,7 +112,7 @@
 
 AHAS 控制台同时提供完善的动态规则管理以及推送的功能。您无需再配置动态规则源，只需引入 `ahas-sentinel-client` 依赖即可自动接入云上的配置中心，无需自己配置。
 
-规则管理包括几种规则的页面：[流控规则](https://help.aliyun.com/document_detail/101077.html)、[熔断降级规则](https://help.aliyun.com/document_detail/101078.html)、[系统保护规则](https://help.aliyun.com/document_detail/101079.html)、[热点规则](https://help.aliyun.com/document_detail/147896.html)。您可以在页面查看、管理规则：
+规则管理包括几种规则的页面：[流控规则](https://help.aliyun.com/document_detail/101077.html)、[熔断规则](https://help.aliyun.com/document_detail/101078.html)、[系统自适应保护规则](https://help.aliyun.com/document_detail/101079.html)、[热点防护规则](https://help.aliyun.com/document_detail/147896.html)、[自动重试规则](https://help.aliyun.com/document_detail/194976.html)。您可以在页面查看、管理规则：
 
 ![image](https://user-images.githubusercontent.com/9434884/50578330-b871bb80-0e73-11e9-9557-829499bbcd40.png)
 
