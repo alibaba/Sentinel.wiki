@@ -1,6 +1,6 @@
 # 1.8.1
 
-(staging)
+(2021/02/04)
 
 **NOTE**: Since 1.8.1, Sentinel requires JDK 1.8 or higher version.
 
