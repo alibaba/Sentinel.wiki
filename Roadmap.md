@@ -48,7 +48,7 @@ Roadmap 时间点：
 - Motivation：未来各种 RPC 框架、Web 框架都朝着异步化的目标发展（Dubbo 3.0, gRPC, Spring WebFlux, Vert.x, 异步 Servlet, Netty 服务等），整个 Java 的发展方向也在朝着异步、响应式演进（无论是 CompletableFuture, Reactive Streams 还是后面的 Project Loom 协程），因此支持异步调用非常重要。
 - 目标：支持异步调用链路的指标统计
 
-## 集群限流与 Service Mesh
+## 集群流控与 Service Mesh
 
 - Milestone: 1.4.0
 - Motivation：引入集群限流的功能，作为单独的服务，与单机限流相组合形成两道屏障。同时，集群限流可以为 API Gateway 和 Service Mesh 提供集群流量控制的能力。
@@ -59,7 +59,7 @@ Roadmap 时间点：
   - Istio 原生支持
   - 集群限流客户端多语言支持（Go/C++ 等）
 
-## Reactive 支持
+## Reactive 生态
 
 - Milestone: 1.5.0
 - Motivation: 响应式编程是 Java 社区未来的发展趋势。越来越多的人开始用 RxJava 和 Reactor，Java 9 也将 Reactive Streams 的接口引入了 JDK，Spring 5.0 也引入了 Spring WebFlux / Project Reactor。可以说后续 reactive 是发展趋势。
@@ -67,16 +67,24 @@ Roadmap 时间点：
   - 支持 Reactive 适配，包括 Reactor、RxJava 2.x 等，并适配各种 reactive 库和框架。
   - 结合 back-pressure 等特性实现自适应限流（长期目标）。
 
-## 监控标准化
+## 云原生高可用决策中心
 
-- Motivation：目前 Sentinel 的监控统计指标提供方式还可以更丰富（比如 percentile, gauge, histogram 等 metrics 信息）。同时监控 API 比较简单，缺乏对外提供的标准。而监控信息的展示（可视化）也没有比较标准的和开源整合的方案。
-- 目标：
-  - 指标统计标准化、完善，可以对外提供完善的 metrics 的功能
-  - 监控 API 标准化，同时可以适配常用的开源方案（如 Prometheus）
-  - 监控信息的可视化与开源方案适配（如 Grafana）
-- 目前的设计
-  - 控制台监控存储接口：[`MetricsRepository`](https://github.com/alibaba/Sentinel/blob/master/sentinel-dashboard/src/main/java/com/alibaba/csp/sentinel/dashboard/repository/metric/MetricsRepository.java)
-  - 指标统计 SPI：[`MetricExtension`](https://github.com/alibaba/Sentinel/blob/master/sentinel-core/src/main/java/com/alibaba/csp/sentinel/metric/extension/MetricExtension.java) (since 1.6.1)
+- Milestone: 2.0
+- Motivation：Cluster Policy Brain 设计可以针对任意流量的场景做一些控制的策略，这里面包括但不限于：集群流控、安全策略、流量清洗、服务权重调整。
+
+## 自适应/智能化/声明式策略
+
+- Milestone: 2.0（长期进行）
+- Motivation：当前用户需要根据系统的情况自己评估出一些数据来设定规则。如果能够比较好地利用实时指标，结合历史的监控数据，来自适应地进行限流降级，对用户来说是非常有吸引力的。
+- 相关 issue:
+  - 系统指标扩展：https://github.com/alibaba/Sentinel/issues/2061
+  - 自适应流控/决策控制相关抽象：https://github.com/alibaba/Sentinel/issues/1889
+  - 服务/接口分级：pending
+
+## Eventing
+
+- Milestone: 2.0
+- Motivation：决策事件闭环
 
 ## Sentinel 多语言
 
@@ -91,7 +99,7 @@ Roadmap 时间点：
 
 ## 更多适配（生态）
 
-- Milestone: 流动进行
+- Milestone: 长期进行
 - 复杂度：低
 - Motivation：与更多的主流框架适配，与更多的动态配置/存储适配，可以吸引更多的用户。
 - 目标：
@@ -99,18 +107,14 @@ Roadmap 时间点：
   - DataSource 适配：如 etcd, MongoDB, MySQL, Eureka 等
 - Note：欢迎大家来贡献
 
-## 高版本 Java 适配
+## 监控标准化
 
-- Milestone: 流动进行
-- Motivation：Java 现在迅猛发展，JDK 11 已经 GA。虽然大部分开发者仍在使用 Java 8，但是 JDK 发布下一个 LTS 版本后，预计逐渐会有一些开发者开始用新的 LTS 版本。因此对高版本的 Java 适配可以提上日程了。
-- 主要关注点：JDK 9 引入的模块化可能会有比较大的影响。后续可以先在 CI 上开启高版本 JDK 的构建，看看有什么问题。
-- 注：已在 Travis CI 添加 JDK 11 日常构建环境，能够正常跑通。
-
-## 智能化限流
-
-- Milestone: 2.0.0（长期进行）
-- Motivation：当前用户需要根据系统的情况自己评估出一些数据来设定规则。如果能够比较好地利用实时指标，结合历史的监控数据，来自适应地进行限流降级，对用户来说是非常有吸引力的。
-- 相关 issue:
-  - 系统指标扩展：https://github.com/alibaba/Sentinel/issues/2061
-  - 自适应流控/决策控制相关抽象：https://github.com/alibaba/Sentinel/issues/1889
-  - 服务/接口分级：pending
+- Motivation：目前 Sentinel 的监控统计指标提供方式还可以更丰富（比如 percentile, gauge, histogram 等 metrics 信息）。同时监控 API 比较简单，缺乏对外提供的标准。而监控信息的展示（可视化）也没有比较标准的和开源整合的方案。
+- 目标：
+  - 指标统计标准化、完善，可以对外提供完善的 metrics 的功能
+  - 监控 API 标准化，同时可以适配常用的开源方案（如 Prometheus）
+  - 监控信息的可视化与开源方案适配（如 Grafana）
+- 目前的设计
+  - 控制台监控存储接口：[`MetricsRepository`](https://github.com/alibaba/Sentinel/blob/master/sentinel-dashboard/src/main/java/com/alibaba/csp/sentinel/dashboard/repository/metric/MetricsRepository.java)
+  - 基础指标统计 SPI：[`MetricExtension`](https://github.com/alibaba/Sentinel/blob/master/sentinel-core/src/main/java/com/alibaba/csp/sentinel/metric/extension/MetricExtension.java) (since 1.6.1)
+  - 系统指标统计 SPI
