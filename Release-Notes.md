@@ -1,6 +1,6 @@
 # 1.8.2
 
-(staging)
+(2021/07/05)
 
 ## Features / Enhancements
 
