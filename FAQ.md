@@ -6,6 +6,7 @@
 - [配置相关](#配置相关)
 - [Sentinel 核心功能相关](#sentinel-核心功能相关)
 - [Sentinel 集群限流相关](#sentinel-集群限流相关)
+- [Sentinel 网关流控相关](#sentinel-网关流控相关)
 - [Sentinel Transport / Dashboard 相关](#sentinel-transportdashboard-相关)
 - [规则存储与 DataSource 相关](#规则存储与动态规则数据源datasource)
 - [其它](#其它)
@@ -185,6 +186,24 @@ A: namespace set 即 Token Server 服务的作用域（命名空间集合），�
 
 - 嵌入模式下一般仅服务自身，默认嵌入模式的 namespace set 为该应用本身
 - 所有 Token Server 都自带一个默认的命名空间 `default`，一般情况下不会用到
+
+## Sentinel 网关流控相关
+
+Q: 网关流控配置了不生效？
+
+A: 请按以下步骤检查：
+
+- 确保按照正确的方式引入了 API gateway 组件的适配模块并进行正确的配置（参考对应 adapter 文档；SCA 接入的参考 [Spring Cloud Alibaba Sentinel 文档](https://github.com/alibaba/spring-cloud-alibaba/wiki/Sentinel)）
+- 检查 Sentinel 的日志看看规则是否有正常收到；若通过 SCA 数据源方式配置规则，要注意网关流控规则的 rule-type 是 `gw-flow`，若将网关流控规则数据源指定为 flow 则不生效。
+- 检查配置的资源名是否与簇点链路页面的资源名一致。Sentinel 网关流控默认的粒度是 route 维度以及自定义 API 分组维度，默认不支持 URL 粒度。若在网关流控控制台上看到了 URL 资源，并且是 Spring Cloud Alibaba 方式接入的，请将 `spring.cloud.sentinel.filter.enabled` 配置项置为 false。
+
+Q: 网关流控是否支持集群流控？
+
+A: 目前不支持。
+
+Q: 网关流控只支持 API gateway 吗？Nginx/Ingress 接入是否支持？
+
+A: Nginx/Ingress 接入可参考 [AHAS Nginx 防护文档](https://help.aliyun.com/document_detail/178827.html)。
 
 ## Sentinel Transport/Dashboard 相关
 
