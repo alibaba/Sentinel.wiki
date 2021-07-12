@@ -16,13 +16,15 @@
 
 ## 1. 引入 Sentinel 相关依赖
 
+**HOT**: 推荐采用 [Java Agent 方式](https://help.aliyun.com/document_detail/102506.html)快速、无侵入将应用接入到 AHAS 流量防护。最新 (1.9.1+) 版本 agent 兼容部分版本 Spring Cloud Alibaba Sentinel，可直接挂载 agent 接入。
+
 如果您的应用使用了 Maven，则在 `pom.xml` 文件中加入以下依赖即可：
 
 ```xml
 <dependency>
     <groupId>com.alibaba.csp</groupId>
     <artifactId>ahas-sentinel-client</artifactId>
-    <version>1.8.8</version>
+    <version>1.9.4</version>
 </dependency>
 ```
 
