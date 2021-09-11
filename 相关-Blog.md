@@ -1,6 +1,6 @@
 ## 目录
 
-- [Sentinel 为 Dubbo 保驾护航](https://dubbo.apache.org/zh-cn/blog/sentinel-introduction-for-dubbo.html)
+- [Sentinel 为 Dubbo 保驾护航](https://dubbo.apache.org/zh/blog/2018/07/27/sentinel-为-dubbo-服务保驾护航)
 - [Sentinel 为 RocketMQ 保驾护航](https://github.com/alibaba/Sentinel/wiki/Sentinel-%E4%B8%BA-RocketMQ-%E4%BF%9D%E9%A9%BE%E6%8A%A4%E8%88%AA)
 - [Sentinel 与 Hystrix 的对比](https://github.com/alibaba/Sentinel/wiki/Sentinel-%E4%B8%8E-Hystrix-%E7%9A%84%E5%AF%B9%E6%AF%94)
 - [Guideline: 从 Hystrix 迁移到 Sentinel](https://github.com/alibaba/Sentinel/wiki/Guideline:-%E4%BB%8E-Hystrix-%E8%BF%81%E7%A7%BB%E5%88%B0-Sentinel)
@@ -18,10 +18,11 @@
 - [Sentinel Go 0.4.0 发布，支持热点流量防护能力](https://sentinelguard.io/zh-cn/blog/sentinel-golang-0-4-0-release.html)
 - [Sentinel 1.8.0 年度版本发布，熔断降级重构升级 + Quarkus 支持](https://sentinelguard.io/zh-cn/blog/sentinel-1-8-0-release.html)
 - [Sentinel Go 0.6.0 发布，支持 Warm-Up 预热流控](https://sentinelguard.io/zh-cn/blog/sentinel-golang-0-6-0-release.html)
+- [Sentinel Go 正式 GA，助力云原生服务稳稳稳](https://sentinelguard.io/zh-cn/blog/sentinel-go-ga-release.html)
 
 ---
 
 ## English blog posts
 
-- [Sentinel: The flow sentinel of Apache Dubbo services](https://dubbo.apache.org/en-us/blog/sentinel-introduction-for-dubbo.html)
+- [Sentinel: The flow sentinel of Apache Dubbo services](https://dubbo.apache.org/en/blog/2018/07/27/sentinel-the-flow-sentinel-of-dubbo-services/)
 - [Guideline: Migration from Hystrix to Sentinel](https://sentinelguard.io/en-us/blog/guideline-migrate-from-hystrix-to-sentinel.html)
