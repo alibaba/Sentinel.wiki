@@ -4,6 +4,7 @@
 - 热力图概览，可以快速定位不稳定的机器
 - 动态规则管理/推送，无需自行配置外部数据源
 - 告警中心（触发流控、CPU 利用率高等事件）
+- Web/RPC/慢 SQL 场景化防护
 - [全自动托管、高可用的集群流量控制](https://help.aliyun.com/document_detail/174871.html)
 - [针对 Istio/Envoy 集群的 Mesh 高可用防护](https://help.aliyun.com/document_detail/179263.html)
 - [Nginx/Ingress 高可用防护](https://help.aliyun.com/document_detail/178827.html)
@@ -24,7 +25,7 @@
 <dependency>
     <groupId>com.alibaba.csp</groupId>
     <artifactId>ahas-sentinel-client</artifactId>
-    <version>1.9.4</version>
+    <version>1.9.6</version>
 </dependency>
 ```
 
