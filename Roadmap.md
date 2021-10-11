@@ -16,8 +16,9 @@ Roadmap 时间点：
 | ✅1.8.0     | **2020.8** | 更强大灵活的熔断降级能力 |
 | ✅Node.js 0.1.0 | **2020.9** | 首个 Node.js 版本 |
 | ✅Go 1.0 GA  | **2020.11** | 所有能力 ready，云原生生态 |
-| 2.0.0     | 2021.6 | 自适应限流策略完善，云原生演进 |
-| Go 2.0 GA  | 2021.8 | 云原生基础组件，自适应、声明式的决策中心 |
+| ✅Rust 版本  | **2021.10** | Rust 多语言原生版本 |
+| 2.0.0     | 2022.1 | 自适应限流策略完善，云原生演进 |
+| Go 2.0 GA  | 2022.4 | 云原生基础组件，自适应、声明式的决策中心 |
 
 详细 Roadmap:
 
@@ -92,9 +93,10 @@ Roadmap 时间点：
 - 复杂度：高
 - 目标：
   - 集群限流多语言客户端：初期通过 gRPC service 等形式对接 Envoy、Istio 等抽象的接口；后期实现各个语言的原生 client（C++, Go, Node.js, Rust, PHP 等，欢迎贡献）
-  - 核心库多语言版本
+  - 核心库多语言版本（欢迎基于 C++/Go/Rust 版本实现其它语言版本）
     - [Sentinel C++](https://github.com/alibaba/sentinel-cpp)
     - [Sentinel Go](https://github.com/alibaba/sentinel-golang)
+    - [Sentinel Rust](https://github.com/sentinel-group/sentinel-rust)
     - Sentinel Node.js
 
 ## 更多适配（生态）
