@@ -1,6 +1,8 @@
-[集群限流](https://github.com/alibaba/Sentinel/wiki/集群流控) 是保障服务稳定性的利器，然而使用 Sentinel 集群限流需要对动态数据源进行相关配置，增加了使用成本。为了大家更好地理解集群流控的使用，我们提供了云上版本的 Sentinel 集群限流控制台示例。只需要简单的几步即可快速接入 AHAS Sentinel 集群限流控制台，无需手动配置动态数据源。
+**注意**：AHAS Sentinel 目前已全面支持 [全自动托管的集群流控](https://help.aliyun.com/document_detail/174871.html)，**手动分配版本的集群流控功能已下线，本文不再作为参考**。
 
-> **注意**：AHAS 目前已支持 [全自动托管的集群流控](https://help.aliyun.com/document_detail/174871.html)，手动分配版本的集群流控功能已下线，本文不再作为参考。
+---
+
+[集群限流](https://github.com/alibaba/Sentinel/wiki/集群流控) 是保障服务稳定性的利器，然而使用 Sentinel 集群限流需要对动态数据源进行相关配置，增加了使用成本。为了大家更好地理解集群流控的使用，我们提供了云上版本的 Sentinel 集群限流控制台示例。只需要简单的几步即可快速接入 AHAS Sentinel 集群限流控制台，无需手动配置动态数据源。
 
 ## 1. 引入依赖
 
@@ -42,13 +44,9 @@
 
 ## 4. 分配 Token Server
 
-> 注：本示例中 Token Server 模式为嵌入模式。
+> 注：本示例中 Token Server 模式为嵌入模式。最新版本 AHAS Sentinel 已全面替代为[全自动托管的 token server]((https://help.aliyun.com/document_detail/174871.html))，无需手动分配管控与运维弹性。
 
-我们需要通过特定的 URL 来进入 AHAS 集群流控 Demo 页面（其中 appName 为我们的应用名）：
-
-https://ahas.console.aliyun.com/#/SystemGuardClusterServerPage?appName=web-demo&regionId=public&_k=f9zjb1
-
-然后我们就进入到了集群流控 Token Server 列表页面。
+我们需要通过特定的 URL 来进入 AHAS 集群流控 Demo 页面（链接已失效，请使用新版集群流控）。
 
 ![image](https://user-images.githubusercontent.com/9434884/51729909-85a49700-20b0-11e9-8303-d8c1ced6594a.png)
 
