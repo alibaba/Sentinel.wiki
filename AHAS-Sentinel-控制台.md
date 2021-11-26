@@ -25,7 +25,7 @@
 <dependency>
     <groupId>com.alibaba.csp</groupId>
     <artifactId>ahas-sentinel-client</artifactId>
-    <version>1.9.6</version>
+    <version>1.10.1</version>
 </dependency>
 ```
 
@@ -80,7 +80,7 @@
 
 应用概览页面展示了应用的限流指标详情、QPS 热力图、集群的平均 CPU 和负载，以及 TOP 形式的请求、流控、响应时间、异常等信息。
 
-![AHAS Sentinel Dashboard](https://user-images.githubusercontent.com/9434884/90383393-aa0cfd80-e0b2-11ea-9daf-bab20bbd7d77.png)
+![AHAS Sentinel Dashboard](https://user-images.githubusercontent.com/9434884/143542137-9e6b4a5a-1fed-45f1-b415-790f6973cc58.png)
 
 详情可以参考 [应用概览文档](https://help.aliyun.com/document_detail/97578.html)。
 
@@ -88,7 +88,7 @@
 
 **监控详情页面** 展现当前应用中的所有资源的实时监控数据，同时针对机器和资源维度查看历史数据。
 
-![AHAS Sentinel Dashboard](https://user-images.githubusercontent.com/9434884/70971125-2f32b380-20db-11ea-89a8-45c6aaa2ded2.png)
+![image](https://user-images.githubusercontent.com/9434884/143542293-540d3211-01c6-4a4f-a0b1-16b1568c0a8f.png)
 
 操作指南可以参考 [监控详情文档](https://help.aliyun.com/document_detail/132043.html)。
 
@@ -112,6 +112,8 @@
 ![image](https://user-images.githubusercontent.com/9434884/70971365-c39d1600-20db-11ea-9ddc-ec19ae9be40e.png)
 
 ### 4.4 规则管理
+
+![image](https://user-images.githubusercontent.com/9434884/143542413-c6fcaa27-5929-4232-bb0c-1ccf44791dd4.png)
 
 AHAS 控制台同时提供完善的动态规则管理以及推送的功能。您无需再配置动态规则源，只需引入 `ahas-sentinel-client` 依赖即可自动接入云上的配置中心，无需自己配置。
 
