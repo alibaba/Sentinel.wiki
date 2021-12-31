@@ -1,3 +1,26 @@
+# 1.8.3
+
+(2021/12/31)
+
+## Features / Enhancements
+
+- Add support for Envoy RLS v3 API in `sentinel-cluster-server-envoy-rls` token server module  ([#2336](https://github.com/alibaba/Sentinel/pull/2336))
+- Add metric exporter extension for exporting Sentinel metrics via JMX ([#2275](https://github.com/alibaba/Sentinel/pull/2275))
+
+## Bug Fixes
+
+- Fix QPS mode of system rule: use passQps instead of successQps and support batchCount ([#2455](https://github.com/alibaba/Sentinel/pull/2455))
+- Fix the bug that legacy API matchers in ScGatewayApiMatcherManager were not removed after the API group has been removed ([#2436](https://github.com/alibaba/Sentinel/pull/2436))
+
+## Integrations
+
+- Add ACL token support for Consul data-source ([#2307](https://github.com/alibaba/Sentinel/pull/2307))
+
+## Dashboard
+
+- Fix dashboard logo problem when customizing the context-path of the backend ([#2253](https://github.com/alibaba/Sentinel/pull/2253))
+- Add IP validation in API of MachineRegistryController
+
 # 1.8.2
 
 (2021/07/05)
