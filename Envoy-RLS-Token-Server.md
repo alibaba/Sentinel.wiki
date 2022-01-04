@@ -1,5 +1,7 @@
 Sentinel 提供了一个 [Envoy Global Rate Limiting gRPC Service](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/other_features/global_rate_limiting#arch-overview-rate-limit) 的实现 [`sentinel-cluster-server-envoy-rls`](https://github.com/alibaba/Sentinel/tree/master/sentinel-cluster/sentinel-cluster-server-envoy-rls)，借助集群限流 token server 来为 Envoy 服务网格提供集群流量控制的能力。
 
+The RLS token server provides support for both Envoy RLS v2 and v3 API.
+
 > Note: You can refer to [here](https://github.com/alibaba/Sentinel/tree/master/sentinel-cluster/sentinel-cluster-server-envoy-rls) for the English version.
 
 <img src="https://user-images.githubusercontent.com/9434884/68639837-d2266980-0540-11ea-8997-05084e2e47bb.png" alt="Envoy RLS Sentinel overview" height="75%" width="75%">
