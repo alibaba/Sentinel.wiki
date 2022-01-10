@@ -7,7 +7,7 @@
 - Web/RPC/慢 SQL 场景化防护
 - [全自动托管、高可用的集群流量控制](https://help.aliyun.com/document_detail/174871.html)
 - [针对 Istio/Envoy 集群的 Mesh 高可用防护](https://help.aliyun.com/document_detail/179263.html)
-- [Nginx/Ingress 高可用防护](https://help.aliyun.com/document_detail/178827.html)
+- [Nginx/Ingress 高可用防护](https://help.aliyun.com/document_detail/383434.html)
 
 若您已是 Sentinel 用户并接入了 [开源 Sentinel 控制台](https://github.com/alibaba/Sentinel/wiki/%E6%8E%A7%E5%88%B6%E5%8F%B0)，您只需替换一下依赖即可快速接入到 AHAS Sentinel 控制台。同样您也可以快速从云上控制台切换到开源控制台。
 
@@ -25,7 +25,7 @@
 <dependency>
     <groupId>com.alibaba.csp</groupId>
     <artifactId>ahas-sentinel-client</artifactId>
-    <version>1.10.1</version>
+    <version>1.10.5</version>
 </dependency>
 ```
 
