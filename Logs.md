@@ -1,3 +1,5 @@
+We may configure the log directory via the `csp.sentinel.log.dir` property.
+
 ## Block log
 
 All block logs will be recorded in `${user_home}/logs/csp/sentinel-block.log`:
