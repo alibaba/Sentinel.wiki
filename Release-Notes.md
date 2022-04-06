@@ -1,5 +1,7 @@
 # 1.8.4
 
+(staging)
+
 ## Features / Enhancements
 
 - Add interceptor SPI for transport command handler ([#2587](https://github.com/alibaba/Sentinel/pull/2587))
