@@ -53,3 +53,16 @@ entry 的时候：依次执行后面的判断 slot。每个 slot 触发流控的
 exit 的时候：若无 error（无论是业务异常还是流控异常），记录 complete（success）以及 RT，线程数-1。
 
 记录数据的维度：线程数+1、记录当前 DefaultNode 数据、记录对应的 originNode 数据（若存在 origin）、累计 IN 统计数据（若流量类型为 IN）。
+
+### SPI 扩展
+
+Sentinel 提供多样化的 SPI 接口用于提供扩展的能力。开发者可以在用同一个 `sentinel-core` 的基础上自行扩展接口实现，从而可以方便地根据业务需求给 Sentinel 添加自定义的逻辑。目前 Sentinel 提供如下的扩展点：
+
+- 初始化过程扩展：提供 `InitFunc` SPI接口，可以添加自定义的一些初始化逻辑，如动态规则源注册等。
+- Slot/Slot Chain 扩展：用于给 Sentinel 功能链添加自定义的功能并自由编排。
+- 指标统计扩展（StatisticSlot Callback）：用于扩展 StatisticSlot 指标统计相关的逻辑。
+- Transport 扩展：提供 CommandHandler、CommandCenter 等接口，用于对心跳发送、监控 API Server 进行扩展。
+- 集群流控扩展：可以方便地定制 token client/server 自定义实现，可参考[对应文档](https://github.com/alibaba/Sentinel/wiki/集群流控#扩展接口设计)
+- 日志扩展：用于自定义 record log Logger，可用于对接 slf4j 等标准日志实现。
+
+![image](https://user-images.githubusercontent.com/9434884/164955218-3469f26d-3838-41fc-9e89-c6fa0997b8c8.png)
