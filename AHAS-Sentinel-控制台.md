@@ -1,4 +1,4 @@
-[AHAS Sentinel](https://ahas.console.aliyun.com/) 是 Sentinel 的阿里云上版本，提供企业级的高可用防护服务，包括：
+[AHAS Sentinel](https://ahas.console.aliyun.com/) 是 Sentinel 的阿里云上版本，提供企业级的流量治理与自愈服务，包括：
 
 - 可靠的实时监控和历史秒级监控数据查询，包含 QPS、RT、load、CPU 使用率等指标，支持按照调用类型分类，支持同比/环比展示
 - 热力图概览，可以快速定位不稳定的机器
@@ -25,7 +25,7 @@
 <dependency>
     <groupId>com.alibaba.csp</groupId>
     <artifactId>ahas-sentinel-client</artifactId>
-    <version>1.10.5</version>
+    <version>1.10.8</version>
 </dependency>
 ```
 
