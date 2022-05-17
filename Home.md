@@ -4,14 +4,14 @@
 
 ## What Is Sentinel?
 
-As distributed systems are becoming increasingly popular, the reliability between services is becoming more important than ever before. Sentinel is a powerful flow control component that takes "flow" as the breakthrough point and covers multiple fields including flow control, concurrency limiting, circuit breaking, and adaptive system protection to guarantee the reliability of microservices.
+As distributed systems are becoming increasingly popular, the reliability between services is becoming more important than ever before. [Sentinel](https://sentinelguard.io/) is a powerful flow control component that takes "flow" as the breakthrough point and covers multiple fields including flow control, concurrency limiting, circuit breaking, and adaptive system protection to guarantee the reliability of microservices.
 
 ## History of Sentinel
 
 * 2012, Sentinel was born in Alibaba with the main purpose of flow control.
 * 2013-2017, Sentinel grew fast and became a fundamental component for all microservices in Alibaba. It was used in more than 6000 applications and covers almost all core e-commerce scenarios. 
 * 2018, Sentinel evolves into an open-source project.
-* 2020, [Sentinel Golang](https://github.com/alibaba/sentinel-golang) released.
+* 2020, [Sentinel Go](https://github.com/alibaba/sentinel-golang) released.
 
 # Key Concepts
 
@@ -79,9 +79,9 @@ Sentinel can be used to protect your server in case the system load or CPU usage
 
 * [How to use](https://github.com/alibaba/Sentinel/wiki/How-to-Use)
 * [How it works](https://github.com/alibaba/Sentinel/wiki/How-it-works)
-* [Flow Control](https://github.com/alibaba/Sentinel/wiki/Flow-Control)
-* [Circuit Breaking](https://github.com/alibaba/Sentinel/wiki/Circuit-Breaking)
-* [System Adaptive Protection](https://github.com/alibaba/Sentinel/wiki/Adaptive-System-Protection)
+* [Rate limiting and flow control](https://github.com/alibaba/Sentinel/wiki/Flow-Control)
+* [Circuit breaking](https://github.com/alibaba/Sentinel/wiki/Circuit-Breaking)
+* [System adaptive overload control](https://github.com/alibaba/Sentinel/wiki/Adaptive-System-Protection)
 * [Metrics](https://github.com/alibaba/Sentinel/wiki/Metrics)
 * [Dashboard](https://github.com/alibaba/Sentinel/wiki/Dashboard)
 * [Dynamic Rule Configuration](https://github.com/alibaba/Sentinel/wiki/Dynamic-Rule-Configuration)
