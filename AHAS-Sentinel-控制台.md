@@ -1,13 +1,13 @@
-[AHAS Sentinel](https://ahas.console.aliyun.com/) 是 Sentinel 的阿里云上版本，提供企业级的流量治理与自愈服务，包括：
+[AHAS Sentinel](https://www.aliyun.com/product/ahas?spm=sentinel-github.wiki.0.0.0) 是 Sentinel 的阿里云上版本，提供企业级的流量治理与自愈服务，包括：
 
 - 可靠的实时监控和历史秒级监控数据查询，包含 QPS、RT、load、CPU 使用率等指标，支持按照调用类型分类，支持同比/环比展示
 - 热力图概览，可以快速定位不稳定的机器
 - 动态规则管理/推送，无需自行配置外部数据源
 - 告警中心（触发流控、CPU 利用率高等事件）
 - Web/RPC/慢 SQL 场景化防护
-- [全自动托管、高可用的集群流量控制](https://help.aliyun.com/document_detail/174871.html)
-- [针对 Istio/Envoy 集群的 Mesh 高可用防护](https://help.aliyun.com/document_detail/179263.html)
-- [Nginx/Ingress 高可用防护](https://help.aliyun.com/document_detail/383434.html)
+- [全自动托管、高可用的集群流量控制](https://help.aliyun.com/document_detail/174871.html?spm=sentinel-github.wiki.0.0.0)
+- [针对 Istio/Envoy 集群的 Mesh 高可用防护](https://help.aliyun.com/document_detail/179263.html?spm=sentinel-github.wiki.0.0.0)
+- [Nginx/Ingress 高可用防护](https://help.aliyun.com/document_detail/383434.html?spm=sentinel-github.wiki.0.0.0)
 
 若您已是 Sentinel 用户并接入了 [开源 Sentinel 控制台](https://github.com/alibaba/Sentinel/wiki/%E6%8E%A7%E5%88%B6%E5%8F%B0)，您只需替换一下依赖即可快速接入到 AHAS Sentinel 控制台。同样您也可以快速从云上控制台切换到开源控制台。
 
@@ -17,7 +17,7 @@
 
 ## 1. 引入 Sentinel 相关依赖
 
-**HOT**: 推荐采用 [Java Agent 方式](https://help.aliyun.com/document_detail/102506.html)快速、无侵入将应用接入到 AHAS 流量防护。最新 (1.9.1+) 版本 agent 兼容部分版本 Spring Cloud Alibaba Sentinel，可直接挂载 agent 接入，无需剔除相关依赖。
+**HOT**: 推荐采用 [Java Agent 方式](https://help.aliyun.com/document_detail/102506.html?spm=sentinel-github.wiki.0.0.0)快速、无侵入将应用接入到 AHAS 流量防护。最新 (1.9.1+) 版本 agent 兼容部分版本 Spring Cloud Alibaba Sentinel，可直接挂载 agent 接入，无需剔除相关依赖。
 
 如果您的应用使用了 Maven，则在 `pom.xml` 文件中加入以下依赖即可：
 
@@ -39,7 +39,7 @@
 
 ## 2. 开通 AHAS 高可用防护
 
-引入依赖后，您需要到 [阿里云控制台](https://ahas.console.aliyun.com/) 开通 AHAS 功能。可以根据 [开通 AHAS 文档](https://help.aliyun.com/document_detail/90323.html) 和 [流控降级 Demo 快速入门](https://help.aliyun.com/document_detail/101410.html) 里面的指引进行开通。
+引入依赖后，您需要到 [阿里云控制台](https://ahas.console.aliyun.com/) 开通 AHAS 功能。可以根据 [开通 AHAS 文档](https://help.aliyun.com/document_detail/90323.html) 和 [流控降级 Demo 快速入门](https://help.aliyun.com/document_detail/101410.html?spm=sentinel-github.wiki.0.0.0) 里面的指引进行开通。
 
 > 注意：若您的应用运行在阿里云 ECS 环境，可以在左上角选择对应的 Region。若运行在其它环境或本地，可以在左上角选择 **公网** 环境。
 
