@@ -17,7 +17,7 @@ Roadmap 时间点：
 | ✅Node.js 0.1.0 | **2020.9** | 首个 Node.js 版本 |
 | ✅Go 1.0 GA  | **2020.11** | 所有能力 ready，云原生生态 |
 | ✅Rust 版本  | **2021.10** | Rust 多语言原生版本 |
-| 2.0.0     | 2022.6 | 自适应限流策略完善，云原生演进 |
+| 2.0.0     | 2022.8 | 流量治理标准组件，领域涵盖流量路由/调度、流量染色、流控降级 |
 | Go 2.0 GA  | 2022.9 | 微服务流量治理与自愈决策中心 |
 
 详细 Roadmap:
@@ -42,6 +42,10 @@ Roadmap 时间点：
 开源生态：
 
 ![sentinel-opensource-cloud-native-landscape-202006](https://user-images.githubusercontent.com/9434884/84338449-a9497e00-abce-11ea-8c6a-473fe477b9a1.png)
+
+## 流量治理组件
+
+Sentinel 2.0 品牌升级将为流量治理，领域涵盖流量路由/调度、流量染色、流控降级等；同时社区正在将流量治理相关标准抽出到 [OpenSergo 标准](https://opensergo.io/)中，Sentinel 作为流量治理标准实现。
 
 ## 异步调用支持
 
