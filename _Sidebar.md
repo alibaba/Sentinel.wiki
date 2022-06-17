@@ -31,6 +31,7 @@
 - [Release Notes](https://github.com/alibaba/Sentinel/wiki/Release-Notes)
 - [Related Blog](https://github.com/alibaba/Sentinel/wiki/相关-Blog)
 - [Awesome Sentinel](https://github.com/sentinel-group/sentinel-awesome)
+- [OpenSergo 微服务标准](https://opensergo.io/)
 
 - Documents
   - [Read Me](https://github.com/alibaba/Sentinel)
