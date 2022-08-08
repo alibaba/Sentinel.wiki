@@ -1,3 +1,21 @@
+# 1.8.5
+
+(staging)
+
+## Features / Enhancements
+
+* Add adapter for Apache Dubbo 3.x ([#2789](https://github.com/alibaba/Sentinel/pull/2789))
+* Auto-extract value from ParamFlowArgument when blocked in ParamFlowSlot ([#2776](https://github.com/alibaba/Sentinel/pull/2776))
+
+## Dashboard
+
+- Refactor IP verify logic in MachineRegistryController to support JDK 17 ([#2694](https://github.com/alibaba/Sentinel/pull/2694))
+- Fix deprecated Spring config key in application.properties ([#2713](https://github.com/alibaba/Sentinel/pull/2713))
+
+## Dependencies
+
+- Upgrade fastjson to `1.2.83_noneautotype`
+
 # 1.8.4
 
 (2022/04/12)
