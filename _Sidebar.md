@@ -1,5 +1,6 @@
  
 - [Sentinel 官方网站](https://sentinelguard.io/)
+- [OpenSergo 微服务治理](https://opensergo.io/?spm=sentinel-github.wiki.0.0.0)
 - 文档
   - [Read Me](https://github.com/alibaba/Sentinel/wiki/%E4%BB%8B%E7%BB%8D)
   - [新手指南](https://github.com/alibaba/Sentinel/wiki/新手指南)
@@ -31,7 +32,6 @@
 - [Release Notes](https://github.com/alibaba/Sentinel/wiki/Release-Notes)
 - [Related Blog](https://github.com/alibaba/Sentinel/wiki/相关-Blog)
 - [Awesome Sentinel](https://github.com/sentinel-group/sentinel-awesome)
-- [OpenSergo 微服务标准](https://opensergo.io/)
 
 - Documents
   - [Read Me](https://github.com/alibaba/Sentinel)
