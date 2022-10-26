@@ -21,6 +21,7 @@
   - [控制台](https://github.com/alibaba/Sentinel/wiki/控制台)
   - [生产环境使用 Sentinel](https://github.com/alibaba/Sentinel/wiki/在生产环境中使用-Sentinel)
   - [阿里云 AHAS Sentinel](https://github.com/alibaba/Sentinel/wiki/AHAS-Sentinel-控制台)
+  - [OpenSergo 数据源](ttps://github.com/alibaba/Sentinel/wiki/OpenSergo-动态规则源)
   - [启动配置项](https://github.com/alibaba/Sentinel/wiki/启动配置项)
   - [注解埋点支持](https://github.com/alibaba/Sentinel/wiki/注解支持)
   - [主流框架适配](https://github.com/alibaba/Sentinel/wiki/主流框架的适配)
