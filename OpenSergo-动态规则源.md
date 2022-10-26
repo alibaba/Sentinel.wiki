@@ -2,6 +2,8 @@ Sentinel 2.0 将作为 OpenSergo 流量治理的标准实现，原生支持 Open
 
 Sentinel 社区提供对接 OpenSergo spec 的动态数据源模块 `sentinel-datasource-opensergo`，只需要按照 Sentinel 数据源的方式接入即可。
 
+> 注意：该适配模块目前还在 beta 阶段。目前 Sentinel OpenSergo 数据源支持流控规则、并发控制规则、匀速排队规则以及熔断规则。
+
 ![image](https://user-images.githubusercontent.com/9434884/186125289-efb5e75a-0d6d-486c-a577-f986024ad911.png)
 
 以 Java 版本为例，首先 Maven 引入依赖：
@@ -26,5 +28,3 @@ openSergo.start();
 // 订阅 OpenSergo 流控规则，并注册数据源到 Sentinel 流控规则数据源中
 FlowRuleManager.register2Property(openSergo.subscribeFlowRules());
 ```
-
-目前 Sentinel OpenSergo 数据源支持流控规则、并发控制规则、匀速排队规则以及熔断规则。
