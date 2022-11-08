@@ -4,7 +4,10 @@
 
 ## What Is Sentinel?
 
-As distributed systems are becoming increasingly popular, the reliability between services is becoming more important than ever before. [Sentinel](https://sentinelguard.io/) is a powerful flow control component that takes "flow" as the breakthrough point and covers multiple fields including flow control, concurrency limiting, circuit breaking, and adaptive system protection to guarantee the reliability of microservices.
+As distributed systems are becoming increasingly popular, the reliability between services is becoming more important than ever before. [Sentinel](https://sentinelguard.io/) is a powerful flow control component that takes "flow" as the breakthrough point and covers multiple fields including flow control, concurrency limiting, circuit breaking, and adaptive system overload protection to guarantee the reliability of microservices.
+
+The community is also working on **the specification of traffic governance and fault-tolerance**.
+Please refer to [OpenSergo](https://opensergo.io/) for details.
 
 ## History of Sentinel
 
