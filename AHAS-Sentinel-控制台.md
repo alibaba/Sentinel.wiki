@@ -1,4 +1,4 @@
-[AHAS Sentinel](https://www.aliyun.com/product/ahas?spm=sentinel-github.wiki.0.0.0) 是 Sentinel 的阿里云上版本，提供企业级的流量治理与自愈服务，包括：
+[MSE Sentinel (AHAS Sentinel)](https://www.aliyun.com/product/aliware/mse?spm=sentinel-github.wiki.0.0.0) 是 Sentinel 的阿里云上版本，提供[企业级的流量治理与自愈服务](https://help.aliyun.com/document_detail/421940.html?spm=sentinel-github.wiki.0.0.0)，包括：
 
 - 可靠的实时监控和历史秒级监控数据查询，包含 QPS、RT、load、CPU 使用率等指标，支持按照调用类型分类，支持同比/环比展示
 - 热力图概览，可以快速定位不稳定的机器
@@ -25,7 +25,7 @@
 <dependency>
     <groupId>com.alibaba.csp</groupId>
     <artifactId>ahas-sentinel-client</artifactId>
-    <version>1.10.8</version>
+    <version>1.11.4</version>
 </dependency>
 ```
 
@@ -45,7 +45,7 @@
 
 ## 3. 获取启动参数
 
-开通后您可以点击左侧侧边栏的 **应用防护**，进入 Sentinel 控制台应用总览页面。在页面右上角，单击“新应用接入”按钮，选择 Java SDK 接入页签，到 **配置启动参数** 页签拿到需要的启动参数（详情请参考 [SDK 接入文档](https://help.aliyun.com/document_detail/101088.html)），类似于：
+开通后您可以点击左侧侧边栏的 **应用防护**，进入 Sentinel 控制台应用总览页面。在页面右上角，单击“新应用接入”按钮，选择 Java SDK 接入页签，到 **配置启动参数** 页签拿到需要的启动参数（详情请参考 [SDK 接入文档](https://help.aliyun.com/document_detail/101088.html?spm=sentinel-github.wiki.0.0.0)），类似于：
 
 ```bash
 -Dproject.name=AppName -Dahas.license=<License>
@@ -82,7 +82,7 @@
 
 ![AHAS Sentinel Dashboard](https://user-images.githubusercontent.com/9434884/143542137-9e6b4a5a-1fed-45f1-b415-790f6973cc58.png)
 
-详情可以参考 [应用概览文档](https://help.aliyun.com/document_detail/97578.html)。
+详情可以参考 [应用概览文档](https://help.aliyun.com/document_detail/97578.html?spm=sentinel-github.wiki.0.0.0)。
 
 #### 4.1.2 监控详情
 
@@ -90,7 +90,7 @@
 
 ![image](https://user-images.githubusercontent.com/9434884/143542293-540d3211-01c6-4a4f-a0b1-16b1568c0a8f.png)
 
-操作指南可以参考 [监控详情文档](https://help.aliyun.com/document_detail/132043.html)。
+操作指南可以参考 [监控详情文档](https://help.aliyun.com/document_detail/132043.html?spm=sentinel-github.wiki.0.0.0)。
 
 ### 4.2 请求链路
 
@@ -117,7 +117,7 @@
 
 AHAS 控制台同时提供完善的动态规则管理以及推送的功能。您无需再配置动态规则源，只需引入 `ahas-sentinel-client` 依赖即可自动接入云上的配置中心，无需自己配置。
 
-规则管理包括几种规则的页面：[流控规则](https://help.aliyun.com/document_detail/101077.html)、[熔断规则](https://help.aliyun.com/document_detail/101078.html)、[主动降级规则](https://help.aliyun.com/document_detail/201862.html)、[系统自适应保护规则](https://help.aliyun.com/document_detail/101079.html)、[热点防护规则](https://help.aliyun.com/document_detail/147896.html)、[自动重试规则](https://help.aliyun.com/document_detail/194976.html)。您可以在页面查看、管理规则：
+规则管理包括几种规则的页面：[流控规则](https://help.aliyun.com/document_detail/421958.html?spm=sentinel-github.wiki.0.0.0)、[熔断规则](https://help.aliyun.com/document_detail/101078.html)、[主动降级规则](https://help.aliyun.com/document_detail/201862.html)、[系统自适应保护规则](https://help.aliyun.com/document_detail/101079.html)、[热点防护规则](https://help.aliyun.com/document_detail/147896.html)、[自动重试规则](https://help.aliyun.com/document_detail/194976.html)。您可以在页面查看、管理规则：
 
 ![image](https://user-images.githubusercontent.com/9434884/105811089-0b80b300-5fe7-11eb-810c-6faafd78fd24.png)
 
