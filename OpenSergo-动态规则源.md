@@ -17,7 +17,7 @@ Sentinel 社区提供对接 OpenSergo spec 的动态数据源模块 [`sentinel-d
 </dependency>
 ```
 
-然后在项目合适的位置（如 Spring 初始化 hook 或 Sentinel InitFunc 中）中创建并注册 Sentinel OpenSergo 数据源：
+然后在项目合适的位置（如 Spring 初始化 hook 或 Sentinel InitFunc 中）中创建并注册 Sentinel OpenSergo 数据源。在应用启动前，确保 OpenSergo 控制面及 CRD 已经部署在 Kubernetes 集群中，可以参考[控制面快速部署文档](https://opensergo.io/zh-cn/docs/quick-start/opensergo-control-plane/)。
 
 ```java
 // 传入 OpenSergo Control Plane 的 endpoint，以及希望监听的应用名.
@@ -28,3 +28,5 @@ openSergo.start();
 // 订阅 OpenSergo 流控规则，并注册数据源到 Sentinel 流控规则数据源中
 FlowRuleManager.register2Property(openSergo.subscribeFlowRules());
 ```
+
+启动应用后，即可编写 [FaultToleranceRule、RateLimitStrategy 等 CR YAML](https://github.com/opensergo/opensergo-specification/blob/main/specification/zh-Hans/fault-tolerance.md) 来动态配置流控容错规则，通过 kubectl apply 到集群中即可生效。
