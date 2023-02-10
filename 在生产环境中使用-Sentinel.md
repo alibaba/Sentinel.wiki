@@ -10,7 +10,7 @@ Sentinel 目前已可用于生产环境，除了阿里巴巴以外，也有很�
 
 由于开发者有各自不一样的环境和需求，我们会对“规则管理和推送”，“监控”这两个方面给出建议以及[最佳实践](#最佳实践)；对于权限控制，由于每个开发者的环境都不一样，我们在最佳实践中仅仅使用了简单的认证。开发者可以依循自己的需求，结合实际生产环境，选择最适合自己的方式。
 
-同时我们也在云上提供 [企业级的 Sentinel 控制台 (AHAS Sentinel)](https://github.com/alibaba/Sentinel/wiki/AHAS-Sentinel-%E6%8E%A7%E5%88%B6%E5%8F%B0)，欢迎大家体验。
+同时我们也在云上提供 [企业级 Sentinel (MSE Sentinel)](https://github.com/alibaba/Sentinel/wiki/MSE-Sentinel-%E6%8E%A7%E5%88%B6%E5%8F%B0)，欢迎大家体验。
 
 ## 规则管理及推送
 
