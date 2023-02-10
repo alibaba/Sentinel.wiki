@@ -8,4 +8,6 @@
 - [全自动托管、高可用的集群流量控制](https://help.aliyun.com/document_detail/174871.html?spm=sentinel-github.wiki.0.0.0)
 - [Nginx/Ingress 高可用防护](https://help.aliyun.com/document_detail/383434.html?spm=sentinel-github.wiki.0.0.0)
 
+![](https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/4318894761/p553342.png)
+
 若您已是 Sentinel 用户并接入了 [开源 Sentinel 控制台](https://github.com/alibaba/Sentinel/wiki/%E6%8E%A7%E5%88%B6%E5%8F%B0)，您只需替换一下依赖，甚至仅需挂载 Java Agent 即可快速接入到 MSE Sentinel 控制台。
