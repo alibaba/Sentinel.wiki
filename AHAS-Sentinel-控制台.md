@@ -1,4 +1,4 @@
-[MSE Sentinel (AHAS Sentinel)](https://www.aliyun.com/product/aliware/mse?spm=sentinel-github.wiki.0.0.0) 是 Sentinel 的阿里云上版本，提供[企业级的流量治理与自愈服务](https://help.aliyun.com/document_detail/421940.html?spm=sentinel-github.wiki.0.0.0)，包括：
+[MSE Sentinel (原 AHAS Sentinel)](https://www.aliyun.com/product/aliware/mse?spm=sentinel-github.wiki.0.0.0) 是 Sentinel 的阿里云上版本，提供[企业级的流量治理与自愈服务](https://help.aliyun.com/document_detail/421940.html?spm=sentinel-github.wiki.0.0.0)，包括：
 
 - 可靠的实时监控和历史秒级监控数据查询，包含 QPS、RT、load、CPU 使用率等指标，支持按照调用类型分类，支持同比/环比展示
 - 热力图概览，可以快速定位不稳定的机器
@@ -9,15 +9,15 @@
 - [针对 Istio/Envoy 集群的 Mesh 高可用防护](https://help.aliyun.com/document_detail/179263.html?spm=sentinel-github.wiki.0.0.0)
 - [Nginx/Ingress 高可用防护](https://help.aliyun.com/document_detail/383434.html?spm=sentinel-github.wiki.0.0.0)
 
-若您已是 Sentinel 用户并接入了 [开源 Sentinel 控制台](https://github.com/alibaba/Sentinel/wiki/%E6%8E%A7%E5%88%B6%E5%8F%B0)，您只需替换一下依赖即可快速接入到 AHAS Sentinel 控制台。同样您也可以快速从云上控制台切换到开源控制台。
+若您已是 Sentinel 用户并接入了 [开源 Sentinel 控制台](https://github.com/alibaba/Sentinel/wiki/%E6%8E%A7%E5%88%B6%E5%8F%B0)，您只需替换一下依赖即可快速接入到 MSE Sentinel 控制台。同样您也可以快速从云上控制台切换到开源控制台。
 
-本文将指引您通过简单几步快速在开源版本 Sentinel 控制台 和 AHAS Sentinel 控制台之间进行切换。
+本文将指引您通过简单几步快速在开源版本 Sentinel 控制台 和 MSE Sentinel 控制台之间进行切换。
 
-> 注意：若要使用阿里云 AHAS Sentinel 控制台，您需要有阿里云账号。
+> 注意：若要使用阿里云 MSE Sentinel 控制台，您需要有阿里云账号。
 
 ## 1. 引入 Sentinel 相关依赖
 
-**HOT**: 推荐采用 [Java Agent 方式](https://help.aliyun.com/document_detail/102506.html?spm=sentinel-github.wiki.0.0.0)快速、无侵入将应用接入到 AHAS 流量防护。最新 (1.9.1+) 版本 agent 兼容部分版本 Spring Cloud Alibaba Sentinel，可直接挂载 agent 接入，无需剔除相关依赖。
+**HOT**: 推荐采用 [Java Agent 方式](https://help.aliyun.com/document_detail/102506.html?spm=sentinel-github.wiki.0.0.0)快速、无侵入将应用接入到 MSE 流量防护。最新 (1.9.1+) 版本 agent 兼容部分版本 Spring Cloud Alibaba Sentinel，可直接挂载 agent 接入，无需剔除相关依赖。
 
 如果您的应用使用了 Maven，则在 `pom.xml` 文件中加入以下依赖即可：
 
@@ -39,9 +39,7 @@
 
 ## 2. 开通 AHAS 高可用防护
 
-引入依赖后，您需要到 [阿里云控制台](https://ahas.console.aliyun.com/) 开通 AHAS 功能。可以根据 [开通 AHAS 文档](https://help.aliyun.com/document_detail/90323.html) 和 [流控降级 Demo 快速入门](https://help.aliyun.com/document_detail/101410.html?spm=sentinel-github.wiki.0.0.0) 里面的指引进行开通。
-
-> 注意：若您的应用运行在阿里云 ECS 环境，可以在左上角选择对应的 Region。若运行在其它环境或本地，可以在左上角选择 **公网** 环境。
+引入依赖后，您需要到 [阿里云控制台](https://mse.console.aliyun.com/?spm=sentinel-github.wiki.0.0.0) 开通 MSE 服务治理功能。可以根据 [开通文档](https://help.aliyun.com/document_detail/333528.html?spm=sentinel-github.wiki.0.0.0) 和 [流控降级 Demo 快速入门](https://help.aliyun.com/document_detail/101410.html?spm=sentinel-github.wiki.0.0.0) 里面的指引进行开通。
 
 ## 3. 获取启动参数
 
@@ -65,7 +63,7 @@
 - 确保引入了相应的依赖，并进行了正确的配置
 - 确保应用资源有访问量
 
-点击我们的应用卡片，我们就进入到了应用的监控详情页。AHAS Sentinel 控制台的布局和开源 Sentinel 控制台类似，共分为几大块：
+点击我们的应用卡片，我们就进入到了应用的监控详情页。MSE Sentinel 控制台的布局和开源 Sentinel 控制台类似，共分为几大块：
 
 - 监控详情（实时监控）
 - 请求链路（簇点链路）
@@ -107,7 +105,7 @@
 
 ### 4.3 机器列表
 
-**机器列表页面**会展示您的某个应用接入 AHAS Sentinel 控制台的所有实例。当一段时间没有向 AHAS Sentinel 控制台发送心跳时，此实例会自动被标记为失联状态。
+**机器列表页面**会展示您的某个应用接入 MSE Sentinel 控制台的所有实例。当一段时间没有向 MSE Sentinel 控制台发送心跳时，此实例会自动被标记为失联状态。
 
 ![image](https://user-images.githubusercontent.com/9434884/70971365-c39d1600-20db-11ea-9ddc-ec19ae9be40e.png)
 
