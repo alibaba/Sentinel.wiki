@@ -17,7 +17,7 @@
 
 ## 1. 引入 Sentinel 相关依赖
 
-**HOT**: 推荐采用 [Java Agent 方式](https://help.aliyun.com/document_detail/102506.html?spm=sentinel-github.wiki.0.0.0)快速、无侵入将应用接入到 MSE 流量防护。最新 (1.9.1+) 版本 agent 兼容部分版本 Spring Cloud Alibaba Sentinel，可直接挂载 agent 接入，无需剔除相关依赖。
+**HOT**: 推荐采用 [Java Agent 方式](https://help.aliyun.com/document_detail/187196.html?spm=sentinel-github.wiki.0.0.0)快速、无侵入将应用接入到 MSE 流量防护。MSE Sentinel agent 兼容部分版本 Spring Cloud Alibaba Sentinel，可直接挂载 agent 接入，无需剔除相关依赖。
 
 如果您的应用使用了 Maven，则在 `pom.xml` 文件中加入以下依赖即可：
 
@@ -33,11 +33,11 @@
 
 若您之前接入了开源 Sentinel 控制台，则需要将相关的依赖去除后替换成此依赖，否则将无法正确连接 AHAS Sentinel 控制台。若希望从 AHAS Sentinel 控制台切换到开源 Sentinel 控制台，只需要将依赖替换回来，修改一下启动参数即可。
 
-> **注意**：从 AHAS Sentinel Client 1.4.1 开始，AHAS SDK 依赖和开源 Sentinel 依赖**不再支持同时引用**。AHAS Sentinel Client 1.4.0 版本兼容 Sentinel 1.6.3 版本。
+> **注意**：AHAS/MSE Sentinel SDK 依赖和开源 Sentinel 依赖**不支持同时引用**。
 
 如果您未使用依赖管理工具，请到 [Maven Center Repository](https://mvnrepository.com/artifact/com.alibaba.csp/ahas-sentinel-client) 直接下载 JAR 包，然后将其添加到 classpath 下即可。
 
-## 2. 开通 AHAS 高可用防护
+## 2. 开通 MSE 服务治理
 
 引入依赖后，您需要到 [阿里云控制台](https://mse.console.aliyun.com/?spm=sentinel-github.wiki.0.0.0) 开通 MSE 服务治理功能。可以根据 [开通文档](https://help.aliyun.com/document_detail/333528.html?spm=sentinel-github.wiki.0.0.0) 和 [流控降级 Demo 快速入门](https://help.aliyun.com/document_detail/101410.html?spm=sentinel-github.wiki.0.0.0) 里面的指引进行开通。
 
