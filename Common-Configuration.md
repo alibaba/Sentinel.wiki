@@ -19,7 +19,7 @@ Users can configure the path of the properties file via the `-Dcsp.sentinel.conf
 | `csp.sentinel.app.type` | The type of your microservice | `int` | 0 (`APP_TYPE_COMMON`) | no | introduced since 1.6.0 |
 | `csp.sentinel.metric.file.single.size` | The max size of single metric log file |`long`|52428800 (50MB)| no | |
 | `csp.sentinel.metric.file.total.count` | The max amount of metric log files | `int` |6| no | |
-| `csp.sentinel.statistic.max.rt`| Maximum allowed response time (in ms). If exceeding this value, it will be recorded as this value. | `int` | 4900 | no | introduced since 1.4.1 |
+| `csp.sentinel.metric.flush.interval`| Flush interval (second) of the metric log. Setting this to 0 means that the metric log task will be disabled. | `int` | 1 | no | introduced since 1.8.x |
 | `csp.sentinel.spi.classloader`| The SPI classloader mechanism | `String` | `default` | no | If the value is `context`, then Sentinel will use the thread context classloader as the SPI classloader. |
 
 ### Logging configuration items
